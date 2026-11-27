@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dieline generator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Technical CAD drafting grid background for the preview workspace */
+    .cad-grid {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+
+    /* Custom clean scrollbars for sidebar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Color input clean styling */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+    }
+
+    /* Prevent text selection while panning canvas */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans h-screen w-screen overflow-hidden flex flex-col">
+
+  <!-- TOP APPLICATION HEADER & TOOLBAR -->
+  <header class="h-14 bg-slate-900 border-b border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-30">
+    <!-- Left: Mobile sidebar toggle + App Title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="lg:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+        aria-label="Toggle controls panel"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-blue-600 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight truncate">Dieline generator</h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block leading-tight">1:1 Millimeter Print-Ready Packaging CAD</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Flat Sheet Readout (Hidden on very small screens, shown in canvas bar too) -->
+    <div class="hidden xl:flex items-center gap-4 bg-slate-800/80 border border-slate-700/70 rounded-xl px-3.5 py-1.5 text-xs">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+        <span class="text-slate-400">Cut Sheet:</span>
+        <span id="topCutSize" class="font-mono font-semibold text-white">275.0 × 250.0 mm</span>
+      </div>
+      <div class="w-px h-4 bg-slate-700"></div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="text-slate-400">With Bleed:</span>
+        <span id="topBleedSize" class="font-mono font-semibold text-emerald-300">280.0 × 255.0 mm</span>
+      </div>
+    </div>
+
+    <!-- Right: Download Buttons (SVG, PDF, EPS, DXF) -->
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <span class="hidden md:inline text-xs font-medium text-slate-400 mr-1">Download:</span>
+      <button
+        id="btnDownloadSVG"
+        type="button"
+        title="Download 1:1 mm Vector SVG (Adobe Illustrator layers)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>SVG</span>
+      </button>
+      <button
+        id="btnDownloadPDF"
+        type="button"
+        title="Download 1:1 Scale Vector PDF (Adobe Illustrator & Print Ready)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>PDF</span>
+      </button>
+      <button
+        id="btnDownloadEPS"
+        type="button"
+        title="Download 1:1 Scale Vector EPS (Adobe Illustrator & CorelDRAW)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>EPS</span>
+      </button>
+      <button
+        id="btnDownloadDXF"
+        type="button"
+        title="Download 1:1 mm AutoCAD DXF (Illustrator, CAD & Plotters)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>DXF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex min-h-0 relative overflow-hidden">
+
+    <!-- MOBILE BACKDROP -->
+    <div id="mobileBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-20 hidden lg:hidden"></div>
+
+    <!-- LEFT CONTROL SIDEBAR -->
+    <aside
+      id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 top-14 lg:top-0 w-80 sm:w-88 max-w-[90vw] bg-slate-900 border-r border-slate-800 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0"
+    >
+      <div class="flex-1 overflow-y-auto custom-scroll p-4 space-y-5">
+
+        <!-- SECTION 1: BOX DIMENSIONS (MM) -->
+        <section class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              Box Measurements
+            </h2>
+            <span class="text-[11px] font-mono bg-slate-900 text-blue-400 px-2 py-0.5 rounded-md border border-slate-700">Unit: MM</span>
+          </div>
+
+          <!-- Box Style Selector -->
+          <div>
+            <label for="boxStyle" class="block text-xs font-medium text-slate-400 mb-1">Box Style</label>
+            <select
+              id="boxStyle"
+              class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+            >
+              <option value="RTE" selected>Reverse Tuck End (RTE)</option>
+              <option value="STE">Straight Tuck End (STE)</option>
+              <option value="TTSB">Tuck Top Snap Bottom (1-2-3)</option>
+            </select>
+          </div>
+
+          <!-- L / W / H Numeric Inputs -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label for="inputLength" class="block text-xs font-medium text-slate-300 mb-1">Length (L)</label>
+              <div class="relative">
+                <input
+                  id="inputLength"
+                  type="number"
+                  min="15"
+                  max="1000"
+                  step="1"
+                  value="80"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-7 py-2 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+              </div>
+            </div>
+            <div>
+              <label for="inputWidth" class="block text-xs font-medium text-slate-300 mb-1">Width (W)</label>
+              <div class="relative">
+                <input
+                  id="inputWidth"
+                  type="number"
+                  min="15"
+                  max="1000"
+                  step="1"
+                  value="50"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-7 py-2 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+              </div>
+            </div>
+            <div>
+              <label for="inputHeight" class="block text-xs font-medium text-slate-300 mb-1">Height (H)</label>
+              <div class="relative">
+                <input
+                  id="inputHeight"
+                  type="number"
+                  min="15"
+                  max="1500"
+                  step="1"
+                  value="120"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-7 py-2 text-sm font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationMsg" class="hidden text-[11px] text-amber-400 bg-amber-950/50 border border-amber-800/60 rounded-lg px-2.5 py-1.5"></div>
+        </section>
+
+        <!-- SECTION 2: DIELINE LAYERS & COLORS (ALL CHECKED BY DEFAULT) -->
+        <section class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              Dieline Layers
+            </h2>
+            <span class="text-[11px] text-slate-400">Toggle &amp; Color</span>
+          </div>
+
+          <!-- Cut Layer -->
+          <div class="flex items-center justify-between bg-slate-900/70 hover:bg-slate-900 border border-slate-700/50 rounded-lg px-3 py-2 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkCut" type="checkbox" checked class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
+              <div class="flex flex-col">
+                <span class="text-sm font-medium text-slate-100 leading-tight">Cut</span>
+                <span class="text-[10px] text-slate-400">Solid outer perimeter &amp; slits</span>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-0.5 rounded-full" id="previewSwatchCut" style="background:#E11D48"></span>
+              <input id="colorCut" type="color" value="#E11D48" title="Cut line color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Crease Layer -->
+          <div class="flex items-center justify-between bg-slate-900/70 hover:bg-slate-900 border border-slate-700/50 rounded-lg px-3 py-2 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkCrease" type="checkbox" checked class="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+              <div class="flex flex-col">
+                <span class="text-sm font-medium text-slate-100 leading-tight">Crease</span>
+                <span class="text-[10px] text-slate-400">Dashed fold &amp; score lines</span>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-6 border-t-2 border-dashed" id="previewSwatchCrease" style="border-color:#2563EB"></span>
+              <input id="colorCrease" type="color" value="#2563EB" title="Crease line color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Bleed Layer -->
+          <div class="flex items-center justify-between bg-slate-900/70 hover:bg-slate-900 border border-slate-700/50 rounded-lg px-3 py-2 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkBleed" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+              <div class="flex flex-col">
+                <span class="text-sm font-medium text-slate-100 leading-tight">Bleed <span id="bleedBadge" class="font-mono text-[10px] text-emerald-400 ml-1">2.5mm</span></span>
+                <span class="text-[10px] text-slate-400">Outward print bleed contour</span>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-0.5 rounded-full" id="previewSwatchBleed" style="background:#16A34A"></span>
+              <input id="colorBleed" type="color" value="#16A34A" title="Bleed line color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Guides Layer -->
+          <div class="flex items-center justify-between bg-slate-900/70 hover:bg-slate-900 border border-slate-700/50 rounded-lg px-3 py-2 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkGuides" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-600 cursor-pointer" />
+              <div class="flex flex-col">
+                <span class="text-sm font-medium text-slate-100 leading-tight">Guides</span>
+                <span class="text-[10px] text-slate-400">Safe margins &amp; panel alignment</span>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-6 border-t-2 border-dotted" id="previewSwatchGuides" style="border-color:#0891B2"></span>
+              <input id="colorGuides" type="color" value="#0891B2" title="Guides line color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Dimension Layer -->
+          <div class="flex items-center justify-between bg-slate-900/70 hover:bg-slate-900 border border-slate-700/50 rounded-lg px-3 py-2 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkDimension" type="checkbox" checked class="w-4 h-4 rounded accent-amber-600 cursor-pointer" />
+              <div class="flex flex-col">
+                <span class="text-sm font-medium text-slate-100 leading-tight">Dimension</span>
+                <span class="text-[10px] text-slate-400">Technical arrows &amp; mm callouts</span>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-0.5 rounded-full" id="previewSwatchDimension" style="background:#D97706"></span>
+              <input id="colorDimension" type="color" value="#D97706" title="Dimension line color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: ADVANCE OPTIONS (COLLAPSIBLE) -->
+        <section class="bg-slate-800/60 border border-slate-700/60 rounded-xl overflow-hidden">
+          <button
+            id="toggleAdvanceBtn"
+            type="button"
+            class="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-slate-800/90 transition cursor-pointer"
+          >
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Advance Options
+            </span>
+            <svg id="advanceChevron" class="w-4 h-4 text-slate-400 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="advancePanel" class="px-3.5 pb-3.5 pt-1 space-y-3 border-t border-slate-700/50">
+            <!-- Stroke Width & Bleed Offset -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inputStroke" class="block text-[11px] font-medium text-slate-300 mb-1">Stroke Width</label>
+                <div class="relative">
+                  <input
+                    id="inputStroke"
+                    type="number"
+                    min="0.05"
+                    max="2.0"
+                    step="0.05"
+                    value="0.3"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-8 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputBleed" class="block text-[11px] font-medium text-slate-300 mb-1">Bleed Offset</label>
+                <div class="relative">
+                  <input
+                    id="inputBleed"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="0.5"
+                    value="2.5"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-8 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Glue Flap & Tuck Tab -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inputGlue" class="block text-[11px] font-medium text-slate-300 mb-1">Glue Flap Width</label>
+                <div class="relative">
+                  <input
+                    id="inputGlue"
+                    type="number"
+                    min="6"
+                    max="60"
+                    step="1"
+                    value="15"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-8 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputTuck" class="block text-[11px] font-medium text-slate-300 mb-1">Tuck Tab Height</label>
+                <div class="relative">
+                  <input
+                    id="inputTuck"
+                    type="number"
+                    min="6"
+                    max="60"
+                    step="1"
+                    value="15"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-8 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dust Flap Ratio & Guide Safe Margin -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="inputDustRatio" class="block text-[11px] font-medium text-slate-300 mb-1">
+                  Dust Flap (<span id="dustMmReadout" class="font-mono text-slate-400">32.5mm</span>)
+                </label>
+                <div class="relative">
+                  <input
+                    id="inputDustRatio"
+                    type="number"
+                    min="30"
+                    max="95"
+                    step="5"
+                    value="65"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">%</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputGuideMargin" class="block text-[11px] font-medium text-slate-300 mb-1">Safe Margin</label>
+                <div class="relative">
+                  <input
+                    id="inputGuideMargin"
+                    type="number"
+                    min="1"
+                    max="15"
+                    step="0.5"
+                    value="3"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2.5 pr-8 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                  />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Structural Feature Checkboxes -->
+            <div class="pt-1 space-y-2 border-t border-slate-700/50">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="chkPanelLabels" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Show Panel Labels (Front, Back, Side)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="chkLockSlits" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Include Tuck Lock Slits</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input id="chkThumbNotch" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Include Thumb Cutout Notch</span>
+              </label>
+            </div>
+
+            <!-- Reset Button -->
+            <button
+              id="btnResetDefaults"
+              type="button"
+              class="w-full py-2 rounded-lg bg-slate-700/70 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-600/60 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Reset to Defaults
+            </button>
+          </div>
+        </section>
+
+        <!-- Sheet Summary Card (Visible on all screens inside sidebar) -->
+        <section class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Flat Sheet Summary</div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Cut Perimeter (W × H):</span>
+            <span id="sideCutSize" class="font-mono text-white font-medium">275.0 × 250.0 mm</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">With Bleed (W × H):</span>
+            <span id="sideBleedSize" class="font-mono text-emerald-400 font-medium">280.0 × 255.0 mm</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Line Stroke Weight:</span>
+            <span id="sideStrokeSize" class="font-mono text-blue-300 font-medium">0.30 mm</span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- RIGHT INTERACTIVE SVG PREVIEW WORKSPACE -->
+    <main class="flex-1 flex flex-col min-w-0 relative cad-grid overflow-hidden">
+
+      <!-- Canvas Top Sub-Toolbar (Zoom & Controls) -->
+      <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10 gap-2">
+        <!-- Mobile / Compact Sheet Badge -->
+        <div class="xl:hidden pointer-events-auto bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-sm rounded-xl px-3 py-1.5 text-[11px] text-slate-700 flex items-center gap-2">
+          <span class="font-semibold text-slate-900">Flat:</span>
+          <span id="mobileSheetSize" class="font-mono font-medium">275 × 250 mm</span>
+        </div>
+        <div class="hidden xl:block"></div>
+
+        <!-- Zoom Controls -->
+        <div class="pointer-events-auto flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm rounded-xl p-1 text-slate-700">
+          <button
+            id="btnZoomOut"
+            type="button"
+            title="Zoom Out"
+            class="p-1.5 rounded-lg hover:bg-slate-100 active:bg-slate-200 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+            </svg>
+          </button>
+          <span id="zoomReadout" class="text-xs font-mono font-semibold w-12 text-center select-none">100%</span>
+          <button
+            id="btnZoomIn"
+            type="button"
+            title="Zoom In"
+            class="p-1.5 rounded-lg hover:bg-slate-100 active:bg-slate-200 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="w-px h-4 bg-slate-200 mx-0.5"></div>
+          <button
+            id="btnFitScreen"
+            type="button"
+            title="Fit Dieline to Screen"
+            class="px-2.5 py-1 rounded-lg hover:bg-slate-100 active:bg-slate-200 text-xs font-medium flex items-center gap-1 transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span class="hidden sm:inline">Fit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Pan & Zoom SVG Container -->
+      <div
+        id="canvasViewport"
+        class="flex-1 w-full h-full cursor-grab active:cursor-grabbing no-select relative overflow-hidden"
+      >
+        <svg
+          id="dielineSvg"
+          class="w-full h-full block"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Dynamically populated vector dieline -->
+        </svg>
+      </div>
+
+      <!-- Floating Legend (Bottom Left) -->
+      <div
+        id="canvasLegend"
+        class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md border border-slate-200 shadow-md rounded-xl px-3.5 py-2.5 text-xs text-slate-700 pointer-events-auto max-w-[calc(100vw-24px)]"
+      >
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5" id="legendItems">
+          <!-- Dynamically updated legend -->
+        </div>
+      </div>
+
+      <!-- Hint Pill (Bottom Right, hidden on small screens) -->
+      <div class="hidden md:flex absolute bottom-3 right-3 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-500 items-center gap-2 shadow-sm pointer-events-none">
+        <span>Drag to pan</span>
+        <span>•</span>
+        <span>Scroll to zoom</span>
+        <span>•</span>
+        <span>1:1 mm Vector Export</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER (No alert() used) -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">File downloaded</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DIELINE GENERATOR — COMPLETE VECTOR CAD ENGINE & MULTI-FORMAT EXPORTER
+     * =========================================================================
+     * Generates mathematically accurate 1:1 millimeter box dielines for:
+     *   1. Reverse Tuck End (RTE)
+     *   2. Straight Tuck End (STE)
+     *   3. Tuck Top Snap Bottom (TTSB / 1-2-3 Bottom)
+     *
+     * Supports interactive SVG pan/zoom preview and true 1:1 scale exports:
+     *   - SVG (.svg) with named Adobe Illustrator layer groups
+     *   - PDF (.pdf) pure JS vector PDF (1 mm = 2.83464567 pt)
+     *   - EPS (.eps) pure JS Encapsulated PostScript vector file
+     *   - DXF (.dxf) pure JS AutoCAD R12 DXF in millimeters with named layers
+     */
+
+    // =========================================================================
+    // 1. DEFAULT STATE & CONFIGURATION
+    // =========================================================================
+    const DEFAULTS = {
+      style: 'RTE',
+      L: 80,            // Length in mm
+      W: 50,            // Width in mm
+      H: 120,           // Height in mm
+      strokeWidth: 0.3, // Default 0.3mm stroke
+      bleed: 2.5,       // Default 2.5mm bleed offset
+      glueWidth: 15,    // Glue flap width in mm
+      tuckHeight: 15,   // Tuck tab height in mm
+      dustRatio: 65,    // Dust flap height as % of Width (W)
+      guideMargin: 3,   // Inner safe margin in mm
+      layers: {
+        cut: true,
+        crease: true,
+        bleed: true,
+        guides: true,
+        dimension: true,
+      },
+      colors: {
+        cut: '#E11D48',       // Crimson Red
+        crease: '#2563EB',    // Royal Blue
+        bleed: '#16A34A',     // Emerald Green
+        guides: '#0891B2',    // Cyan
+        dimension: '#D97706', // Amber Orange
+      },
+      options: {
+        panelLabels: true,
+        lockSlits: true,
+        thumbNotch: true,
+      },
+    };
+
+    // Mutable application state
+    let state = JSON.parse(JSON.stringify(DEFAULTS));
+
+    // Current computed dieline model (shared between Preview and Exporters)
+    let currentModel = null;
+
+    // Pan & Zoom camera state (in SVG world mm coordinates)
+    const camera = {
+      x: 0,
+      y: 0,
+      width: 400,
+      height: 400,
+      zoom: 1,
+      baseViewWidth: 400,
+      isPanning: false,
+      startClientX: 0,
+      startClientY: 0,
+      startCamX: 0,
+      startCamY: 0,
+    };
+
+    // =========================================================================
+    // 2. DOM REFERENCES
+    // =========================================================================
+    const el = {
+      boxStyle: document.getElementById('boxStyle'),
+      inputLength: document.getElementById('inputLength'),
+      inputWidth: document.getElementById('inputWidth'),
+      inputHeight: document.getElementById('inputHeight'),
+      validationMsg: document.getElementById('validationMsg'),
+
+      chkCut: document.getElementById('chkCut'),
+      chkCrease: document.getElementById('chkCrease'),
+      chkBleed: document.getElementById('chkBleed'),
+      chkGuides: document.getElementById('chkGuides'),
+      chkDimension: document.getElementById('chkDimension'),
+
+      colorCut: document.getElementById('colorCut'),
+      colorCrease: document.getElementById('colorCrease'),
+      colorBleed: document.getElementById('colorBleed'),
+      colorGuides: document.getElementById('colorGuides'),
+      colorDimension: document.getElementById('colorDimension'),
+
+      swatchCut: document.getElementById('previewSwatchCut'),
+      swatchCrease: document.getElementById('previewSwatchCrease'),
+      swatchBleed: document.getElementById('previewSwatchBleed'),
+      swatchGuides: document.getElementById('previewSwatchGuides'),
+      swatchDimension: document.getElementById('previewSwatchDimension'),
+      bleedBadge: document.getElementById('bleedBadge'),
+
+      inputStroke: document.getElementById('inputStroke'),
+      inputBleed: document.getElementById('inputBleed'),
+      inputGlue: document.getElementById('inputGlue'),
+      inputTuck: document.getElementById('inputTuck'),
+      inputDustRatio: document.getElementById('inputDustRatio'),
+      dustMmReadout: document.getElementById('dustMmReadout'),
+      inputGuideMargin: document.getElementById('inputGuideMargin'),
+
+      chkPanelLabels: document.getElementById('chkPanelLabels'),
+      chkLockSlits: document.getElementById('chkLockSlits'),
+      chkThumbNotch: document.getElementById('chkThumbNotch'),
+
+      toggleAdvanceBtn: document.getElementById('toggleAdvanceBtn'),
+      advancePanel: document.getElementById('advancePanel'),
+      advanceChevron: document.getElementById('advanceChevron'),
+      btnResetDefaults: document.getElementById('btnResetDefaults'),
+
+      topCutSize: document.getElementById('topCutSize'),
+      topBleedSize: document.getElementById('topBleedSize'),
+      sideCutSize: document.getElementById('sideCutSize'),
+      sideBleedSize: document.getElementById('sideBleedSize'),
+      sideStrokeSize: document.getElementById('sideStrokeSize'),
+      mobileSheetSize: document.getElementById('mobileSheetSize'),
+
+      svg: document.getElementById('dielineSvg'),
+      viewport: document.getElementById('canvasViewport'),
+      legendItems: document.getElementById('legendItems'),
+      zoomReadout: document.getElementById('zoomReadout'),
+      btnZoomIn: document.getElementById('btnZoomIn'),
+      btnZoomOut: document.getElementById('btnZoomOut'),
+      btnFitScreen: document.getElementById('btnFitScreen'),
+
+      btnDownloadSVG: document.getElementById('btnDownloadSVG'),
+      btnDownloadPDF: document.getElementById('btnDownloadPDF'),
+      btnDownloadEPS: document.getElementById('btnDownloadEPS'),
+      btnDownloadDXF: document.getElementById('btnDownloadDXF'),
+
+      sidebar: document.getElementById('sidebar'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      mobileBackdrop: document.getElementById('mobileBackdrop'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText'),
+    };
+
+    // =========================================================================
+    // 3. GEOMETRY HELPER UTILITIES
+    // =========================================================================
+
+    /**
+     * Generates points along a circular arc from startAngle to endAngle (radians).
+     * Used for smooth, export-safe rounded tuck flap corners and thumb notches.
+     */
+    function sampleArc(cx, cy, r, startRad, endRad, segments = 12) {
+      const pts = [];
+      for (let i = 0; i <= segments; i++) {
+        const t = i / segments;
+        const a = startRad + (endRad - startRad) * t;
+        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+      return pts;
+    }
+
+    /**
+     * Rounds a number cleanly for vector output.
+     */
+    function fmt(n) {
+      return Number(n.toFixed(3));
+    }
+
+    /**
+     * Parses a #RRGGBB hex string to [r, g, b] in 0..1 range (for PDF/EPS).
+     */
+    function hexToRgb01(hex) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16) / 255;
+      const g = parseInt(clean.substring(2, 4), 16) / 255;
+      const b = parseInt(clean.substring(4, 6), 16) / 255;
+      return [r, g, b];
+    }
+
+    /**
+     * Maps a hex color to the nearest standard AutoCAD Color Index (ACI) for DXF.
+     */
+    function hexToAci(hex) {
+      const [r, g, b] = hexToRgb01(hex).map((v) => v * 255);
+      const palette = [
+        { aci: 1, rgb: [255, 0, 0] },     // Red
+        { aci: 2, rgb: [255, 255, 0] },   // Yellow
+        { aci: 3, rgb: [0, 255, 0] },     // Green
+        { aci: 4, rgb: [0, 255, 255] },   // Cyan
+        { aci: 5, rgb: [0, 0, 255] },     // Blue
+        { aci: 6, rgb: [255, 0, 255] },   // Magenta
+        { aci: 30, rgb: [255, 127, 0] },  // Orange
+        { aci: 7, rgb: [255, 255, 255] }, // White/Black
+      ];
+      let best = 7;
+      let minDist = Infinity;
+      for (const p of palette) {
+        const d = (r - p.rgb[0]) ** 2 + (g - p.rgb[1]) ** 2 + (b - p.rgb[2]) ** 2;
+        if (d < minDist) {
+          minDist = d;
+          best = p.aci;
+        }
+      }
+      return best;
+    }
+
+    // =========================================================================
+    // 4. PARAMETRIC DIELINE GEOMETRY ENGINE
+    // =========================================================================
+    /**
+     * Builds the complete mathematical dieline model in millimeter coordinates.
+     * Panel Layout (Left to Right):
+     *   [0..x1]  Glue Flap (G)
+     *   [x1..x2] Side 1    (W)
+     *   [x2..x3] Front     (L)
+     *   [x3..x4] Side 2    (W)
+     *   [x4..x5] Back      (L)
+     * Vertical Body:
+     *   y = 0 (Top main crease) to y = H (Bottom main crease)
+     */
+    function buildDielineModel(cfg) {
+      const L = Math.max(15, Number(cfg.L) || 80);
+      const W = Math.max(15, Number(cfg.W) || 50);
+      const H = Math.max(15, Number(cfg.H) || 120);
+      const G = Math.max(6, Math.min(Number(cfg.glueWidth) || 15, L * 0.8));
+      const T = Math.max(6, Math.min(Number(cfg.tuckHeight) || 15, H * 0.6));
+      const dustRatio = Math.max(30, Math.min(95, Number(cfg.dustRatio) || 65)) / 100;
+      const D = W * dustRatio; // Dust flap height
+      const B = Math.max(0, Number(cfg.bleed) || 0);
+      const margin = Math.max(1, Number(cfg.guideMargin) || 3);
+      const style = cfg.style || 'RTE';
+
+      // Column X coordinates
+      const x0 = 0;
+      const x1 = G;
+      const x2 = x1 + W;
+      const x3 = x2 + L;
+      const x4 = x3 + W;
+      const x5 = x4 + L;
+
+      // Structural relief/taper parameters
+      const glueTaper = Math.min(5, H * 0.12);
+      const dustSlope = Math.min(6, W * 0.18, D * 0.35);
+      const dustRelief = Math.min(1.2, W * 0.04); // Tiny relief inset so dust flaps fold cleanly
+      const tuckRadius = Math.min(T * 0.65, L * 0.18, 9);
+      const slitLen = Math.min(8, L * 0.14);
+      const notchR = Math.min(7, L * 0.14, H * 0.12);
+
+      // Snap bottom parameters (for TTSB)
+      const snapMainH = Math.min(W * 0.88, W * 0.5 + 18);
+      const snapSideH = W * 0.68;
+      const snapBackH = W * 0.62;
+
+      // Collections of primitives per layer
+      // Primitive types:
+      //   { type: 'polyline', points: [[x,y], ...], closed: bool }
+      //   { type: 'line', x1, y1, x2, y2 }
+      //   { type: 'polygon', points: [[x,y], ...] } (filled, e.g., arrowheads)
+      //   { type: 'text', x, y, text, size, anchor, rotate }
+      const layers = {
+        bleed: [],
+        guides: [],
+        crease: [],
+        cut: [],
+        dimension: [],
+      };
+
+      // Helper to add a line
+      const addLine = (layer, ax, ay, bx, by) => {
+        layers[layer].push({ type: 'line', x1: ax, y1: ay, x2: bx, y2: by });
+      };
+
+      // Helper to add a polyline
+      const addPoly = (layer, points, closed = false) => {
+        layers[layer].push({ type: 'polyline', points, closed });
+      };
+
+      // =======================================================================
+      // A. BUILD TOP PROFILE (Same for RTE, STE, TTSB: Top Tuck on Back [x4..x5])
+      // =======================================================================
+      // Let's trace the outer CUT perimeter clockwise starting from Top-Left of Glue Flap.
+      const cutPerimeter = [];
+
+      // 1. Glue Flap Left & Top Taper
+      cutPerimeter.push([x0, H - glueTaper]);
+      cutPerimeter.push([x0, glueTaper]);
+      cutPerimeter.push([x1, 0]);
+
+      // 2. Side 1 Top Dust Flap [x1..x2]
+      cutPerimeter.push([x1 + dustRelief, -D + dustSlope]);
+      cutPerimeter.push([x1 + dustRelief + dustSlope * 0.6, -D]);
+      cutPerimeter.push([x2 - dustRelief - dustSlope * 0.6, -D]);
+      cutPerimeter.push([x2 - dustRelief, -D + dustSlope]);
+      cutPerimeter.push([x2, 0]);
+
+      // 3. Front Top Edge [x2..x3] (Open receiving edge, optional thumb notch)
+      if (cfg.options.thumbNotch) {
+        const midF = (x2 + x3) / 2;
+        cutPerimeter.push([midF - notchR, 0]);
+        // Semicircular dip into the Front panel (positive Y)
+        const notchPts = sampleArc(midF, 0, notchR, Math.PI, 0, 14);
+        for (let i = 1; i < notchPts.length; i++) {
+          cutPerimeter.push(notchPts[i]);
+        }
+      }
+      cutPerimeter.push([x3, 0]);
+
+      // 4. Side 2 Top Dust Flap [x3..x4]
+      cutPerimeter.push([x3 + dustRelief, -D + dustSlope]);
+      cutPerimeter.push([x3 + dustRelief + dustSlope * 0.6, -D]);
+      cutPerimeter.push([x4 - dustRelief - dustSlope * 0.6, -D]);
+      cutPerimeter.push([x4 - dustRelief, -D + dustSlope]);
+      cutPerimeter.push([x4, 0]);
+
+      // 5. Back Top Main Flap + Rounded Tuck Tab [x4..x5]
+      const topFlapY = -W;
+      const topTuckY = -(W + T);
+      cutPerimeter.push([x4, topFlapY]);
+      // Top-left rounded corner of tuck tab
+      const tlArc = sampleArc(x4 + tuckRadius, topTuckY + tuckRadius, tuckRadius, Math.PI, Math.PI * 1.5, 12);
+      for (const p of tlArc) cutPerimeter.push(p);
+      // Top-right rounded corner of tuck tab
+      const trArc = sampleArc(x5 - tuckRadius, topTuckY + tuckRadius, tuckRadius, Math.PI * 1.5, Math.PI * 2, 12);
+      for (const p of trArc) cutPerimeter.push(p);
+      cutPerimeter.push([x5, topFlapY]);
+      cutPerimeter.push([x5, H]);
+
+      // =======================================================================
+      // B. BUILD BOTTOM PROFILE (Depends on Box Style: RTE / STE / TTSB)
+      // =======================================================================
+      let bottomExtent = 0; // Maximum Y below H
+
+      if (style === 'RTE') {
+        // Reverse Tuck End: Bottom Tuck on Front [x2..x3], Open Edge on Back [x4..x5]
+        bottomExtent = W + T;
+
+        // 6. Back Bottom Edge [x5..x4] (Open receiving edge, optional thumb notch)
+        if (cfg.options.thumbNotch) {
+          const midB = (x4 + x5) / 2;
+          cutPerimeter.push([midB + notchR, H]);
+          const notchPts = sampleArc(midB, H, notchR, 0, -Math.PI, 14);
+          for (let i = 1; i < notchPts.length; i++) {
+            cutPerimeter.push(notchPts[i]);
+          }
+        }
+        cutPerimeter.push([x4, H]);
+
+        // 7. Side 2 Bottom Dust Flap [x4..x3]
+        cutPerimeter.push([x4 - dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x4 - dustRelief - dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x3 + dustRelief + dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x3 + dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x3, H]);
+
+        // 8. Front Bottom Main Flap + Rounded Tuck Tab [x3..x2]
+        const botFlapY = H + W;
+        const botTuckY = H + W + T;
+        cutPerimeter.push([x3, botFlapY]);
+        const brArc = sampleArc(x3 - tuckRadius, botTuckY - tuckRadius, tuckRadius, 0, Math.PI * 0.5, 12);
+        for (const p of brArc) cutPerimeter.push(p);
+        const blArc = sampleArc(x2 + tuckRadius, botTuckY - tuckRadius, tuckRadius, Math.PI * 0.5, Math.PI, 12);
+        for (const p of blArc) cutPerimeter.push(p);
+        cutPerimeter.push([x2, botFlapY]);
+        cutPerimeter.push([x2, H]);
+
+        // 9. Side 1 Bottom Dust Flap [x2..x1]
+        cutPerimeter.push([x2 - dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x2 - dustRelief - dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x1 + dustRelief + dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x1 + dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x1, H]);
+
+      } else if (style === 'STE') {
+        // Straight Tuck End: Bottom Tuck on Back [x4..x5], Open Edge on Front [x2..x3]
+        bottomExtent = W + T;
+
+        // 6. Back Bottom Main Flap + Rounded Tuck Tab [x5..x4]
+        const botFlapY = H + W;
+        const botTuckY = H + W + T;
+        cutPerimeter.push([x5, botFlapY]);
+        const brArc = sampleArc(x5 - tuckRadius, botTuckY - tuckRadius, tuckRadius, 0, Math.PI * 0.5, 12);
+        for (const p of brArc) cutPerimeter.push(p);
+        const blArc = sampleArc(x4 + tuckRadius, botTuckY - tuckRadius, tuckRadius, Math.PI * 0.5, Math.PI, 12);
+        for (const p of blArc) cutPerimeter.push(p);
+        cutPerimeter.push([x4, botFlapY]);
+        cutPerimeter.push([x4, H]);
+
+        // 7. Side 2 Bottom Dust Flap [x4..x3]
+        cutPerimeter.push([x4 - dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x4 - dustRelief - dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x3 + dustRelief + dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x3 + dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x3, H]);
+
+        // 8. Front Bottom Edge [x3..x2] (Open receiving edge, optional thumb notch)
+        if (cfg.options.thumbNotch) {
+          const midF = (x2 + x3) / 2;
+          cutPerimeter.push([midF + notchR, H]);
+          const notchPts = sampleArc(midF, H, notchR, 0, -Math.PI, 14);
+          for (let i = 1; i < notchPts.length; i++) {
+            cutPerimeter.push(notchPts[i]);
+          }
+        }
+        cutPerimeter.push([x2, H]);
+
+        // 9. Side 1 Bottom Dust Flap [x2..x1]
+        cutPerimeter.push([x2 - dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x2 - dustRelief - dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x1 + dustRelief + dustSlope * 0.6, H + D]);
+        cutPerimeter.push([x1 + dustRelief, H + D - dustSlope]);
+        cutPerimeter.push([x1, H]);
+
+      } else {
+        // Tuck Top Snap Bottom (1-2-3 Bottom)
+        bottomExtent = Math.max(snapMainH, snapSideH, snapBackH);
+
+        // 6. Back Snap-Anchor Flap [x5..x4] (tapered trapezoid)
+        const backInset = Math.min(10, L * 0.14);
+        cutPerimeter.push([x5 - backInset * 0.4, H + snapBackH * 0.65]);
+        cutPerimeter.push([x5 - backInset, H + snapBackH]);
+        cutPerimeter.push([x4 + backInset, H + snapBackH]);
+        cutPerimeter.push([x4 + backInset * 0.4, H + snapBackH * 0.65]);
+        cutPerimeter.push([x4, H]);
+
+        // 7. Side 2 Interlocking Snap Dust Flap [x4..x3]
+        cutPerimeter.push([x4 - dustRelief, H + snapSideH * 0.55]);
+        cutPerimeter.push([x4 - W * 0.35, H + snapSideH]);
+        cutPerimeter.push([x3 + W * 0.22, H + snapSideH]);
+        cutPerimeter.push([x3 + W * 0.22, H + snapSideH * 0.55]);
+        cutPerimeter.push([x3 + dustRelief, H + snapSideH * 0.45]);
+        cutPerimeter.push([x3, H]);
+
+        // 8. Front Main Snap-Lock Flap [x3..x2] (with tongue tab)
+        const tabInset = L * 0.22;
+        const shoulderY = H + snapMainH * 0.62;
+        cutPerimeter.push([x3 - dustRelief, shoulderY]);
+        cutPerimeter.push([x3 - tabInset, shoulderY]);
+        cutPerimeter.push([x3 - tabInset - 3, H + snapMainH]);
+        cutPerimeter.push([x2 + tabInset + 3, H + snapMainH]);
+        cutPerimeter.push([x2 + tabInset, shoulderY]);
+        cutPerimeter.push([x2 + dustRelief, shoulderY]);
+        cutPerimeter.push([x2, H]);
+
+        // 9. Side 1 Interlocking Snap Dust Flap [x2..x1]
+        cutPerimeter.push([x2 - dustRelief, H + snapSideH * 0.45]);
+        cutPerimeter.push([x2 - W * 0.22, H + snapSideH * 0.55]);
+        cutPerimeter.push([x2 - W * 0.22, H + snapSideH]);
+        cutPerimeter.push([x1 + W * 0.35, H + snapSideH]);
+        cutPerimeter.push([x1 + dustRelief, H + snapSideH * 0.55]);
+        cutPerimeter.push([x1, H]);
+      }
+
+      // Close the main outer Cut perimeter
+      addPoly('cut', cutPerimeter, true);
+
+      // Optional Tuck Lock Slits on Cut Layer
+      if (cfg.options.lockSlits) {
+        // Top tuck lock slits on Back [x4..x5] at y = -W
+        addLine('cut', x4, -W, x4 + slitLen, -W);
+        addLine('cut', x5 - slitLen, -W, x5, -W);
+        if (style === 'RTE') {
+          addLine('cut', x2, H + W, x2 + slitLen, H + W);
+          addLine('cut', x3 - slitLen, H + W, x3, H + W);
+        } else if (style === 'STE') {
+          addLine('cut', x4, H + W, x4 + slitLen, H + W);
+          addLine('cut', x5 - slitLen, H + W, x5, H + W);
+        }
+      }
+
+      // =======================================================================
+      // C. CREASE LINES (Dashed Fold / Score Lines)
+      // =======================================================================
+      // Vertical main body creases
+      addLine('crease', x1, 0, x1, H);
+      addLine('crease', x2, 0, x2, H);
+      addLine('crease', x3, 0, x3, H);
+      addLine('crease', x4, 0, x4, H);
+
+      // Top horizontal flap creases
+      addLine('crease', x1, 0, x2, 0); // Side 1 dust
+      addLine('crease', x3, 0, x4, 0); // Side 2 dust
+      addLine('crease', x4, 0, x5, 0); // Back top main flap
+      // Top tuck tab crease (between lock slits if enabled)
+      const slitGap = cfg.options.lockSlits ? slitLen : 0;
+      addLine('crease', x4 + slitGap, -W, x5 - slitGap, -W);
+
+      // Bottom horizontal flap creases
+      addLine('crease', x1, H, x2, H); // Side 1 bottom
+      addLine('crease', x3, H, x4, H); // Side 2 bottom
+      if (style === 'RTE') {
+        addLine('crease', x2, H, x3, H); // Front bottom main flap
+        addLine('crease', x2 + slitGap, H + W, x3 - slitGap, H + W);
+      } else if (style === 'STE') {
+        addLine('crease', x4, H, x5, H); // Back bottom main flap
+        addLine('crease', x4 + slitGap, H + W, x5 - slitGap, H + W);
+      } else {
+        // TTSB has creases across all 4 bottom flaps
+        addLine('crease', x2, H, x3, H);
+        addLine('crease', x4, H, x5, H);
+      }
+
+      // =======================================================================
+      // D. BLEED CONTOUR (Exact Outward Offset Perimeter by B mm, Zero Overlaps)
+      // =======================================================================
+      if (B > 0) {
+        const bleedPts = [];
+        const bClamped = Math.min(B, W * 0.45, L * 0.45);
+        const topTuckY = -(W + T);
+
+        // Left of Glue Flap
+        bleedPts.push([x0 - B, H - glueTaper + bClamped * 0.4]);
+        bleedPts.push([x0 - B, glueTaper - bClamped * 0.4]);
+        bleedPts.push([x1 - bClamped, -bClamped]);
+
+        // Side 1 Top Dust Flap outer bleed
+        bleedPts.push([x1 - bClamped, -D + dustSlope - bClamped * 0.4]);
+        bleedPts.push([x1 + dustRelief + dustSlope * 0.6 - bClamped * 0.4, -D - B]);
+        bleedPts.push([x2 - dustRelief - dustSlope * 0.6 + bClamped * 0.4, -D - B]);
+        bleedPts.push([x2 + bClamped, -D + dustSlope - bClamped * 0.4]);
+
+        // Across Front Top Edge (bridge cleanly if B is large)
+        const midFront = (x2 + x3) / 2;
+        if (x2 + bClamped < x3 - bClamped) {
+          bleedPts.push([x2 + bClamped, -B]);
+          bleedPts.push([x3 - bClamped, -B]);
+        } else {
+          bleedPts.push([midFront, -B]);
+        }
+
+        // Side 2 Top Dust Flap -> merges smoothly up into Back Top Flap (no self-intersection!)
+        bleedPts.push([x3 - bClamped, -D + dustSlope - bClamped * 0.4]);
+        bleedPts.push([x3 + dustRelief + dustSlope * 0.6 - bClamped * 0.4, -D - B]);
+        bleedPts.push([x4 - B, -D - B]);
+
+        // Back Top Flap + Concentric Rounded Tuck Corners (radius = tuckRadius + B)
+        const rB = tuckRadius + B;
+        const tlBleedArc = sampleArc(x4 + tuckRadius, topTuckY + tuckRadius, rB, Math.PI, Math.PI * 1.5, 12);
+        for (const p of tlBleedArc) bleedPts.push(p);
+        const trBleedArc = sampleArc(x5 - tuckRadius, topTuckY + tuckRadius, rB, Math.PI * 1.5, Math.PI * 2, 12);
+        for (const p of trBleedArc) bleedPts.push(p);
+
+        // Right edge of Back Panel
+        bleedPts.push([x5 + B, H + (style === 'RTE' ? B : 0)]);
+
+        // Bottom Bleed Profile based on Box Style
+        if (style === 'RTE') {
+          const botTuckY = H + W + T;
+          // Across Back Bottom Open Edge
+          bleedPts.push([x4 + bClamped, H + B]);
+          // Side 2 Bottom Dust Flap -> merges cleanly into Front Bottom Tuck Flap
+          bleedPts.push([x4 + bClamped, H + D - dustSlope + bClamped * 0.4]);
+          bleedPts.push([x4 - dustRelief - dustSlope * 0.6 + bClamped * 0.4, H + D + B]);
+          bleedPts.push([x3 + B, H + D + B]);
+          // Front Bottom Tuck Flap rounded corners
+          const brBleedArc = sampleArc(x3 - tuckRadius, botTuckY - tuckRadius, rB, 0, Math.PI * 0.5, 12);
+          for (const p of brBleedArc) bleedPts.push(p);
+          const blBleedArc = sampleArc(x2 + tuckRadius, botTuckY - tuckRadius, rB, Math.PI * 0.5, Math.PI, 12);
+          for (const p of blBleedArc) bleedPts.push(p);
+          // Merges cleanly into Side 1 Bottom Dust Flap
+          bleedPts.push([x2 - B, H + D + B]);
+          bleedPts.push([x1 + dustRelief + dustSlope * 0.6 - bClamped * 0.4, H + D + B]);
+          bleedPts.push([x1 - bClamped, H + D - dustSlope + bClamped * 0.4]);
+          bleedPts.push([x1 - bClamped, H + bClamped]);
+
+        } else if (style === 'STE') {
+          const botTuckY = H + W + T;
+          // Back Bottom Tuck Flap
+          const brBleedArc = sampleArc(x5 - tuckRadius, botTuckY - tuckRadius, rB, 0, Math.PI * 0.5, 12);
+          for (const p of brBleedArc) bleedPts.push(p);
+          const blBleedArc = sampleArc(x4 + tuckRadius, botTuckY - tuckRadius, rB, Math.PI * 0.5, Math.PI, 12);
+          for (const p of blBleedArc) bleedPts.push(p);
+          // Merges into Side 2 Bottom Dust Flap
+          bleedPts.push([x4 - B, H + D + B]);
+          bleedPts.push([x3 + dustRelief + dustSlope * 0.6 - bClamped * 0.4, H + D + B]);
+          bleedPts.push([x3 - bClamped, H + D - dustSlope + bClamped * 0.4]);
+          // Across Front Bottom Open Edge
+          if (x2 + bClamped < x3 - bClamped) {
+            bleedPts.push([x3 - bClamped, H + B]);
+            bleedPts.push([x2 + bClamped, H + B]);
+          } else {
+            bleedPts.push([midFront, H + B]);
+          }
+          // Side 1 Bottom Dust Flap
+          bleedPts.push([x2 + bClamped, H + D - dustSlope + bClamped * 0.4]);
+          bleedPts.push([x2 - dustRelief - dustSlope * 0.6 + bClamped * 0.4, H + D + B]);
+          bleedPts.push([x1 + dustRelief + dustSlope * 0.6 - bClamped * 0.4, H + D + B]);
+          bleedPts.push([x1 - bClamped, H + D - dustSlope + bClamped * 0.4]);
+          bleedPts.push([x1 - bClamped, H + bClamped]);
+
+        } else {
+          // TTSB Snap Bottom Bleed Envelope (cleanly wraps all 4 bottom flaps)
+          bleedPts.push([x5 + B, H + snapBackH * 0.65 + bClamped * 0.4]);
+          bleedPts.push([x5 - Math.min(10, L * 0.14) + bClamped * 0.4, H + snapBackH + B]);
+          bleedPts.push([x4 + bClamped * 0.2, H + snapBackH + B]);
+          bleedPts.push([x4 + bClamped * 0.2, H + snapSideH + B]);
+          bleedPts.push([x3 + B, H + snapSideH + B]);
+          bleedPts.push([x3 + B, H + snapMainH * 0.62 + B]);
+          bleedPts.push([x3 - L * 0.22 + B, H + snapMainH + B]);
+          bleedPts.push([x2 + L * 0.22 - B, H + snapMainH + B]);
+          bleedPts.push([x2 - B, H + snapMainH * 0.62 + B]);
+          bleedPts.push([x2 - B, H + snapSideH + B]);
+          bleedPts.push([x1 - bClamped, H + snapSideH * 0.55 + bClamped * 0.4]);
+          bleedPts.push([x1 - bClamped, H + bClamped]);
+        }
+
+        addPoly('bleed', bleedPts, true);
+      }
+
+      // =======================================================================
+      // E. GUIDES LAYER (Safe-Zone Margin Boxes, Alignment Crosshairs, Panel Labels)
+      // =======================================================================
+      const addSafeRect = (rx, ry, rw, rh) => {
+        const m = Math.min(margin, rw * 0.3, rh * 0.3);
+        if (rw - 2 * m <= 2 || rh - 2 * m <= 2) return;
+        addPoly(
+          'guides',
+          [
+            [rx + m, ry + m],
+            [rx + rw - m, ry + m],
+            [rx + rw - m, ry + rh - m],
+            [rx + m, ry + rh - m],
+          ],
+          true
+        );
+      };
+
+      // Safe-zone margins inside main body panels & top/bottom main flaps
+      addSafeRect(x1, 0, W, H); // Side 1
+      addSafeRect(x2, 0, L, H); // Front
+      addSafeRect(x3, 0, W, H); // Side 2
+      addSafeRect(x4, 0, L, H); // Back
+      addSafeRect(x4, -W, L, W); // Top Back Flap
+      if (style === 'RTE') {
+        addSafeRect(x2, H, L, W); // Bottom Front Flap
+      } else if (style === 'STE') {
+        addSafeRect(x4, H, L, W); // Bottom Back Flap
+      }
+
+      // Center alignment crosshairs on Front and Back panels
+      const crossSize = Math.min(6, L * 0.12, H * 0.12);
+      const frontCX = (x2 + x3) / 2;
+      const backCX = (x4 + x5) / 2;
+      const bodyCY = H / 2;
+      // Front crosshair
+      addLine('guides', frontCX - crossSize, bodyCY, frontCX + crossSize, bodyCY);
+      addLine('guides', frontCX, bodyCY - crossSize, frontCX, bodyCY + crossSize);
+      // Back crosshair
+      addLine('guides', backCX - crossSize, bodyCY, backCX + crossSize, bodyCY);
+      addLine('guides', backCX, bodyCY - crossSize, backCX, bodyCY + crossSize);
+
+      // Optional Panel Labels inside Guides layer
+      if (cfg.options.panelLabels) {
+        const labelSize = Math.max(3.2, Math.min(5.5, Math.min(L, W, H) * 0.095));
+        const smallLabelSize = Math.max(2.6, labelSize * 0.78);
+        layers.guides.push(
+          { type: 'text', x: (x0 + x1) / 2, y: H / 2, text: 'GLUE', size: smallLabelSize, anchor: 'middle', rotate: -90 },
+          { type: 'text', x: (x1 + x2) / 2, y: H / 2, text: 'SIDE', size: labelSize, anchor: 'middle', rotate: 0 },
+          { type: 'text', x: frontCX, y: H / 2 - crossSize - 3, text: 'FRONT', size: labelSize, anchor: 'middle', rotate: 0 },
+          { type: 'text', x: (x3 + x4) / 2, y: H / 2, text: 'SIDE', size: labelSize, anchor: 'middle', rotate: 0 },
+          { type: 'text', x: backCX, y: H / 2 - crossSize - 3, text: 'BACK', size: labelSize, anchor: 'middle', rotate: 0 },
+          { type: 'text', x: backCX, y: -W / 2, text: 'TOP FLAP', size: smallLabelSize, anchor: 'middle', rotate: 0 },
+          { type: 'text', x: backCX, y: -(W + T / 2), text: 'TUCK', size: smallLabelSize * 0.85, anchor: 'middle', rotate: 0 }
+        );
+      }
+
+      // =======================================================================
+      // F. DIMENSION LAYER (Technical Extension Lines, Arrowheads & MM Callouts)
+      // =======================================================================
+      const topExtent = W + T;
+      const cutMinX = x0;
+      const cutMaxX = x5;
+      const cutMinY = -topExtent;
+      const cutMaxY = H + bottomExtent;
+      const cutWidth = cutMaxX - cutMinX;
+      const cutHeight = cutMaxY - cutMinY;
+
+      const bleedWidth = cutWidth + 2 * B;
+      const bleedHeight = cutHeight + 2 * B;
+
+      const dimFontSize = Math.max(3.4, Math.min(5.2, Math.max(cutWidth, cutHeight) * 0.017));
+      const arrowLen = dimFontSize * 0.85;
+      const arrowHalfW = dimFontSize * 0.28;
+
+      /**
+       * Draws a horizontal technical dimension line between ax and bx at y = dimY,
+       * with extension lines coming from refY.
+       */
+      const addHDim = (ax, bx, refY, dimY, label) => {
+        const dir = dimY < refY ? -1 : 1;
+        const extGap = 2.5 * dir;
+        const extOver = 2.5 * dir;
+        // Extension lines
+        addLine('dimension', ax, refY + extGap, ax, dimY + extOver);
+        addLine('dimension', bx, refY + extGap, bx, dimY + extOver);
+        // Main dimension line
+        addLine('dimension', ax, dimY, bx, dimY);
+        // Left arrowhead
+        layers.dimension.push({
+          type: 'polygon',
+          points: [
+            [ax, dimY],
+            [ax + arrowLen, dimY - arrowHalfW],
+            [ax + arrowLen, dimY + arrowHalfW],
+          ],
+        });
+        // Right arrowhead
+        layers.dimension.push({
+          type: 'polygon',
+          points: [
+            [bx, dimY],
+            [bx - arrowLen, dimY - arrowHalfW],
+            [bx - arrowLen, dimY + arrowHalfW],
+          ],
+        });
+        // Text label
+        layers.dimension.push({
+          type: 'text',
+          x: (ax + bx) / 2,
+          y: dimY + (dir < 0 ? -2.2 : dimFontSize + 1.8),
+          text: label,
+          size: dimFontSize,
+          anchor: 'middle',
+          rotate: 0,
+        });
+      };
+
+      /**
+       * Draws a vertical technical dimension line between ay and by at x = dimX,
+       * with extension lines coming from refX.
+       */
+      const addVDim = (ay, by, refX, dimX, label) => {
+        const dir = dimX < refX ? -1 : 1;
+        const extGap = 2.5 * dir;
+        const extOver = 2.5 * dir;
+        addLine('dimension', refX + extGap, ay, dimX + extOver, ay);
+        addLine('dimension', refX + extGap, by, dimX + extOver, by);
+        addLine('dimension', dimX, ay, dimX, by);
+        // Top arrowhead
+        layers.dimension.push({
+          type: 'polygon',
+          points: [
+            [dimX, ay],
+            [dimX - arrowHalfW, ay + arrowLen],
+            [dimX + arrowHalfW, ay + arrowLen],
+          ],
+        });
+        // Bottom arrowhead
+        layers.dimension.push({
+          type: 'polygon',
+          points: [
+            [dimX, by],
+            [dimX - arrowHalfW, by - arrowLen],
+            [dimX + arrowHalfW, by - arrowLen],
+          ],
+        });
+        // Rotated label
+        layers.dimension.push({
+          type: 'text',
+          x: dimX + (dir < 0 ? -2.8 : 4.2),
+          y: (ay + by) / 2,
+          text: label,
+          size: dimFontSize,
+          anchor: 'middle',
+          rotate: -90,
+        });
+      };
+
+      const topDimY1 = cutMinY - B - 12;
+      const topDimY2 = topDimY1 - 13;
+      const rightDimX1 = cutMaxX + B + 12;
+      const rightDimX2 = rightDimX1 + 14;
+      const leftDimX1 = cutMinX - B - 12;
+
+      // Top panel width breakdown (G, W, L, W, L)
+      addHDim(x0, x1, cutMinY - B, topDimY1, `${fmt(G)}`);
+      addHDim(x1, x2, cutMinY - B, topDimY1, `W ${fmt(W)}`);
+      addHDim(x2, x3, cutMinY - B, topDimY1, `L ${fmt(L)}`);
+      addHDim(x3, x4, cutMinY - B, topDimY1, `W ${fmt(W)}`);
+      addHDim(x4, x5, cutMinY - B, topDimY1, `L ${fmt(L)}`);
+
+      // Overall Cut Width at top
+      addHDim(cutMinX, cutMaxX, topDimY1 - 3, topDimY2, `Total Cut Width: ${fmt(cutWidth)} mm`);
+
+      // Right vertical breakdown: Tuck (T), Top Flap (W), Height (H), Bottom
+      addVDim(-(W + T), -W, x5 + B, rightDimX1, `T ${fmt(T)}`);
+      addVDim(-W, 0, x5 + B, rightDimX1, `W ${fmt(W)}`);
+      addVDim(0, H, x5 + B, rightDimX1, `H ${fmt(H)}`);
+      if (bottomExtent > 0) {
+        addVDim(H, H + bottomExtent, x5 + B, rightDimX1, `${fmt(bottomExtent)}`);
+      }
+      // Overall Cut Height on far right
+      addVDim(cutMinY, cutMaxY, rightDimX1 + 3, rightDimX2, `Total Cut Height: ${fmt(cutHeight)} mm`);
+
+      // Left vertical Dust Flap callout
+      addVDim(-D, 0, x1 - B, leftDimX1, `Dust ${fmt(D)}`);
+
+      // Compute full bounding box including dimensions & bleed for clean framing/export
+      const pad = 12;
+      const bounds = {
+        cutMinX,
+        cutMaxX,
+        cutMinY,
+        cutMaxY,
+        cutWidth,
+        cutHeight,
+        bleedWidth,
+        bleedHeight,
+        viewMinX: (cfg.layers.dimension ? leftDimX1 - 12 : cutMinX - B) - pad,
+        viewMaxX: (cfg.layers.dimension ? rightDimX2 + 12 : cutMaxX + B) + pad,
+        viewMinY: (cfg.layers.dimension ? topDimY2 - 12 : cutMinY - B) - pad,
+        viewMaxY: (cutMaxY + B) + pad,
+      };
+      bounds.viewWidth = bounds.viewMaxX - bounds.viewMinX;
+      bounds.viewHeight = bounds.viewMaxY - bounds.viewMinY;
+
+      return { layers, bounds, params: { L, W, H, G, T, D, B, style } };
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE SVG RENDERER
+    // =========================================================================
+
+    function getDashArray(layerName) {
+      if (layerName === 'crease') return '3, 2';
+      if (layerName === 'guides') return '4, 1.5, 1, 1.5';
+      return null;
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+      return node;
+    }
+
+    function renderPreviewSvg() {
+      currentModel = buildDielineModel(state);
+      const { layers, bounds, params } = currentModel;
+
+      // Update UI Readouts
+      const cutStr = `${params.L ? fmt(bounds.cutWidth) : 0} × ${fmt(bounds.cutHeight)} mm`;
+      const bleedStr = `${fmt(bounds.bleedWidth)} × ${fmt(bounds.bleedHeight)} mm`;
+      el.topCutSize.textContent = cutStr;
+      el.topBleedSize.textContent = bleedStr;
+      el.sideCutSize.textContent = cutStr;
+      el.sideBleedSize.textContent = bleedStr;
+      el.mobileSheetSize.textContent = cutStr;
+      el.sideStrokeSize.textContent = `${Number(state.strokeWidth).toFixed(2)} mm`;
+      el.bleedBadge.textContent = `${fmt(state.bleed)}mm`;
+      el.dustMmReadout.textContent = `${fmt(params.D)}mm`;
+
+      // Sync color swatches in sidebar
+      el.swatchCut.style.background = state.colors.cut;
+      el.swatchCrease.style.borderColor = state.colors.crease;
+      el.swatchBleed.style.background = state.colors.bleed;
+      el.swatchGuides.style.borderColor = state.colors.guides;
+      el.swatchDimension.style.background = state.colors.dimension;
+
+      // Clear SVG
+      el.svg.innerHTML = '';
+
+      // Subtle white paper backdrop representing the Bleed bounding box
+      const paperGroup = createSvgEl('g', { id: 'PaperBackdrop' });
+      paperGroup.appendChild(
+        createSvgEl('rect', {
+          x: fmt(bounds.cutMinX - params.B - 4),
+          y: fmt(bounds.cutMinY - params.B - 4),
+          width: fmt(bounds.bleedWidth + 8),
+          height: fmt(bounds.bleedHeight + 8),
+          rx: 2,
+          fill: '#ffffff',
+          'fill-opacity': '0.88',
+          stroke: '#cbd5e1',
+          'stroke-width': 0.35,
+        })
+      );
+      el.svg.appendChild(paperGroup);
+
+      // Render layers in logical print order (back to front)
+      const order = [
+        { key: 'bleed', id: 'Bleed' },
+        { key: 'guides', id: 'Guides' },
+        { key: 'crease', id: 'Crease' },
+        { key: 'cut', id: 'Cut' },
+        { key: 'dimension', id: 'Dimensions' },
+      ];
+
+      const sw = Math.max(0.05, Number(state.strokeWidth) || 0.3);
+
+      for (const item of order) {
+        if (!state.layers[item.key]) continue;
+        const color = state.colors[item.key];
+        const dash = getDashArray(item.key);
+        const layerSW = item.key === 'guides' || item.key === 'dimension' ? Math.max(0.18, sw * 0.85) : sw;
+
+        const g = createSvgEl('g', {
+          id: item.id,
+          stroke: color,
+          'stroke-width': fmt(layerSW),
+          fill: 'none',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+        });
+        if (dash) g.setAttribute('stroke-dasharray', dash);
+
+        for (const prim of layers[item.key]) {
+          if (prim.type === 'line') {
+            g.appendChild(
+              createSvgEl('line', {
+                x1: fmt(prim.x1),
+                y1: fmt(prim.y1),
+                x2: fmt(prim.x2),
+                y2: fmt(prim.y2),
+              })
+            );
+          } else if (prim.type === 'polyline') {
+            const ptsStr = prim.points.map((p) => `${fmt(p[0])},${fmt(p[1])}`).join(' ');
+            g.appendChild(createSvgEl(prim.closed ? 'polygon' : 'polyline', { points: ptsStr }));
+          } else if (prim.type === 'polygon') {
+            const ptsStr = prim.points.map((p) => `${fmt(p[0])},${fmt(p[1])}`).join(' ');
+            g.appendChild(createSvgEl('polygon', { points: ptsStr, fill: color, stroke: 'none' }));
+          } else if (prim.type === 'text') {
+            const t = createSvgEl('text', {
+              x: fmt(prim.x),
+              y: fmt(prim.y),
+              fill: color,
+              stroke: 'none',
+              'font-family': 'Inter, Helvetica, Arial, sans-serif',
+              'font-size': fmt(prim.size),
+              'font-weight': item.key === 'dimension' ? '600' : '500',
+              'text-anchor': prim.anchor || 'middle',
+              'dominant-baseline': 'middle',
+            });
+            if (prim.rotate) {
+              t.setAttribute('transform', `rotate(${prim.rotate} ${fmt(prim.x)} ${fmt(prim.y)})`);
+            }
+            t.textContent = prim.text;
+            g.appendChild(t);
+          }
+        }
+        el.svg.appendChild(g);
+      }
+
+      updateLegend();
+      applyCameraViewBox();
+    }
+
+    function updateLegend() {
+      const items = [
+        { key: 'cut', label: 'Cut', style: 'solid' },
+        { key: 'crease', label: 'Crease', style: 'dashed' },
+        { key: 'bleed', label: `Bleed (${fmt(state.bleed)}mm)`, style: 'solid' },
+        { key: 'guides', label: 'Guides', style: 'dotted' },
+        { key: 'dimension', label: 'Dimension', style: 'solid' },
+      ];
+
+      el.legendItems.innerHTML = '';
+      let activeCount = 0;
+
+      for (const item of items) {
+        if (!state.layers[item.key]) continue;
+        activeCount++;
+        const color = state.colors[item.key];
+        const wrap = document.createElement('div');
+        wrap.className = 'flex items-center gap-1.5';
+        const line = document.createElement('span');
+        line.className = 'inline-block w-5';
+        if (item.style === 'solid') {
+          line.style.height = '2.5px';
+          line.style.backgroundColor = color;
+          line.style.borderRadius = '99px';
+        } else {
+          line.style.borderTop = `2.5px ${item.style} ${color}`;
+        }
+        const text = document.createElement('span');
+        text.className = 'font-medium text-slate-700';
+        text.textContent = item.label;
+        wrap.appendChild(line);
+        wrap.appendChild(text);
+        el.legendItems.appendChild(wrap);
+      }
+
+      const strokeInfo = document.createElement('div');
+      strokeInfo.className = 'flex items-center gap-1 pl-2 border-l border-slate-200 text-slate-500 font-mono text-[11px]';
+      strokeInfo.textContent = `Stroke: ${Number(state.strokeWidth).toFixed(2)}mm`;
+      el.legendItems.appendChild(strokeInfo);
+
+      if (activeCount === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'text-slate-400 italic';
+        empty.textContent = 'All layers hidden';
+        el.legendItems.prepend(empty);
+      }
+    }
+
+    // =========================================================================
+    // 6. PAN & ZOOM CAMERA CONTROLS
+    // =========================================================================
+
+    function fitToScreen() {
+      if (!currentModel) return;
+      const rect = el.viewport.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const { bounds } = currentModel;
+      const aspect = rect.width / rect.height;
+      const contentAspect = bounds.viewWidth / bounds.viewHeight;
+
+      const marginFactor = 1.14;
+      let vw, vh;
+      if (contentAspect > aspect) {
+        vw = bounds.viewWidth * marginFactor;
+        vh = vw / aspect;
+      } else {
+        vh = bounds.viewHeight * marginFactor;
+        vw = vh * aspect;
+      }
+
+      const cx = bounds.viewMinX + bounds.viewWidth / 2;
+      const cy = bounds.viewMinY + bounds.viewHeight / 2;
+
+      camera.width = vw;
+      camera.height = vh;
+      camera.x = cx - vw / 2;
+      camera.y = cy - vh / 2;
+      camera.baseViewWidth = vw;
+      camera.zoom = 1;
+
+      applyCameraViewBox();
+    }
+
+    function applyCameraViewBox() {
+      el.svg.setAttribute('viewBox', `${fmt(camera.x)} ${fmt(camera.y)} ${fmt(camera.width)} ${fmt(camera.height)}`);
+      const pct = Math.round((camera.baseViewWidth / camera.width) * 100);
+      el.zoomReadout.textContent = `${pct}%`;
+    }
+
+    function zoomByFactor(factor, clientX = null, clientY = null) {
+      const rect = el.viewport.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const newW = camera.width * factor;
+      const newH = camera.height * factor;
+
+      // Clamp zoom between 15% and 1200%
+      const nextRatio = camera.baseViewWidth / newW;
+      if (nextRatio < 0.15 || nextRatio > 12) return;
+
+      const relX = clientX !== null ? (clientX - rect.left) / rect.width : 0.5;
+      const relY = clientY !== null ? (clientY - rect.top) / rect.height : 0.5;
+
+      const worldX = camera.x + relX * camera.width;
+      const worldY = camera.y + relY * camera.height;
+
+      camera.width = newW;
+      camera.height = newH;
+      camera.x = worldX - relX * newW;
+      camera.y = worldY - relY * newH;
+
+      applyCameraViewBox();
+    }
+
+    // Mouse Pan & Wheel Zoom
+    el.viewport.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      camera.isPanning = true;
+      camera.startClientX = e.clientX;
+      camera.startClientY = e.clientY;
+      camera.startCamX = camera.x;
+      camera.startCamY = camera.y;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!camera.isPanning) return;
+      const rect = el.viewport.getBoundingClientRect();
+      const dx = ((e.clientX - camera.startClientX) / rect.width) * camera.width;
+      const dy = ((e.clientY - camera.startClientY) / rect.height) * camera.height;
+      camera.x = camera.startCamX - dx;
+      camera.y = camera.startCamY - dy;
+      applyCameraViewBox();
+    });
+
+    window.addEventListener('mouseup', () => {
+      camera.isPanning = false;
+    });
+
+    el.viewport.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.12 : 0.89;
+        zoomByFactor(factor, e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
+
+    // Touch Pan Support
+    let lastTouchDist = null;
+    el.viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) {
+          camera.isPanning = true;
+          camera.startClientX = e.touches[0].clientX;
+          camera.startClientY = e.touches[0].clientY;
+          camera.startCamX = camera.x;
+          camera.startCamY = camera.y;
+        } else if (e.touches.length === 2) {
+          camera.isPanning = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          lastTouchDist = Math.hypot(dx, dy);
+        }
+      },
+      { passive: true }
+    );
+
+    el.viewport.addEventListener(
+      'touchmove',
+      (e) => {
+        if (e.touches.length === 1 && camera.isPanning) {
+          e.preventDefault();
+          const rect = el.viewport.getBoundingClientRect();
+          const dx = ((e.touches[0].clientX - camera.startClientX) / rect.width) * camera.width;
+          const dy = ((e.touches[0].clientY - camera.startClientY) / rect.height) * camera.height;
+          camera.x = camera.startCamX - dx;
+          camera.y = camera.startCamY - dy;
+          applyCameraViewBox();
+        } else if (e.touches.length === 2 && lastTouchDist) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const factor = lastTouchDist / dist;
+          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          zoomByFactor(factor, midX, midY);
+          lastTouchDist = dist;
+        }
+      },
+      { passive: false }
+    );
+
+    el.viewport.addEventListener('touchend', () => {
+      camera.isPanning = false;
+      lastTouchDist = null;
+    });
+
+    // =========================================================================
+    // 7. 1:1 MILLIMETER VECTOR EXPORTERS (SVG, PDF, EPS, DXF)
+    // =========================================================================
+
+    function getBaseFilename() {
+      const { L, W, H, style } = currentModel.params;
+      return `dieline_${style}_${fmt(L)}x${fmt(W)}x${fmt(H)}mm`;
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7A. SVG EXPORTER (1:1 mm scale, named Illustrator layer groups)
+    // -------------------------------------------------------------------------
+    function exportSVG() {
+      const { layers, bounds } = currentModel;
+      const w = fmt(bounds.viewWidth);
+      const h = fmt(bounds.viewHeight);
+      const vx = fmt(bounds.viewMinX);
+      const vy = fmt(bounds.viewMinY);
+      const sw = Math.max(0.05, Number(state.strokeWidth) || 0.3);
+
+      const order = [
+        { key: 'bleed', id: 'Bleed' },
+        { key: 'guides', id: 'Guides' },
+        { key: 'crease', id: 'Crease' },
+        { key: 'cut', id: 'Cut' },
+        { key: 'dimension', id: 'Dimensions' },
+      ];
+
+      let out = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n`;
+      out += `<!-- Generated by Dieline generator | True 1:1 Millimeter Scale -->\n`;
+      out += `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="${vx} ${vy} ${w} ${h}">\n`;
+
+      for (const item of order) {
+        if (!state.layers[item.key]) continue;
+        const color = state.colors[item.key];
+        const dash = getDashArray(item.key);
+        const layerSW = item.key === 'guides' || item.key === 'dimension' ? Math.max(0.18, sw * 0.85) : sw;
+
+        out += `  <g id="${item.id}" stroke="${color}" stroke-width="${fmt(layerSW)}" fill="none" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}>\n`;
+
+        for (const prim of layers[item.key]) {
+          if (prim.type === 'line') {
+            out += `    <line x1="${fmt(prim.x1)}" y1="${fmt(prim.y1)}" x2="${fmt(prim.x2)}" y2="${fmt(prim.y2)}" />\n`;
+          } else if (prim.type === 'polyline') {
+            const pts = prim.points.map((p) => `${fmt(p[0])},${fmt(p[1])}`).join(' ');
+            const tag = prim.closed ? 'polygon' : 'polyline';
+            out += `    <${tag} points="${pts}" />\n`;
+          } else if (prim.type === 'polygon') {
+            const pts = prim.points.map((p) => `${fmt(p[0])},${fmt(p[1])}`).join(' ');
+            out += `    <polygon points="${pts}" fill="${color}" stroke="none" />\n`;
+          } else if (prim.type === 'text') {
+            const safeText = String(prim.text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const rot = prim.rotate ? ` transform="rotate(${prim.rotate} ${fmt(prim.x)} ${fmt(prim.y)})"` : '';
+            out += `    <text x="${fmt(prim.x)}" y="${fmt(prim.y)}" fill="${color}" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="${fmt(prim.size)}" text-anchor="${prim.anchor || 'middle'}" dominant-baseline="middle"${rot}>${safeText}</text>\n`;
+          }
+        }
+        out += `  </g>\n`;
+      }
+
+      out += `</svg>\n`;
+      triggerDownload(out, `${getBaseFilename()}.svg`, 'image/svg+xml;charset=utf-8');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7B. PURE JS 1:1 VECTOR PDF EXPORTER (1 mm = 2.83464567 pt)
+    // -------------------------------------------------------------------------
+    function exportPDF() {
+      const MM_TO_PT = 72 / 25.4;
+      const { layers, bounds } = currentModel;
+      const pageW = bounds.viewWidth * MM_TO_PT;
+      const pageH = bounds.viewHeight * MM_TO_PT;
+      const sw = Math.max(0.05, Number(state.strokeWidth) || 0.3);
+
+      // Convert SVG mm (top-left origin) to PDF pt (bottom-left origin)
+      const px = (x) => ((x - bounds.viewMinX) * MM_TO_PT).toFixed(3);
+      const py = (y) => ((bounds.viewMaxY - y) * MM_TO_PT).toFixed(3);
+
+      const escapePdfText = (str) => String(str).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+
+      const order = [
+        { key: 'bleed', id: 'Bleed' },
+        { key: 'guides', id: 'Guides' },
+        { key: 'crease', id: 'Crease' },
+        { key: 'cut', id: 'Cut' },
+        { key: 'dimension', id: 'Dimensions' },
+      ];
+
+      let stream = `1 J 1 j\n`; // Round line caps & joins
+
+      for (const item of order) {
+        if (!state.layers[item.key]) continue;
+        const [r, g, b] = hexToRgb01(state.colors[item.key]);
+        const layerSW = (item.key === 'guides' || item.key === 'dimension' ? Math.max(0.18, sw * 0.85) : sw) * MM_TO_PT;
+
+        stream += `q\n`;
+        stream += `${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} RG\n`;
+        stream += `${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} rg\n`;
+        stream += `${layerSW.toFixed(3)} w\n`;
+
+        if (item.key === 'crease') {
+          stream += `[${(3 * MM_TO_PT).toFixed(2)} ${(2 * MM_TO_PT).toFixed(2)}] 0 d\n`;
+        } else if (item.key === 'guides') {
+          stream += `[${(4 * MM_TO_PT).toFixed(2)} ${(1.5 * MM_TO_PT).toFixed(2)} ${(1 * MM_TO_PT).toFixed(2)} ${(1.5 * MM_TO_PT).toFixed(2)}] 0 d\n`;
+        } else {
+          stream += `[] 0 d\n`;
+        }
+
+        for (const prim of layers[item.key]) {
+          if (prim.type === 'line') {
+            stream += `${px(prim.x1)} ${py(prim.y1)} m ${px(prim.x2)} ${py(prim.y2)} l S\n`;
+          } else if (prim.type === 'polyline' && prim.points.length > 1) {
+            stream += `${px(prim.points[0][0])} ${py(prim.points[0][1])} m\n`;
+            for (let i = 1; i < prim.points.length; i++) {
+              stream += `${px(prim.points[i][0])} ${py(prim.points[i][1])} l\n`;
+            }
+            stream += prim.closed ? `h S\n` : `S\n`;
+          } else if (prim.type === 'polygon' && prim.points.length > 2) {
+            stream += `${px(prim.points[0][0])} ${py(prim.points[0][1])} m\n`;
+            for (let i = 1; i < prim.points.length; i++) {
+              stream += `${px(prim.points[i][0])} ${py(prim.points[i][1])} l\n`;
+            }
+            stream += `h f\n`;
+          } else if (prim.type === 'text') {
+            const fontSizePt = prim.size * MM_TO_PT;
+            const textStr = escapePdfText(prim.text);
+            // Approximate text width for centering in Helvetica
+            const approxW = textStr.length * fontSizePt * 0.52;
+            const tx = (prim.x - bounds.viewMinX) * MM_TO_PT;
+            const ty = (bounds.viewMaxY - prim.y) * MM_TO_PT;
+
+            stream += `BT\n/F1 ${fontSizePt.toFixed(2)} Tf\n`;
+            if (prim.rotate === -90) {
+              // 90 deg CCW in PDF coordinates
+              stream += `0 1 -1 0 ${(tx + fontSizePt * 0.32).toFixed(3)} ${(ty - approxW / 2).toFixed(3)} Tm\n`;
+            } else {
+              stream += `1 0 0 1 ${(tx - approxW / 2).toFixed(3)} ${(ty - fontSizePt * 0.32).toFixed(3)} Tm\n`;
+            }
+            stream += `(${textStr}) Tj\nET\n`;
+          }
+        }
+        stream += `Q\n`;
+      }
+
+      // Assemble PDF 1.4 document with exact byte offsets
+      const encoder = new TextEncoder();
+      const byteLen = (s) => encoder.encode(s).length;
+
+      const objects = [
+        `1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`,
+        `2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n`,
+        `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(3)} ${pageH.toFixed(3)}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`,
+        `4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n`,
+        `5 0 obj\n<< /Length ${byteLen(stream)} >>\nstream\n${stream}endstream\nendobj\n`,
+      ];
+
+      let pdf = `%PDF-1.4\n%\xE2\xE3\xCF\xD3\n`;
+      const offsets = [0];
+      for (const obj of objects) {
+        offsets.push(byteLen(pdf));
+        pdf += obj;
+      }
+
+      const xrefStart = byteLen(pdf);
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += `0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
+
+      triggerDownload(pdf, `${getBaseFilename()}.pdf`, 'application/pdf');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7C. PURE JS 1:1 VECTOR EPS EXPORTER (Adobe Illustrator & CorelDRAW)
+    // -------------------------------------------------------------------------
+    function exportEPS() {
+      const MM_TO_PT = 72 / 25.4;
+      const { layers, bounds } = currentModel;
+      const pageW = bounds.viewWidth * MM_TO_PT;
+      const pageH = bounds.viewHeight * MM_TO_PT;
+      const sw = Math.max(0.05, Number(state.strokeWidth) || 0.3);
+
+      const px = (x) => ((x - bounds.viewMinX) * MM_TO_PT).toFixed(3);
+      const py = (y) => ((bounds.viewMaxY - y) * MM_TO_PT).toFixed(3);
+      const escapePs = (str) => String(str).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+
+      let eps = `%!PS-Adobe-3.0 EPSF-3.0\n`;
+      eps += `%%Title: ${getBaseFilename()}\n`;
+      eps += `%%Creator: Dieline generator\n`;
+      eps += `%%BoundingBox: 0 0 ${Math.ceil(pageW)} ${Math.ceil(pageH)}\n`;
+      eps += `%%HiResBoundingBox: 0 0 ${pageW.toFixed(3)} ${pageH.toFixed(3)}\n`;
+      eps += `%%EndComments\n`;
+      eps += `1 setlinecap 1 setlinejoin\n`;
+
+      const order = ['bleed', 'guides', 'crease', 'cut', 'dimension'];
+
+      for (const key of order) {
+        if (!state.layers[key]) continue;
+        const [r, g, b] = hexToRgb01(state.colors[key]);
+        const layerSW = (key === 'guides' || key === 'dimension' ? Math.max(0.18, sw * 0.85) : sw) * MM_TO_PT;
+
+        eps += `gsave\n`;
+        eps += `${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} setrgbcolor\n`;
+        eps += `${layerSW.toFixed(3)} setlinewidth\n`;
+
+        if (key === 'crease') {
+          eps += `[${(3 * MM_TO_PT).toFixed(2)} ${(2 * MM_TO_PT).toFixed(2)}] 0 setdash\n`;
+        } else if (key === 'guides') {
+          eps += `[${(4 * MM_TO_PT).toFixed(2)} ${(1.5 * MM_TO_PT).toFixed(2)} ${(1 * MM_TO_PT).toFixed(2)} ${(1.5 * MM_TO_PT).toFixed(2)}] 0 setdash\n`;
+        } else {
+          eps += `[] 0 setdash\n`;
+        }
+
+        for (const prim of layers[key]) {
+          if (prim.type === 'line') {
+            eps += `newpath ${px(prim.x1)} ${py(prim.y1)} moveto ${px(prim.x2)} ${py(prim.y2)} lineto stroke\n`;
+          } else if (prim.type === 'polyline' && prim.points.length > 1) {
+            eps += `newpath ${px(prim.points[0][0])} ${py(prim.points[0][1])} moveto\n`;
+            for (let i = 1; i < prim.points.length; i++) {
+              eps += `${px(prim.points[i][0])} ${py(prim.points[i][1])} lineto\n`;
+            }
+            eps += prim.closed ? `closepath stroke\n` : `stroke\n`;
+          } else if (prim.type === 'polygon' && prim.points.length > 2) {
+            eps += `newpath ${px(prim.points[0][0])} ${py(prim.points[0][1])} moveto\n`;
+            for (let i = 1; i < prim.points.length; i++) {
+              eps += `${px(prim.points[i][0])} ${py(prim.points[i][1])} lineto\n`;
+            }
+            eps += `closepath fill\n`;
+          } else if (prim.type === 'text') {
+            const fontSizePt = prim.size * MM_TO_PT;
+            const textStr = escapePs(prim.text);
+            eps += `gsave /Helvetica findfont ${fontSizePt.toFixed(2)} scalefont setfont\n`;
+            eps += `${px(prim.x)} ${py(prim.y)} translate\n`;
+            if (prim.rotate === -90) eps += `90 rotate\n`;
+            eps += `(${textStr}) dup stringwidth pop -2 div ${(fontSizePt * -0.32).toFixed(2)} moveto show grestore\n`;
+          }
+        }
+        eps += `grestore\n`;
+      }
+
+      eps += `%%EOF\n`;
+      triggerDownload(eps, `${getBaseFilename()}.eps`, 'application/postscript');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7D. PURE JS 1:1 MILLIMETER AUTOCAD DXF EXPORTER (R12 Format)
+    // -------------------------------------------------------------------------
+    function exportDXF() {
+      const { layers, bounds } = currentModel;
+      // Flip Y so positive Y is UP in standard CAD coordinates
+      const dy = (y) => fmt(bounds.viewMaxY - y);
+      const dx = (x) => fmt(x - bounds.viewMinX);
+
+      const layerDefs = [
+        { key: 'cut', name: 'CUT', ltype: 'CONTINUOUS' },
+        { key: 'crease', name: 'CREASE', ltype: 'DASHED' },
+        { key: 'bleed', name: 'BLEED', ltype: 'CONTINUOUS' },
+        { key: 'guides', name: 'GUIDES', ltype: 'DASHDOT' },
+        { key: 'dimension', name: 'DIMENSIONS', ltype: 'CONTINUOUS' },
+      ];
+
+      let dxf = '';
+      const add = (code, val) => {
+        dxf += `${code}\n${val}\n`;
+      };
+
+      // HEADER SECTION (Units = Millimeters)
+      add(0, 'SECTION');
+      add(2, 'HEADER');
+      add(9, '$ACADVER'); add(1, 'AC1009');
+      add(9, '$MEASUREMENT'); add(70, 1);
+      add(9, '$INSUNITS'); add(70, 4);
+      add(0, 'ENDSEC');
+
+      // TABLES SECTION (LTYPES & LAYERS)
+      add(0, 'SECTION');
+      add(2, 'TABLES');
+
+      // LTYPE Table
+      add(0, 'TABLE'); add(2, 'LTYPE'); add(70, 3);
+      // CONTINUOUS
+      add(0, 'LTYPE'); add(2, 'CONTINUOUS'); add(70, 0); add(3, 'Solid line'); add(72, 65); add(73, 0); add(40, 0.0);
+      // DASHED
+      add(0, 'LTYPE'); add(2, 'DASHED'); add(70, 0); add(3, 'Dashed __ __ __'); add(72, 65); add(73, 2); add(40, 5.0); add(49, 3.0); add(49, -2.0);
+      // DASHDOT
+      add(0, 'LTYPE'); add(2, 'DASHDOT'); add(70, 0); add(3, 'Dash dot __ . __'); add(72, 65); add(73, 4); add(40, 8.0); add(49, 4.0); add(49, -1.5); add(49, 1.0); add(49, -1.5);
+      add(0, 'ENDTAB');
+
+      // LAYER Table
+      add(0, 'TABLE'); add(2, 'LAYER'); add(70, layerDefs.length);
+      for (const ld of layerDefs) {
+        add(0, 'LAYER');
+        add(2, ld.name);
+        add(70, 0);
+        add(62, hexToAci(state.colors[ld.key]));
+        add(6, ld.ltype);
+      }
+      add(0, 'ENDTAB');
+      add(0, 'ENDSEC');
+
+      // ENTITIES SECTION
+      add(0, 'SECTION');
+      add(2, 'ENTITIES');
+
+      for (const ld of layerDefs) {
+        if (!state.layers[ld.key]) continue;
+        for (const prim of layers[ld.key]) {
+          if (prim.type === 'line') {
+            add(0, 'LINE');
+            add(8, ld.name);
+            add(10, dx(prim.x1)); add(20, dy(prim.y1)); add(30, 0);
+            add(11, dx(prim.x2)); add(21, dy(prim.y2)); add(31, 0);
+          } else if ((prim.type === 'polyline' || prim.type === 'polygon') && prim.points.length > 1) {
+            const isClosed = prim.type === 'polygon' || prim.closed;
+            add(0, 'POLYLINE');
+            add(8, ld.name);
+            add(66, 1);
+            add(70, isClosed ? 1 : 0);
+            for (const p of prim.points) {
+              add(0, 'VERTEX');
+              add(8, ld.name);
+              add(10, dx(p[0])); add(20, dy(p[1])); add(30, 0);
+            }
+            add(0, 'SEQEND');
+          } else if (prim.type === 'text') {
+            add(0, 'TEXT');
+            add(8, ld.name);
+            add(10, dx(prim.x)); add(20, dy(prim.y)); add(30, 0);
+            add(40, fmt(prim.size * 0.85));
+            add(1, prim.text);
+            if (prim.rotate === -90) {
+              add(50, 90);
+            }
+            add(72, 1); // Center horizontal
+            add(11, dx(prim.x)); add(21, dy(prim.y)); add(31, 0);
+          }
+        }
+      }
+
+      add(0, 'ENDSEC');
+      add(0, 'EOF');
+
+      triggerDownload(dxf, `${getBaseFilename()}.dxf`, 'application/dxf');
+    }
+
+    // =========================================================================
+    // 8. UI EVENT BINDINGS & TOAST FEEDBACK
+    // =========================================================================
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastText.textContent = msg;
+      el.toast.classList.remove('translate-y-20', 'opacity-0');
+      el.toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.add('translate-y-20', 'opacity-0');
+        el.toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function readInputsAndUpdate(refit = false) {
+      const rawL = parseFloat(el.inputLength.value);
+      const rawW = parseFloat(el.inputWidth.value);
+      const rawH = parseFloat(el.inputHeight.value);
+
+      let warning = '';
+      if (isNaN(rawL) || rawL < 15 || isNaN(rawW) || rawW < 15 || isNaN(rawH) || rawH < 15) {
+        warning = 'Minimum recommended box dimension is 15 mm.';
+      }
+      if (warning) {
+        el.validationMsg.textContent = warning;
+        el.validationMsg.classList.remove('hidden');
+      } else {
+        el.validationMsg.classList.add('hidden');
+      }
+
+      state.style = el.boxStyle.value;
+      state.L = Math.max(15, isNaN(rawL) ? 80 : rawL);
+      state.W = Math.max(15, isNaN(rawW) ? 50 : rawW);
+      state.H = Math.max(15, isNaN(rawH) ? 120 : rawH);
+
+      state.strokeWidth = Math.max(0.05, parseFloat(el.inputStroke.value) || 0.3);
+      state.bleed = Math.max(0, isNaN(parseFloat(el.inputBleed.value)) ? 2.5 : parseFloat(el.inputBleed.value));
+      state.glueWidth = Math.max(6, parseFloat(el.inputGlue.value) || 15);
+      state.tuckHeight = Math.max(6, parseFloat(el.inputTuck.value) || 15);
+      state.dustRatio = Math.max(30, Math.min(95, parseFloat(el.inputDustRatio.value) || 65));
+      state.guideMargin = Math.max(1, parseFloat(el.inputGuideMargin.value) || 3);
+
+      state.layers.cut = el.chkCut.checked;
+      state.layers.crease = el.chkCrease.checked;
+      state.layers.bleed = el.chkBleed.checked;
+      state.layers.guides = el.chkGuides.checked;
+      state.layers.dimension = el.chkDimension.checked;
+
+      state.colors.cut = el.colorCut.value;
+      state.colors.crease = el.colorCrease.value;
+      state.colors.bleed = el.colorBleed.value;
+      state.colors.guides = el.colorGuides.value;
+      state.colors.dimension = el.colorDimension.value;
+
+      state.options.panelLabels = el.chkPanelLabels.checked;
+      state.options.lockSlits = el.chkLockSlits.checked;
+      state.options.thumbNotch = el.chkThumbNotch.checked;
+
+      renderPreviewSvg();
+      if (refit) fitToScreen();
+    }
+
+    function resetToDefaults() {
+      state = JSON.parse(JSON.stringify(DEFAULTS));
+      el.boxStyle.value = state.style;
+      el.inputLength.value = state.L;
+      el.inputWidth.value = state.W;
+      el.inputHeight.value = state.H;
+      el.inputStroke.value = state.strokeWidth;
+      el.inputBleed.value = state.bleed;
+      el.inputGlue.value = state.glueWidth;
+      el.inputTuck.value = state.tuckHeight;
+      el.inputDustRatio.value = state.dustRatio;
+      el.inputGuideMargin.value = state.guideMargin;
+
+      el.chkCut.checked = state.layers.cut;
+      el.chkCrease.checked = state.layers.crease;
+      el.chkBleed.checked = state.layers.bleed;
+      el.chkGuides.checked = state.layers.guides;
+      el.chkDimension.checked = state.layers.dimension;
+
+      el.colorCut.value = state.colors.cut;
+      el.colorCrease.value = state.colors.crease;
+      el.colorBleed.value = state.colors.bleed;
+      el.colorGuides.value = state.colors.guides;
+      el.colorDimension.value = state.colors.dimension;
+
+      el.chkPanelLabels.checked = state.options.panelLabels;
+      el.chkLockSlits.checked = state.options.lockSlits;
+      el.chkThumbNotch.checked = state.options.thumbNotch;
+
+      el.validationMsg.classList.add('hidden');
+      renderPreviewSvg();
+      fitToScreen();
+      showToast('Reset all settings to defaults');
+    }
+
+    // Bind live real-time inputs
+    const dimensionInputs = [el.boxStyle, el.inputLength, el.inputWidth, el.inputHeight];
+    dimensionInputs.forEach((node) => {
+      node.addEventListener('input', () => readInputsAndUpdate(true));
+      node.addEventListener('change', () => readInputsAndUpdate(true));
+    });
+
+    const liveInputs = [
+      el.chkCut, el.chkCrease, el.chkBleed, el.chkGuides, el.chkDimension,
+      el.colorCut, el.colorCrease, el.colorBleed, el.colorGuides, el.colorDimension,
+      el.inputStroke, el.inputBleed, el.inputGlue, el.inputTuck, el.inputDustRatio, el.inputGuideMargin,
+      el.chkPanelLabels, el.chkLockSlits, el.chkThumbNotch,
+    ];
+    liveInputs.forEach((node) => {
+      node.addEventListener('input', () => readInputsAndUpdate(false));
+      node.addEventListener('change', () => readInputsAndUpdate(false));
+    });
+
+    // Advance options collapse toggle
+    el.toggleAdvanceBtn.addEventListener('click', () => {
+      el.advancePanel.classList.toggle('hidden');
+      el.advanceChevron.classList.toggle('rotate-180');
+    });
+
+    // Reset button
+    el.btnResetDefaults.addEventListener('click', resetToDefaults);
+
+    // Zoom toolbar buttons
+    el.btnZoomIn.addEventListener('click', () => zoomByFactor(0.8));
+    el.btnZoomOut.addEventListener('click', () => zoomByFactor(1.25));
+    el.btnFitScreen.addEventListener('click', fitToScreen);
+
+    // Download buttons
+    el.btnDownloadSVG.addEventListener('click', exportSVG);
+    el.btnDownloadPDF.addEventListener('click', exportPDF);
+    el.btnDownloadEPS.addEventListener('click', exportEPS);
+    el.btnDownloadDXF.addEventListener('click', exportDXF);
+
+    // Mobile sidebar drawer controls
+    const toggleMobileSidebar = (forceClose = false) => {
+      const isOpen = !el.sidebar.classList.contains('-translate-x-full');
+      if (forceClose || isOpen) {
+        el.sidebar.classList.add('-translate-x-full');
+        el.mobileBackdrop.classList.add('hidden');
+      } else {
+        el.sidebar.classList.remove('-translate-x-full');
+        el.mobileBackdrop.classList.remove('hidden');
+      }
+    };
+    el.mobileMenuBtn.addEventListener('click', () => toggleMobileSidebar(false));
+    el.mobileBackdrop.addEventListener('click', () => toggleMobileSidebar(true));
+
+    // Refit cleanly on window resize
+    window.addEventListener('resize', () => {
+      fitToScreen();
+    });
+
+    // Initial Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPreviewSvg();
+      fitToScreen();
+    });
+  </script>
+</body>
+</html>
