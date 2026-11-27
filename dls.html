@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dieline Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#172334;font:14px/1.45 Arial,sans-serif}
+header{background:#111e2d;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:#c2cfdd;font-size:12px}
+main{max-width:1600px;margin:auto;padding:16px;display:grid;grid-template-columns:330px 1fr;gap:16px}
+.panel,.work{background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:16px;box-shadow:0 3px 14px #14253a0a}
+.panel{height:max-content}
+.panel h2{font-size:14px;margin:0 0 10px}
+.section{border-bottom:1px solid #e2e8ef;padding-bottom:12px;margin-bottom:12px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px}
+.field{margin-bottom:9px}
+input,select{width:100%;padding:9px;border:1px solid #cbd5df;border-radius:7px;background:#fff;font:inherit}
+.two,.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check{display:flex;align-items:center;gap:7px;font-size:12px;margin:0;font-weight:normal}
+.check input{width:15px;height:15px;margin:0}
+.dot{margin-left:auto;width:10px;height:10px;border-radius:2px}
+.hint{font-size:11px;color:#687789;margin:6px 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{border:0;border-radius:8px;padding:10px;background:#1769aa;color:#fff;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.alt{background:#eaf0f5;color:#26394c}
+.work{min-width:0}
+.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.toolbar small,.status{color:#687789;font-size:11px}
+.toolbar small.err{color:#c62828;font-weight:bold}
+.canvas{height:680px;border:1px solid #dce3eb;border-radius:9px;overflow:hidden;background-color:#fff;background-image:linear-gradient(#edf1f5 1px,transparent 1px),linear-gradient(90deg,#edf1f5 1px,transparent 1px);background-size:20px 20px}
+.canvas svg{display:block;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;color:#687789;font-size:11px}
+.legend i{display:inline-block;width:18px;border-top:2px solid;margin-right:5px}
+.note{background:#f2f6fa;padding:9px;border-radius:7px;font-size:11px;color:#526276}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.canvas{height:520px}}
+@page{margin:10mm}
+@media print{
+header,.panel,.toolbar,.legend,.status,.note{display:none!important}
+body,main{padding:0;background:#fff;display:block}
+.work{border:0;box-shadow:none;padding:0}
+.canvas{height:auto;border:0;background:none!important}
+.canvas svg{height:auto;width:100%}
+}
+</style>
+</head>
+<body>
+<header><h1>Dieline Studio</h1><p>Parametric packaging templates · millimetre units · editable vector export</p></header>
+<main>
+<aside class="panel">
+<div class="section"><h2>Box construction</h2>
+<div class="field"><label for="type">Box style</label>
+<select id="type">
+<option value="ste">Straight Tuck End (STE)</option>
+<option value="rte">Reverse Tuck End (RTE)</option>
+<option value="auto">Auto-lock / crash-lock concept</option>
+<option value="mailer">Mailer / e-commerce box</option>
+<option value="tray">Four-corner tray</option>
+<option value="sleeve">Sleeve / wraparound</option>
+<option value="two">Two-piece lid &amp; base</option>
+<option value="gable">Gable-top carton</option>
+<option value="pillow">Pillow box</option>
+</select></div>
+<div class="two">
+<div class="field"><label for="L">Length (mm)</label><input id="L" type="number" min="10" value="250" step=".1"></div>
+<div class="field"><label for="W">Width (mm)</label><input id="W" type="number" min="10" value="80" step=".1"></div>
+</div>
+<div class="field"><label for="H">Height (mm)</label><input id="H" type="number" min="10" value="250" step=".1"></div>
+<div class="two">
+<div class="field"><label for="stroke">Stroke (mm)</label><input id="stroke" type="number" min=".05" value=".3" step=".05"></div>
+<div class="field"><label for="board">Board thickness</label><input id="board" type="number" min="0" value=".5" step=".1"></div>
+</div>
+<p class="hint">Finished internal dimensions. Board thickness is used as the lid clearance in the two-piece box.</p></div>
+
+<div class="section"><h2>Flap &amp; bleed settings</h2>
+<div class="two">
+<div class="field"><label for="glue">Glue flap (mm)</label><input id="glue" type="number" value="18" min="5"></div>
+<div class="field"><label for="flap">Tuck / wall flap (mm)</label><input id="flap" type="number" value="35" min="5"></div>
+</div>
+<div class="two">
+<div class="field"><label for="dust">Dust flap (%)</label><input id="dust" type="number" value="55" min="10" max="100"></div>
+<div class="field"><label for="bleed">Bleed (mm)</label><input id="bleed" type="number" value="2.5" min="0" step=".1"></div>
+</div></div>
+
+<div class="section"><h2>Visible layers</h2>
+<div class="checks">
+<label class="check"><input id="guides" type="checkbox" checked>Guides<i class="dot" style="background:#89939e"></i></label>
+<label class="check"><input id="dimension" type="checkbox" checked>Dimensions<i class="dot" style="background:#1769aa"></i></label>
+<label class="check"><input id="cut" type="checkbox" checked>Cut<i class="dot" style="background:#e53935"></i></label>
+<label class="check"><input id="crease" type="checkbox" checked>Crease<i class="dot" style="background:#1769aa"></i></label>
+<label class="check"><input id="bleedOn" type="checkbox" checked>Bleed<i class="dot" style="background:#20a36a"></i></label>
+<label class="check"><input id="labels" type="checkbox" checked>Panel labels<i class="dot" style="background:#64748b"></i></label>
+<label class="check"><input id="grain" type="checkbox">Grain direction<i class="dot" style="background:#a65bce"></i></label>
+<label class="check"><input id="grid" type="checkbox" checked>Preview grid</label>
+</div></div>
+
+<div class="section"><h2>Advanced</h2>
+<div class="two">
+<div class="field"><label for="margin">Canvas margin (mm)</label><input id="margin" type="number" value="12" min="0"></div>
+<div class="field"><label for="units">Dimension labels</label><select id="units"><option value="mm">Show mm</option><option value="plain">Numbers only</option></select></div>
+</div>
+<p class="hint">Cut red · Crease blue dashed · Bleed green · Guides grey dotted · Dimensions blue.</p></div>
+
+<div class="actions">
+<button id="regen">Regenerate</button>
+<button class="alt" id="svg">Download SVG</button>
+<button class="alt" id="pdf">Print / Save PDF</button>
+<button class="alt" id="dxf">Download DXF</button>
+<button class="alt" id="reset" style="grid-column:1/-1">Reset defaults</button>
+</div>
+<p class="hint">SVG opens as editable vector artwork in Adobe Illustrator (real size in mm, with named layers). DXF exports straight-line CUT and CREASE layers. PDF: choose Save as PDF in the print dialog.</p>
+</aside>
+
+<section class="work">
+<div class="toolbar"><b>Live dieline preview</b><small id="status">Generating preview…</small></div>
+<div class="canvas" id="canvas"></div>
+<div class="legend">
+<span><i style="border-color:#e53935"></i>Cut</span>
+<span><i style="border-color:#1769aa;border-top-style:dashed"></i>Crease</span>
+<span><i style="border-color:#20a36a;border-top-style:dashed"></i>Bleed</span>
+<span><i style="border-color:#89939e;border-top-style:dotted"></i>Guides</span>
+</div>
+<div class="status" id="info"></div>
+<p class="note">Production note: templates are configurable concept layouts, not certified tooling. Confirm lock geometry, board caliper, grain direction, glue areas, tolerances and machine requirements with your packaging converter before manufacture.</p>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var NS='http://www.w3.org/2000/svg';
+var M=null,lastSVG='';
+
+/* ---------- helpers ---------- */
+function num(id){var n=parseFloat($(id).value);return isFinite(n)?n:0}
+function r3(n){return Math.round(n*1000)/1000}
+function unit(x){return Number(x.toFixed(1))+($('units').value==='mm'?' mm':'')}
+function newModel(){return{cut:[],crease:[],guides:[],labels:[],dims:[],dimtxt:[],bounds:[0,0,100,100]}}
+
+/* cut path: array of points; closed polygons or open slits. Rounds and removes duplicate points. */
+function addPath(m,pts,closed){
+  if(closed===undefined)closed=true;
+  var out=[];
+  pts.forEach(function(p){
+    var q=[r3(p[0]),r3(p[1])],l=out[out.length-1];
+    if(!l||l[0]!==q[0]||l[1]!==q[1])out.push(q);
+  });
+  if(closed&&out.length>1){
+    var a=out[0],l=out[out.length-1];
+    if(a[0]===l[0]&&a[1]===l[1])out.pop();
+  }
+  if(out.length>1)m.cut.push({pts:out,closed:closed&&out.length>2});
+}
+function addLine(arr,x1,y1,x2,y2){
+  x1=r3(x1);y1=r3(y1);x2=r3(x2);y2=r3(y2);
+  if(x1!==x2||y1!==y2)arr.push([x1,y1,x2,y2]);
+}
+function addLabel(m,x,y,t){m.labels.push({x:r3(x),y:r3(y),t:t})}
+
+function bbox(m){
+  var a=1e9,b=1e9,c=-1e9,d=-1e9;
+  function add(x,y){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
+  m.cut.forEach(function(o){o.pts.forEach(function(p){add(p[0],p[1])})});
+  m.crease.forEach(function(q){add(q[0],q[1]);add(q[2],q[3])});
+  return[a,b,c,d];
+}
+
+/* copy one model into another with an offset */
+function place(dst,src,dx,dy){
+  src.cut.forEach(function(o){dst.cut.push({closed:o.closed,pts:o.pts.map(function(p){return[r3(p[0]+dx),r3(p[1]+dy)]})})});
+  ['crease','guides'].forEach(function(k){
+    src[k].forEach(function(q){dst[k].push([r3(q[0]+dx),r3(q[1]+dy),r3(q[2]+dx),r3(q[3]+dy)])});
+  });
+  src.labels.forEach(function(a){dst.labels.push({x:r3(a.x+dx),y:r3(a.y+dy),t:a.t})});
+}
+
+/* add overall dimension lines and final bounds */
+function finish(m){
+  var bb=bbox(m),a=bb[0],b=bb[1],c=bb[2],d=bb[3],off=16,tk=3;
+  addLine(m.dims,a,d+off,c,d+off);
+  addLine(m.dims,a,d+off-tk,a,d+off+tk);
+  addLine(m.dims,c,d+off-tk,c,d+off+tk);
+  addLine(m.dims,c+off,b,c+off,d);
+  addLine(m.dims,c+off-tk,b,c+off+tk,b);
+  addLine(m.dims,c+off-tk,d,c+off+tk,d);
+  m.dimtxt.push({x:(a+c)/2,y:d+off-2.5,t:'Overall width '+unit(c-a)});
+  m.dimtxt.push({x:c+off-2.5,y:(b+d)/2,t:'Overall height '+unit(d-b),r:-90});
+  m.bounds=[a,b,c+off+8,d+off+8];
+  return m;
+}
+
+/* ---------- flap shapes (edge at y, direction s = -1 up / +1 down) ---------- */
+function flapPts(type,xa,xb,y,s,d){
+  var w=xb-xa,t=Math.min(5,w/4),k;
+  switch(type){
+    case 'tuck':
+      k=Math.min(8,w/4);
+      return[[xa,y],[xa+t*.6,y+s*d*.85],[xa+k,y+s*d],[xb-k,y+s*d],[xb-t*.6,y+s*d*.85],[xb,y]];
+    case 'dust':
+      return[[xa,y],[xa+t,y+s*d],[xb-t,y+s*d],[xb,y]];
+    case 'roof':
+    case 'lock':
+      k=w*.12;
+      return[[xa,y],[xa+k,y+s*d],[xb-k,y+s*d],[xb,y]];
+    case 'fin':
+      return[[xa,y],[(xa+xb)/2,y+s*d],[xb,y]];
+    default:
+      return[[xa,y],[xb,y]];
+  }
+}
+
+/* ---------- carton body: 4 panels + glue flap, flaps top and bottom ---------- */
+function strip(L,W,H,g,f,dp,top,bot){
+  var m=newModel(),x=[0,L,L+W,2*L+W,2*L+2*W],xe=x[4],xg=xe+g;
+  var D=Math.min(W*.95,W*dp/100);
+  var depth={tuck:f,dust:D,roof:Math.max(f,W*.55),fin:W*.5,lock:W*.5,none:0};
+  var pts=[],i;
+  for(i=0;i<4;i++)pts=pts.concat(flapPts(top[i],x[i],x[i+1],0,-1,depth[top[i]]));
+  var c=Math.min(8,H/4,g*.8);
+  pts.push([xe,0],[xg,c],[xg,H-c],[xe,H]);
+  for(i=3;i>=0;i--)pts=pts.concat(flapPts(bot[i],x[i],x[i+1],H,1,depth[bot[i]]).reverse());
+  addPath(m,pts,true);
+
+  var names=['Front','Side','Back','Side'];
+  for(i=0;i<4;i++){
+    if(top[i]!=='none')addLine(m.crease,x[i],0,x[i+1],0);
+    if(bot[i]!=='none')addLine(m.crease,x[i],H,x[i+1],H);
+    if(bot[i]==='lock'){
+      var k=Math.min(depth.lock,(x[i+1]-x[i])/2);
+      addLine(m.crease,x[i],H,x[i]+k,H+k);
+      addLine(m.crease,x[i+1],H,x[i+1]-k,H+k);
+    }
+    addLine(m.guides,(x[i]+x[i+1])/2,5,(x[i]+x[i+1])/2,H-5);
+    addLabel(m,(x[i]+x[i+1])/2,H/2,names[i]);
+  }
+  for(i=1;i<=4;i++)addLine(m.crease,x[i],0,x[i],H);
+  addLabel(m,xe+g/2,H/2,'Glue');
+  return m;
+}
+
+/* ---------- four-corner tray ---------- */
+function tray(L,W,H,tag){
+  var m=newModel(),x=H,y=H,X=x+L,Y=y+W,c=Math.min(6,H/3);
+  addPath(m,[[x-H+c,y-H],[X+H-c,y-H],[X+H,y-H+c],[X+H,Y+H-c],[X+H-c,Y+H],[x-H+c,Y+H],[x-H,Y+H-c],[x-H,y-H+c]],true);
+  [[x,y-H,x,y],[X,y-H,X,y],[x,Y,x,Y+H],[X,Y,X,Y+H]].forEach(function(s){
+    addPath(m,[[s[0],s[1]],[s[2],s[3]]],false);
+  });
+  [[x,y,X,y],[x,Y,X,Y],[x,y,x,Y],[X,y,X,Y],[x-H,y,x,y],[x-H,Y,x,Y],[X,y,X+H,y],[X,Y,X+H,Y]].forEach(function(s){
+    addLine(m.crease,s[0],s[1],s[2],s[3]);
+  });
+  addLabel(m,(x+X)/2,(y+Y)/2,tag);
+  addLabel(m,(x+X)/2,y-H/2,'Wall');
+  addLabel(m,(x+X)/2,Y+H/2,'Wall');
+  addLabel(m,x-H/2,(y+Y)/2,'Wall');
+  addLabel(m,X+H/2,(y+Y)/2,'Wall');
+  return m;
+}
+
+/* ---------- mailer: base, back wall + lid + tuck, front wall + tab, two side walls ---------- */
+function mailer(L,W,H,f){
+  var m=newModel(),x=0,X=L,y=0,Y=W,c=Math.min(6,H/3),r=Math.min(8,L/4),ft=Math.min(f,H);
+  addPath(m,[
+    [x,y],[x,y-H],[x,y-H-W],[x+r,y-H-W-f],[X-r,y-H-W-f],[X,y-H-W],[X,y-H],[X,y],
+    [X+H,y+c],[X+H,Y-c],[X,Y],
+    [X,Y+H],[X-r,Y+H+ft],[x+r,Y+H+ft],[x,Y+H],[x,Y],
+    [x-H,Y-c],[x-H,y+c]
+  ],true);
+  [[x,y,X,y],[x,Y,X,Y],[x,y,x,Y],[X,y,X,Y],
+   [x,y-H,X,y-H],[x,y-H-W,X,y-H-W],[x,Y+H,X,Y+H]].forEach(function(s){
+    addLine(m.crease,s[0],s[1],s[2],s[3]);
+  });
+  addLabel(m,(x+X)/2,(y+Y)/2,'Base');
+  addLabel(m,(x+X)/2,y-H/2,'Back wall');
+  addLabel(m,(x+X)/2,y-H-W/2,'Lid');
+  addLabel(m,(x+X)/2,y-H-W-f/2,'Tuck');
+  addLabel(m,(x+X)/2,Y+H/2,'Front wall');
+  addLabel(m,x-H/2,(y+Y)/2,'Side');
+  addLabel(m,X+H/2,(y+Y)/2,'Side');
+  return m;
+}
+
+/* ---------- pillow box: one wrapped panel with curved ends ---------- */
+function pillow(L,W,H,g){
+  var m=newModel(),C=2*(W+H),a=Math.min(W,H)*.35,N=24,gg=Math.min(g*.8,L/3),i,t,pts=[[0,0],[L,0]];
+  for(i=1;i<=N;i++){t=i/N;pts.push([L+a*Math.sin(Math.PI*t),C*t])}
+  pts.push([L-gg,C+g],[gg,C+g]);
+  for(i=N;i>=1;i--){t=i/N;pts.push([-a*Math.sin(Math.PI*t),C*t])}
+  addPath(m,pts,true);
+  [W,W+H,2*W+H,C].forEach(function(yy){addLine(m.crease,0,yy,L,yy)});
+  addLine(m.guides,L/2,5,L/2,C-5);
+  addLabel(m,L/2,W/2,'Top');
+  addLabel(m,L/2,W+H/2,'Side');
+  addLabel(m,L/2,W+H+W/2,'Bottom');
+  addLabel(m,L/2,2*W+H+H/2,'Side');
+  addLabel(m,L/2,C+g*.6,'Glue');
+  return m;
+}
+
+/* ---------- build ---------- */
+function setStatus(text,isError){
+  var s=$('status');
+  s.textContent=text;
+  s.className=isError?'err':'';
+}
+function build(){
+  try{
+    var L=num('L'),W=num('W'),H=num('H'),g=num('glue'),f=num('flap'),dp=num('dust'),t=$('type').value;
+    if(Math.min(L,W,H)<10||num('stroke')<=0){
+      setStatus('Enter dimensions ≥ 10 mm and a positive stroke width.',true);return;
+    }
+    if(g<=0||f<=0){setStatus('Glue flap and tuck / wall flap must be greater than 0.',true);return}
+    dp=Math.min(100,Math.max(10,dp));
+    var m,none=['none','none','none','none'],std=['none','dust','tuck','dust'];
+    switch(t){
+      case 'ste':m=strip(L,W,H,g,f,dp,std,std);break;
+      case 'rte':m=strip(L,W,H,g,f,dp,std,['tuck','dust','none','dust']);break;
+      case 'auto':m=strip(L,W,H,g,f,dp,std,['lock','lock','lock','lock']);break;
+      case 'gable':m=strip(L,W,H,g,f,dp,['roof','fin','roof','fin'],std);break;
+      case 'sleeve':m=strip(L,W,H,g,0,0,none,none);break;
+      case 'tray':m=tray(L,W,H,'Tray base');break;
+      case 'mailer':m=mailer(L,W,H,f);break;
+      case 'pillow':m=pillow(L,W,H,g);break;
+      case 'two':{
+        var tol=2*num('board')+1,Ll=L+tol,Wl=W+tol,Hl=Math.min(H,Math.max(15,Math.round(H*.35)));
+        var base=tray(L,W,H,'Base'),lid=tray(Ll,Wl,Hl,'Lid');
+        m=newModel();
+        var bh=W+2*H,lh=Wl+2*Hl;
+        place(m,base,0,0);
+        place(m,lid,L+2*H+30,(bh-lh)/2);
+        break;
+      }
+      default:m=strip(L,W,H,g,f,dp,std,std);
+    }
+    M=finish(m);
+    draw();
+  }catch(e){
+    setStatus('Error: '+e.message,true);
+    if(window.console)console.error(e);
+  }
+}
+
+/* ---------- render ---------- */
+function pathD(o){return 'M'+o.pts.map(function(p){return p[0]+','+p[1]}).join('L')+(o.closed?'Z':'')}
+function linesLayer(arr,id,color,dash,sw){
+  return '<g id="'+id+'" fill="none" stroke="'+color+'" stroke-width="'+sw+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'>'+
+    arr.map(function(q){return '<path d="M'+q[0]+','+q[1]+'L'+q[2]+','+q[3]+'"/>'}).join('')+'</g>';
+}
+function draw(){
+  var b=Math.max(0,num('bleed')),pad=Math.max(0,num('margin')),B=M.bounds,sw=num('stroke');
+  var bb=[B[0]-b-pad,B[1]-b-pad,B[2]+b+pad,B[3]+b+pad],w=bb[2]-bb[0],h=bb[3]-bb[1];
+  var fs=Math.max(3.5,Math.min(8,Math.max(w,h)/110));
+  var cutD=M.cut.map(pathD),closedD=M.cut.filter(function(o){return o.closed}).map(pathD);
+  var s='<svg xmlns="'+NS+'" width="'+r3(w)+'mm" height="'+r3(h)+'mm" viewBox="'+r3(bb[0])+' '+r3(bb[1])+' '+r3(w)+' '+r3(h)+'" preserveAspectRatio="xMidYMid meet">';
+
+  if($('bleedOn').checked&&b>0){
+    s+='<g id="BLEED" fill="none" stroke="#20a36a" stroke-width="'+(b*2)+'" opacity=".2" stroke-linejoin="round">'+
+       closedD.map(function(d){return '<path d="'+d+'"/>'}).join('')+'</g>';
+  }
+  if($('guides').checked)s+=linesLayer(M.guides,'GUIDES','#89939e','2 2',sw);
+  if($('cut').checked){
+    s+='<g id="CUT" fill="none" stroke="#e53935" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round">'+
+       cutD.map(function(d){return '<path d="'+d+'"/>'}).join('')+'</g>';
+  }
+  if($('crease').checked)s+=linesLayer(M.crease,'CREASE','#1769aa','4 2',sw);
+  if($('dimension').checked){
+    s+=linesLayer(M.dims,'DIMENSIONS','#1769aa','',Math.max(.2,sw*.7));
+    s+='<g id="DIM-TEXT" fill="#1769aa" font-family="Arial" font-size="'+fs+'" text-anchor="middle">'+
+       M.dimtxt.map(function(a){
+         return '<text x="'+r3(a.x)+'" y="'+r3(a.y)+'"'+(a.r?' transform="rotate('+a.r+' '+r3(a.x)+' '+r3(a.y)+')"':'')+'>'+a.t+'</text>';
+       }).join('')+'</g>';
+  }
+  if($('labels').checked){
+    s+='<g id="LABELS" fill="#64748b" font-family="Arial" font-size="'+fs+'" text-anchor="middle">'+
+       M.labels.map(function(a){return '<text x="'+a.x+'" y="'+a.y+'">'+a.t+'</text>'}).join('')+'</g>';
+  }
+  if($('grain').checked){
+    var gx=bb[0]+10,gy=bb[1]+8;
+    s+='<g id="GRAIN" stroke="#a65bce" fill="none" stroke-width=".7"><path d="M'+gx+','+gy+'v25 m-4,-5 l4,5 4,-5"/>'+
+       '<text x="'+(gx+7)+'" y="'+(gy+14)+'" fill="#a65bce" stroke="none" font-family="Arial" font-size="5">Grain</text></g>';
+  }
+  s+='</svg>';
+  lastSVG=s;
+  $('canvas').innerHTML=s;
+  $('canvas').style.backgroundImage=$('grid').checked
+    ?'linear-gradient(#edf1f5 1px,transparent 1px),linear-gradient(90deg,#edf1f5 1px,transparent 1px)':'none';
+  setStatus($('type').selectedOptions[0].text+' · '+num('L')+' × '+num('W')+' × '+num('H')+' mm',false);
+  $('info').textContent='Artwork size: '+w.toFixed(1)+' × '+h.toFixed(1)+' mm · Stroke '+sw+' mm · Bleed '+b+' mm';
+}
+
+/* ---------- export ---------- */
+function save(name,data,type){
+  var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},1500);
+}
+function exportDXF(){
+  var a=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC',
+    '0','SECTION','2','TABLES',
+    '0','TABLE','2','LTYPE','70','1','0','LTYPE','2','CONTINUOUS','70','0','3','Solid line','72','65','73','0','40','0.0','0','ENDTAB',
+    '0','TABLE','2','LAYER','70','2',
+    '0','LAYER','2','CUT','70','0','62','1','6','CONTINUOUS',
+    '0','LAYER','2','CREASE','70','0','62','5','6','CONTINUOUS',
+    '0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES'];
+  function line(x,y,X,Y,layer){
+    a.push('0','LINE','8',layer,'10',x.toFixed(4),'20',(-y).toFixed(4),'30','0','11',X.toFixed(4),'21',(-Y).toFixed(4),'31','0');
+  }
+  M.cut.forEach(function(o){
+    var p=o.pts,n=o.closed?p.length:p.length-1;
+    for(var i=0;i<n;i++){var q=p[(i+1)%p.length];line(p[i][0],p[i][1],q[0],q[1],'CUT')}
+  });
+  M.crease.forEach(function(q){line(q[0],q[1],q[2],q[3],'CREASE')});
+  a.push('0','ENDSEC','0','EOF');
+  save('dieline-studio.dxf',a.join('\r\n'),'application/dxf');
+}
+
+/* ---------- events ---------- */
+$('regen').onclick=build;
+$('svg').onclick=function(){
+  if(!lastSVG){build();if(!lastSVG)return}
+  save('dieline-studio.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+lastSVG,'image/svg+xml');
+};
+$('pdf').onclick=function(){if(!lastSVG)build();window.print()};
+$('dxf').onclick=function(){if(!M){build();if(!M)return}exportDXF()};
+$('reset').onclick=function(){
+  var d={L:250,W:80,H:250,stroke:.3,board:.5,glue:18,flap:35,dust:55,bleed:2.5,margin:12};
+  Object.keys(d).forEach(function(k){$(k).value=d[k]});
+  $('type').value='ste';
+  ['guides','dimension','cut','crease','bleedOn','labels','grid'].forEach(function(k){$(k).checked=true});
+  $('grain').checked=false;$('units').value='mm';
+  build();
+};
+Array.prototype.forEach.call(document.querySelectorAll('input,select'),function(e){
+  e.addEventListener('input',build);
+  e.addEventListener('change',build);
+});
+build();
+})();
+</script>
+</body>
+</html>
