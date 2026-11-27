@@ -1,444 +1,1938 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dieline Studio</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f5f8;color:#172334;font:14px/1.45 Arial,sans-serif}
-header{background:#111e2d;color:#fff;padding:18px 24px}
-header h1{margin:0;font-size:22px}
-header p{margin:4px 0 0;color:#c2cfdd;font-size:12px}
-main{max-width:1600px;margin:auto;padding:16px;display:grid;grid-template-columns:330px 1fr;gap:16px}
-.panel,.work{background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:16px;box-shadow:0 3px 14px #14253a0a}
-.panel{height:max-content}
-.panel h2{font-size:14px;margin:0 0 10px}
-.section{border-bottom:1px solid #e2e8ef;padding-bottom:12px;margin-bottom:12px}
-label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px}
-.field{margin-bottom:9px}
-input,select{width:100%;padding:9px;border:1px solid #cbd5df;border-radius:7px;background:#fff;font:inherit}
-.two,.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.check{display:flex;align-items:center;gap:7px;font-size:12px;margin:0;font-weight:normal}
-.check input{width:15px;height:15px;margin:0}
-.dot{margin-left:auto;width:10px;height:10px;border-radius:2px}
-.hint{font-size:11px;color:#687789;margin:6px 0}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-button{border:0;border-radius:8px;padding:10px;background:#1769aa;color:#fff;font-weight:bold;cursor:pointer}
-button:hover{filter:brightness(1.08)}
-button.alt{background:#eaf0f5;color:#26394c}
-.work{min-width:0}
-.toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.toolbar small,.status{color:#687789;font-size:11px}
-.toolbar small.err{color:#c62828;font-weight:bold}
-.canvas{height:680px;border:1px solid #dce3eb;border-radius:9px;overflow:hidden;background-color:#fff;background-image:linear-gradient(#edf1f5 1px,transparent 1px),linear-gradient(90deg,#edf1f5 1px,transparent 1px);background-size:20px 20px}
-.canvas svg{display:block;width:100%;height:100%}
-.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;color:#687789;font-size:11px}
-.legend i{display:inline-block;width:18px;border-top:2px solid;margin-right:5px}
-.note{background:#f2f6fa;padding:9px;border-radius:7px;font-size:11px;color:#526276}
-@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.canvas{height:520px}}
-@page{margin:10mm}
-@media print{
-header,.panel,.toolbar,.legend,.status,.note{display:none!important}
-body,main{padding:0;background:#fff;display:block}
-.work{border:0;box-shadow:none;padding:0}
-.canvas{height:auto;border:0;background:none!important}
-.canvas svg{height:auto;width:100%}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myloggo Graphic Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Syne (headings), Inter (UI), JetBrains Mono (CAD readouts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #09090f;
+      --bg-studio: #131124;
+    }
+
+    body {
+      background: radial-gradient(circle at 12% 10%, #1a1433 0%, #09090f 55%, #06060a 100%);
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(22, 19, 41, 0.86) 0%, rgba(12, 11, 22, 0.92) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .glass-card {
+      background: rgba(18, 16, 34, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    /* Drafting Canvas — Light Paper Mode (Default) */
+    .cad-grid-light {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+
+    /* Drafting Canvas — Dark CAD Blueprint Mode */
+    .cad-grid-dark {
+      background-color: #0b1020;
+      background-image:
+        linear-gradient(to right, rgba(129, 140, 248, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(129, 140, 248, 0.15) 1px, transparent 1px),
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+
+    /* Custom Scrollbars */
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(9, 9, 15, 0.6); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.4); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, 0.65); }
+
+    /* Clean Color Swatch Inputs */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
 </head>
-<body>
-<header><h1>Dieline Studio</h1><p>Parametric packaging templates · millimetre units · editable vector export</p></header>
-<main>
-<aside class="panel">
-<div class="section"><h2>Box construction</h2>
-<div class="field"><label for="type">Box style</label>
-<select id="type">
-<option value="ste">Straight Tuck End (STE)</option>
-<option value="rte">Reverse Tuck End (RTE)</option>
-<option value="auto">Auto-lock / crash-lock concept</option>
-<option value="mailer">Mailer / e-commerce box</option>
-<option value="tray">Four-corner tray</option>
-<option value="sleeve">Sleeve / wraparound</option>
-<option value="two">Two-piece lid &amp; base</option>
-<option value="gable">Gable-top carton</option>
-<option value="pillow">Pillow box</option>
-</select></div>
-<div class="two">
-<div class="field"><label for="L">Length (mm)</label><input id="L" type="number" min="10" value="250" step=".1"></div>
-<div class="field"><label for="W">Width (mm)</label><input id="W" type="number" min="10" value="80" step=".1"></div>
-</div>
-<div class="field"><label for="H">Height (mm)</label><input id="H" type="number" min="10" value="250" step=".1"></div>
-<div class="two">
-<div class="field"><label for="stroke">Stroke (mm)</label><input id="stroke" type="number" min=".05" value=".3" step=".05"></div>
-<div class="field"><label for="board">Board thickness</label><input id="board" type="number" min="0" value=".5" step=".1"></div>
-</div>
-<p class="hint">Finished internal dimensions. Board thickness is used as the lid clearance in the two-piece box.</p></div>
+<body class="text-slate-100 font-sans h-screen w-screen overflow-hidden flex flex-col">
 
-<div class="section"><h2>Flap &amp; bleed settings</h2>
-<div class="two">
-<div class="field"><label for="glue">Glue flap (mm)</label><input id="glue" type="number" value="18" min="5"></div>
-<div class="field"><label for="flap">Tuck / wall flap (mm)</label><input id="flap" type="number" value="35" min="5"></div>
-</div>
-<div class="two">
-<div class="field"><label for="dust">Dust flap (%)</label><input id="dust" type="number" value="55" min="10" max="100"></div>
-<div class="field"><label for="bleed">Bleed (mm)</label><input id="bleed" type="number" value="2.5" min="0" step=".1"></div>
-</div></div>
+  <!-- TOP APPLICATION HEADER & EXPORT TOOLBAR -->
+  <header class="h-14 glass-panel border-b border-violet-500/20 px-3 sm:px-4 flex items-center justify-between gap-2 shrink-0 z-30">
+    <!-- Left: Mobile Sidebar Toggle + Brand + Quick Template Select -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        class="lg:hidden p-2 rounded-lg bg-violet-950/70 hover:bg-violet-900/70 border border-violet-500/30 text-slate-100 transition cursor-pointer shrink-0"
+        aria-label="Toggle controls panel"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
 
-<div class="section"><h2>Visible layers</h2>
-<div class="checks">
-<label class="check"><input id="guides" type="checkbox" checked>Guides<i class="dot" style="background:#89939e"></i></label>
-<label class="check"><input id="dimension" type="checkbox" checked>Dimensions<i class="dot" style="background:#1769aa"></i></label>
-<label class="check"><input id="cut" type="checkbox" checked>Cut<i class="dot" style="background:#e53935"></i></label>
-<label class="check"><input id="crease" type="checkbox" checked>Crease<i class="dot" style="background:#1769aa"></i></label>
-<label class="check"><input id="bleedOn" type="checkbox" checked>Bleed<i class="dot" style="background:#20a36a"></i></label>
-<label class="check"><input id="labels" type="checkbox" checked>Panel labels<i class="dot" style="background:#64748b"></i></label>
-<label class="check"><input id="grain" type="checkbox">Grain direction<i class="dot" style="background:#a65bce"></i></label>
-<label class="check"><input id="grid" type="checkbox" checked>Preview grid</label>
-</div></div>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 via-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-900/40 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <h1 class="font-display text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Dieline generator</h1>
+          <p class="text-[10px] text-violet-300/80 leading-tight">Commercial Printing &amp; Packaging CAD Studio · 65 Parametric Templates</p>
+        </div>
+      </div>
 
-<div class="section"><h2>Advanced</h2>
-<div class="two">
-<div class="field"><label for="margin">Canvas margin (mm)</label><input id="margin" type="number" value="12" min="0"></div>
-<div class="field"><label for="units">Dimension labels</label><select id="units"><option value="mm">Show mm</option><option value="plain">Numbers only</option></select></div>
-</div>
-<p class="hint">Cut red · Crease blue dashed · Bleed green · Guides grey dotted · Dimensions blue.</p></div>
+      <!-- Synced Header Quick-Select Dropdown (All 30 Templates grouped by Category) -->
+      <div class="hidden md:flex items-center ml-1">
+        <select
+          id="headerTemplateSelect"
+          aria-label="Quick select packaging template"
+          class="bg-[#0e0c1d] hover:bg-[#16132b] border border-violet-500/30 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-100 max-w-[230px] focus:outline-none focus:ring-2 focus:ring-violet-500 cursor-pointer"
+        ></select>
+      </div>
+    </div>
 
-<div class="actions">
-<button id="regen">Regenerate</button>
-<button class="alt" id="svg">Download SVG</button>
-<button class="alt" id="pdf">Print / Save PDF</button>
-<button class="alt" id="dxf">Download DXF</button>
-<button class="alt" id="reset" style="grid-column:1/-1">Reset defaults</button>
-</div>
-<p class="hint">SVG opens as editable vector artwork in Adobe Illustrator (real size in mm, with named layers). DXF exports straight-line CUT and CREASE layers. PDF: choose Save as PDF in the print dialog.</p>
-</aside>
+    <!-- Center: Live Flat Sheet Size, Bleed & Commercial Press Sheet Fit -->
+    <div class="hidden 2xl:flex items-center gap-3 bg-[#0c0a18]/90 border border-violet-500/20 rounded-xl px-3.5 py-1.5 text-xs shrink-0">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+        <span class="text-slate-400">Flat:</span>
+        <span id="topCutSize" class="font-mono font-semibold text-white">275 × 250 mm</span>
+      </div>
+      <div class="w-px h-3.5 bg-slate-700"></div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="text-slate-400">Bleed:</span>
+        <span id="topBleedSize" class="font-mono font-semibold text-emerald-300">280 × 255 mm</span>
+      </div>
+      <div class="w-px h-3.5 bg-slate-700"></div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span class="text-slate-400">Press Fit:</span>
+        <span id="topSheetFit" class="font-mono font-semibold text-cyan-300">A3 (297×420)</span>
+      </div>
+    </div>
 
-<section class="work">
-<div class="toolbar"><b>Live dieline preview</b><small id="status">Generating preview…</small></div>
-<div class="canvas" id="canvas"></div>
-<div class="legend">
-<span><i style="border-color:#e53935"></i>Cut</span>
-<span><i style="border-color:#1769aa;border-top-style:dashed"></i>Crease</span>
-<span><i style="border-color:#20a36a;border-top-style:dashed"></i>Bleed</span>
-<span><i style="border-color:#89939e;border-top-style:dotted"></i>Guides</span>
-</div>
-<div class="status" id="info"></div>
-<p class="note">Production note: templates are configurable concept layouts, not certified tooling. Confirm lock geometry, board caliper, grain direction, glue areas, tolerances and machine requirements with your packaging converter before manufacture.</p>
-</section>
-</main>
+    <!-- Right: True 1:1 MM Scale Vector Download Buttons -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <span class="hidden lg:inline text-[11px] font-medium text-slate-400 mr-0.5">1:1 Export:</span>
+      <button
+        id="btnDownloadSVG"
+        type="button"
+        title="Download 1:1 mm Vector SVG (Named Illustrator Layers)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>SVG</span>
+      </button>
+      <button
+        id="btnDownloadPDF"
+        type="button"
+        title="Download 1:1 Scale Vector PDF (Print & Illustrator Ready)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>PDF</span>
+      </button>
+      <button
+        id="btnDownloadEPS"
+        type="button"
+        title="Download 1:1 Scale Vector EPS (Illustrator & CorelDRAW)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition cursor-pointer"
+      >
+        <span>EPS</span>
+      </button>
+      <button
+        id="btnDownloadDXF"
+        type="button"
+        title="Download 1:1 mm AutoCAD DXF (Plotters, Laser & CAD)"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1 shadow-sm transition cursor-pointer"
+      >
+        <span>DXF</span>
+      </button>
+    </div>
+  </header>
 
-<script>
-(function(){
-'use strict';
-var $=function(id){return document.getElementById(id)};
-var NS='http://www.w3.org/2000/svg';
-var M=null,lastSVG='';
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex min-h-0 relative overflow-hidden">
 
-/* ---------- helpers ---------- */
-function num(id){var n=parseFloat($(id).value);return isFinite(n)?n:0}
-function r3(n){return Math.round(n*1000)/1000}
-function unit(x){return Number(x.toFixed(1))+($('units').value==='mm'?' mm':'')}
-function newModel(){return{cut:[],crease:[],guides:[],labels:[],dims:[],dimtxt:[],bounds:[0,0,100,100]}}
+    <!-- MOBILE BACKDROP -->
+    <div id="mobileBackdrop" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-20 hidden lg:hidden"></div>
 
-/* cut path: array of points; closed polygons or open slits. Rounds and removes duplicate points. */
-function addPath(m,pts,closed){
-  if(closed===undefined)closed=true;
-  var out=[];
-  pts.forEach(function(p){
-    var q=[r3(p[0]),r3(p[1])],l=out[out.length-1];
-    if(!l||l[0]!==q[0]||l[1]!==q[1])out.push(q);
-  });
-  if(closed&&out.length>1){
-    var a=out[0],l=out[out.length-1];
-    if(a[0]===l[0]&&a[1]===l[1])out.pop();
-  }
-  if(out.length>1)m.cut.push({pts:out,closed:closed&&out.length>2});
-}
-function addLine(arr,x1,y1,x2,y2){
-  x1=r3(x1);y1=r3(y1);x2=r3(x2);y2=r3(y2);
-  if(x1!==x2||y1!==y2)arr.push([x1,y1,x2,y2]);
-}
-function addLabel(m,x,y,t){m.labels.push({x:r3(x),y:r3(y),t:t})}
+    <!-- LEFT ENGINEERING SIDEBAR -->
+    <aside
+      id="sidebar"
+      class="fixed lg:static inset-y-0 left-0 top-14 lg:top-0 w-[345px] sm:w-[365px] max-w-[92vw] glass-panel border-r border-violet-500/20 flex flex-col z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shrink-0"
+    >
+      <div class="flex-1 overflow-y-auto custom-scroll p-3.5 space-y-3.5">
 
-function bbox(m){
-  var a=1e9,b=1e9,c=-1e9,d=-1e9;
-  function add(x,y){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
-  m.cut.forEach(function(o){o.pts.forEach(function(p){add(p[0],p[1])})});
-  m.crease.forEach(function(q){add(q[0],q[1]);add(q[2],q[3])});
-  return[a,b,c,d];
-}
+        <!-- SECTION 1: TEMPLATE LIBRARY (ALWAYS VISIBLE AT TOP, 30 TEMPLATES + 6 CATEGORIES) -->
+        <section class="glass-card rounded-xl p-3 space-y-2.5 shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wider text-violet-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              <span>Templates (<span id="templateCountLabel">65</span>)</span>
+            </h2>
+            <span id="activeTemplateCode" class="text-[10px] font-mono bg-violet-500/20 text-violet-200 border border-violet-400/30 px-2 py-0.5 rounded-md shrink-0">ECMA A20</span>
+          </div>
 
-/* copy one model into another with an offset */
-function place(dst,src,dx,dy){
-  src.cut.forEach(function(o){dst.cut.push({closed:o.closed,pts:o.pts.map(function(p){return[r3(p[0]+dx),r3(p[1]+dy)]})})});
-  ['crease','guides'].forEach(function(k){
-    src[k].forEach(function(q){dst[k].push([r3(q[0]+dx),r3(q[1]+dy),r3(q[2]+dx),r3(q[3]+dy)])});
-  });
-  src.labels.forEach(function(a){dst.labels.push({x:r3(a.x+dx),y:r3(a.y+dy),t:a.t})});
-}
+          <!-- Search Box -->
+          <div class="relative">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="templateSearch"
+              type="text"
+              placeholder="Search 65 templates (Mailer, Bag, Pouch, RSC)..."
+              class="w-full bg-[#0b0916] border border-slate-700/80 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            />
+          </div>
 
-/* add overall dimension lines and final bounds */
-function finish(m){
-  var bb=bbox(m),a=bb[0],b=bb[1],c=bb[2],d=bb[3],off=16,tk=3;
-  addLine(m.dims,a,d+off,c,d+off);
-  addLine(m.dims,a,d+off-tk,a,d+off+tk);
-  addLine(m.dims,c,d+off-tk,c,d+off+tk);
-  addLine(m.dims,c+off,b,c+off,d);
-  addLine(m.dims,c+off-tk,b,c+off+tk,b);
-  addLine(m.dims,c+off-tk,d,c+off+tk,d);
-  m.dimtxt.push({x:(a+c)/2,y:d+off-2.5,t:'Overall width '+unit(c-a)});
-  m.dimtxt.push({x:c+off-2.5,y:(b+d)/2,t:'Overall height '+unit(d-b),r:-90});
-  m.bounds=[a,b,c+off+8,d+off+8];
-  return m;
-}
+          <!-- Category Filter Pills (All + 6 Industry Categories) -->
+          <div id="categoryTabs" class="flex flex-wrap gap-1.5 shrink-0">
+            <!-- Populated immediately on load -->
+          </div>
 
-/* ---------- flap shapes (edge at y, direction s = -1 up / +1 down) ---------- */
-function flapPts(type,xa,xb,y,s,d){
-  var w=xb-xa,t=Math.min(5,w/4),k;
-  switch(type){
-    case 'tuck':
-      k=Math.min(8,w/4);
-      return[[xa,y],[xa+t*.6,y+s*d*.85],[xa+k,y+s*d],[xb-k,y+s*d],[xb-t*.6,y+s*d*.85],[xb,y]];
-    case 'dust':
-      return[[xa,y],[xa+t,y+s*d],[xb-t,y+s*d],[xb,y]];
-    case 'roof':
-    case 'lock':
-      k=w*.12;
-      return[[xa,y],[xa+k,y+s*d],[xb-k,y+s*d],[xb,y]];
-    case 'fin':
-      return[[xa,y],[(xa+xb)/2,y+s*d],[xb,y]];
-    default:
-      return[[xa,y],[xb,y]];
-  }
-}
+          <!-- Clickable Template Cards List (Explicit Height + Smooth Scroll) -->
+          <div id="templateGrid" class="h-52 max-h-52 overflow-y-auto custom-scroll space-y-1.5 pr-1">
+            <!-- Populated immediately on load -->
+          </div>
+        </section>
 
-/* ---------- carton body: 4 panels + glue flap, flaps top and bottom ---------- */
-function strip(L,W,H,g,f,dp,top,bot){
-  var m=newModel(),x=[0,L,L+W,2*L+W,2*L+2*W],xe=x[4],xg=xe+g;
-  var D=Math.min(W*.95,W*dp/100);
-  var depth={tuck:f,dust:D,roof:Math.max(f,W*.55),fin:W*.5,lock:W*.5,none:0};
-  var pts=[],i;
-  for(i=0;i<4;i++)pts=pts.concat(flapPts(top[i],x[i],x[i+1],0,-1,depth[top[i]]));
-  var c=Math.min(8,H/4,g*.8);
-  pts.push([xe,0],[xg,c],[xg,H-c],[xe,H]);
-  for(i=3;i>=0;i--)pts=pts.concat(flapPts(bot[i],x[i],x[i+1],H,1,depth[bot[i]]).reverse());
-  addPath(m,pts,true);
+        <!-- SECTION 2: BOX MEASUREMENTS (MM) -->
+        <section class="glass-card rounded-xl p-3 space-y-2.5 shrink-0">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wider text-violet-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              Box Measurements
+            </h2>
+            <span class="text-[10px] font-mono bg-[#0b0916] text-cyan-300 px-2 py-0.5 rounded-md border border-cyan-500/30">Unit: MM</span>
+          </div>
 
-  var names=['Front','Side','Back','Side'];
-  for(i=0;i<4;i++){
-    if(top[i]!=='none')addLine(m.crease,x[i],0,x[i+1],0);
-    if(bot[i]!=='none')addLine(m.crease,x[i],H,x[i+1],H);
-    if(bot[i]==='lock'){
-      var k=Math.min(depth.lock,(x[i+1]-x[i])/2);
-      addLine(m.crease,x[i],H,x[i]+k,H+k);
-      addLine(m.crease,x[i+1],H,x[i+1]-k,H+k);
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="inputLength" class="block text-[11px] font-medium text-slate-300 mb-1">Length (L)</label>
+              <div class="relative">
+                <input id="inputLength" type="number" min="15" max="1500" step="1" value="80"
+                  class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-6 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+              </div>
+            </div>
+            <div>
+              <label for="inputWidth" class="block text-[11px] font-medium text-slate-300 mb-1">Width (W)</label>
+              <div class="relative">
+                <input id="inputWidth" type="number" min="2" max="1500" step="1" value="50"
+                  class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-6 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+              </div>
+            </div>
+            <div>
+              <label for="inputHeight" class="block text-[11px] font-medium text-slate-300 mb-1">Height (H)</label>
+              <div class="relative">
+                <input id="inputHeight" type="number" min="2" max="1500" step="1" value="120"
+                  class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-6 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationMsg" class="hidden text-[11px] text-amber-300 bg-amber-950/60 border border-amber-700/60 rounded-lg px-2.5 py-1.5"></div>
+        </section>
+
+        <!-- SECTION 3: DIELINE LAYERS & DISTINCT COLORS (ALL CHECKED BY DEFAULT) -->
+        <section class="glass-card rounded-xl p-3 space-y-2 shrink-0">
+          <div class="flex items-center justify-between mb-0.5">
+            <h2 class="font-display text-xs font-bold uppercase tracking-wider text-violet-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              Dieline Layers
+            </h2>
+            <span class="text-[10px] text-slate-400">Toggle &amp; Color</span>
+          </div>
+
+          <!-- Cut -->
+          <div class="flex items-center justify-between bg-[#0b0916]/85 hover:bg-[#120f24] border border-slate-700/50 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkCut" type="checkbox" checked class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">Cut</div>
+                <div class="text-[10px] text-slate-400">Solid die-cut perimeter &amp; slots</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-0.5 rounded-full" id="swatchCut" style="background:#E11D48"></span>
+              <input id="colorCut" type="color" value="#E11D48" title="Cut color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Crease -->
+          <div class="flex items-center justify-between bg-[#0b0916]/85 hover:bg-[#120f24] border border-slate-700/50 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkCrease" type="checkbox" checked class="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">Crease</div>
+                <div class="text-[10px] text-slate-400">Dashed fold &amp; score lines</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 border-t-2 border-dashed" id="swatchCrease" style="border-color:#2563EB"></span>
+              <input id="colorCrease" type="color" value="#2563EB" title="Crease color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Bleed -->
+          <div class="flex items-center justify-between bg-[#0b0916]/85 hover:bg-[#120f24] border border-slate-700/50 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkBleed" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">
+                  Bleed <span id="bleedBadge" class="font-mono text-[10px] text-emerald-400 ml-1">2.5mm</span>
+                </div>
+                <div class="text-[10px] text-slate-400">Outward print bleed contour</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-0.5 rounded-full" id="swatchBleed" style="background:#10B981"></span>
+              <input id="colorBleed" type="color" value="#10B981" title="Bleed color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Guides -->
+          <div class="flex items-center justify-between bg-[#0b0916]/85 hover:bg-[#120f24] border border-slate-700/50 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkGuides" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-500 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">Guides</div>
+                <div class="text-[10px] text-slate-400">Safe margins, crosshairs &amp; crop marks</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 border-t-2 border-dotted" id="swatchGuides" style="border-color:#06B6D4"></span>
+              <input id="colorGuides" type="color" value="#06B6D4" title="Guides color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Dimension -->
+          <div class="flex items-center justify-between bg-[#0b0916]/85 hover:bg-[#120f24] border border-slate-700/50 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkDimension" type="checkbox" checked class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">Dimension</div>
+                <div class="text-[10px] text-slate-400">Arrows, extension lines &amp; mm labels</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 h-0.5 rounded-full" id="swatchDimension" style="background:#F59E0B"></span>
+              <input id="colorDimension" type="color" value="#F59E0B" title="Dimension color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: ADVANCE OPTIONS (COLLAPSIBLE) -->
+        <section class="glass-card rounded-xl overflow-hidden shrink-0">
+          <button
+            id="toggleAdvanceBtn"
+            type="button"
+            class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-violet-950/40 transition cursor-pointer"
+          >
+            <span class="font-display text-xs font-bold uppercase tracking-wider text-violet-200 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Advance Options
+            </span>
+            <svg id="advanceChevron" class="w-4 h-4 text-slate-400 transform rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="advancePanel" class="px-3 pb-3 pt-2 space-y-2.5 border-t border-slate-700/50">
+            <!-- Stroke Width & Bleed Offset -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inputStroke" class="block text-[11px] font-medium text-slate-300 mb-1">Stroke Width</label>
+                <div class="relative">
+                  <input id="inputStroke" type="number" min="0.05" max="2.0" step="0.05" value="0.3"
+                    class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputBleed" class="block text-[11px] font-medium text-slate-300 mb-1">Bleed Offset</label>
+                <div class="relative">
+                  <input id="inputBleed" type="number" min="0" max="20" step="0.5" value="2.5"
+                    class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Material Caliper & Safe Margin -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inputCaliper" class="block text-[11px] font-medium text-slate-300 mb-1">Material Caliper</label>
+                <div class="relative">
+                  <input id="inputCaliper" type="number" min="0.1" max="10" step="0.1" value="0.4"
+                    class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputGuideMargin" class="block text-[11px] font-medium text-slate-300 mb-1">Safe Margin</label>
+                <div class="relative">
+                  <input id="inputGuideMargin" type="number" min="1" max="15" step="0.5" value="3"
+                    class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Glue Flap & Tuck Tab -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="inputGlue" class="block text-[11px] font-medium text-slate-300 mb-1">Glue Flap Width</label>
+                <div class="relative">
+                  <input id="inputGlue" type="number" min="6" max="60" step="1" value="15"
+                    class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputTuck" class="block text-[11px] font-medium text-slate-300 mb-1">Tuck Tab Height</label>
+                <div class="relative">
+                  <input id="inputTuck" type="number" min="6" max="60" step="1" value="15"
+                    class="w-full bg-[#0b0916] border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature Checkmarks -->
+            <div class="pt-2 space-y-2 border-t border-slate-700/50">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chkPanelLabels" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Panel Labels (Front, Back, Lid, etc.)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chkThumbNotch" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Thumb Notch (Finger Cutout)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chkLockSlits" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Lock Slits (Cherry Locks)</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chkCropMarks" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-500 cursor-pointer" />
+                <span class="text-xs text-slate-300">Crop &amp; Registration Marks</span>
+              </label>
+
+              <!-- Optional Die-Cut Front Window -->
+              <div class="pt-1.5 border-t border-slate-700/40 space-y-2">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input id="chkWindow" type="checkbox" class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
+                  <span class="text-xs font-medium text-slate-200">Die-Cut Front Window</span>
+                </label>
+                <div id="windowControls" class="hidden grid grid-cols-3 gap-1.5 pl-5">
+                  <div>
+                    <label for="inputWinW" class="block text-[10px] text-slate-400 mb-0.5">Width %</label>
+                    <input id="inputWinW" type="number" min="15" max="85" step="5" value="60"
+                      class="w-full bg-[#0b0916] border border-slate-700 rounded-md px-2 py-1 text-[11px] font-mono text-white" />
+                  </div>
+                  <div>
+                    <label for="inputWinH" class="block text-[10px] text-slate-400 mb-0.5">Height %</label>
+                    <input id="inputWinH" type="number" min="15" max="85" step="5" value="50"
+                      class="w-full bg-[#0b0916] border border-slate-700 rounded-md px-2 py-1 text-[11px] font-mono text-white" />
+                  </div>
+                  <div>
+                    <label for="inputWinR" class="block text-[10px] text-slate-400 mb-0.5">Radius</label>
+                    <input id="inputWinR" type="number" min="0" max="40" step="1" value="6"
+                      class="w-full bg-[#0b0916] border border-slate-700 rounded-md px-2 py-1 text-[11px] font-mono text-white" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reset to Defaults Button -->
+            <button
+              id="btnResetDefaults"
+              type="button"
+              class="w-full py-2 rounded-lg bg-violet-950/70 hover:bg-violet-900/70 text-violet-100 text-xs font-semibold border border-violet-500/30 transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Reset to Defaults
+            </button>
+          </div>
+        </section>
+
+        <!-- SECTION 5: FLAT SHEET & PRESS FIT SUMMARY -->
+        <section class="bg-[#0a0814]/90 border border-violet-500/20 rounded-xl p-3 space-y-1.5 text-xs shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-[11px] font-bold uppercase tracking-wider text-slate-400">Sheet Summary</span>
+            <span id="sideTemplateName" class="text-[10px] text-violet-300 font-medium truncate max-w-[170px]">Reverse Tuck End (RTE)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Flat Die Size:</span>
+            <span id="sideCutSize" class="font-mono text-white font-medium">275.0 × 250.0 mm</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">With Bleed:</span>
+            <span id="sideBleedSize" class="font-mono text-emerald-400 font-medium">280.0 × 255.0 mm</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Stroke / Caliper:</span>
+            <span id="sideStrokeSize" class="font-mono text-violet-300 font-medium">0.30 / 0.40 mm</span>
+          </div>
+          <div class="flex justify-between pt-1 border-t border-slate-800/80">
+            <span class="text-slate-400">Press Sheet Fit:</span>
+            <span id="sideSheetFit" class="font-mono text-cyan-300 font-semibold">A3 (297×420)</span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- RIGHT INTERACTIVE CAD CANVAS WORKSPACE -->
+    <main id="canvasContainer" class="flex-1 flex flex-col min-w-0 relative cad-grid-light overflow-hidden">
+
+      <!-- Live MM Rulers (Top & Left) -->
+      <canvas id="rulerTop" class="absolute top-0 left-6 w-[calc(100%-24px)] h-6 z-10 pointer-events-none"></canvas>
+      <canvas id="rulerLeft" class="absolute top-6 left-0 w-6 h-[calc(100%-24px)] z-10 pointer-events-none"></canvas>
+      <div id="rulerCorner" class="absolute top-0 left-0 w-6 h-6 z-10 pointer-events-none bg-slate-200/95 border-r border-b border-slate-300 flex items-center justify-center text-[8px] font-mono font-bold text-slate-600">mm</div>
+
+      <!-- Canvas Floating Top Toolbar -->
+      <div class="absolute top-8 left-8 right-3 flex items-center justify-between pointer-events-none z-10 gap-2">
+        <!-- Compact Flat Sheet Badge (visible below 2xl) -->
+        <div id="mobileSheetPill" class="2xl:hidden pointer-events-auto bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm rounded-xl px-3 py-1.5 text-[11px] text-slate-700 flex items-center gap-2">
+          <span class="font-semibold">Flat:</span>
+          <span id="mobileSheetSize" class="font-mono font-medium">275 × 250 mm</span>
+        </div>
+        <div class="hidden 2xl:block"></div>
+
+        <!-- View & Theme Controls -->
+        <div id="canvasControlsBar" class="pointer-events-auto flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200 shadow-sm rounded-xl p-1 text-slate-700">
+          <!-- Light Drafting Paper / Dark CAD Blueprint Toggle -->
+          <button
+            id="btnToggleTheme"
+            type="button"
+            title="Toggle Light Drafting Paper / Dark CAD Blueprint"
+            class="px-2 py-1 rounded-lg hover:bg-slate-200/60 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <svg id="themeIconSun" class="w-3.5 h-3.5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeIconMoon" class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span id="themeLabel" class="hidden sm:inline">Blueprint</span>
+          </button>
+
+          <div class="w-px h-4 bg-slate-300/60 mx-0.5"></div>
+
+          <button id="btnZoomOut" type="button" title="Zoom Out" class="p-1.5 rounded-lg hover:bg-slate-200/60 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+            </svg>
+          </button>
+          <span id="zoomReadout" class="text-xs font-mono font-semibold w-12 text-center select-none">100%</span>
+          <button id="btnZoomIn" type="button" title="Zoom In" class="p-1.5 rounded-lg hover:bg-slate-200/60 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+          </button>
+          <div class="w-px h-4 bg-slate-300/60 mx-0.5"></div>
+          <button id="btnFitScreen" type="button" title="Fit Dieline to Screen" class="px-2 py-1 rounded-lg hover:bg-slate-200/60 text-xs font-medium flex items-center gap-1 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span class="hidden sm:inline">Fit</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Pan & Zoom SVG Viewport -->
+      <div id="canvasViewport" class="flex-1 w-full h-full cursor-grab active:cursor-grabbing no-select relative overflow-hidden">
+        <svg id="dielineSvg" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <!-- Floating Legend (Bottom Left) -->
+      <div id="canvasLegend" class="absolute bottom-3 left-8 bg-white/95 backdrop-blur-md border border-slate-200 shadow-md rounded-xl px-3.5 py-2 text-xs text-slate-700 pointer-events-auto max-w-[calc(100vw-48px)]">
+        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5" id="legendItems"></div>
+      </div>
+
+      <!-- Interaction Hint (Bottom Right) -->
+      <div id="canvasHint" class="hidden md:flex absolute bottom-3 right-3 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] text-slate-500 items-center gap-2 shadow-sm pointer-events-none">
+        <span>Drag to pan</span>
+        <span>•</span>
+        <span>Scroll to zoom</span>
+        <span>•</span>
+        <span>1:1 mm Vector Export</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-[#120f24] border border-violet-500/40 text-white px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">Ready</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DIELINE GENERATOR — 65-TEMPLATE COMMERCIAL PACKAGING CAD ENGINE
+     * =========================================================================
+     * Zero external JS dependencies. 100% self-contained.
+     */
+
+    // =========================================================================
+    // 1. TEMPLATE CATALOG (30 PACKAGING TEMPLATES ACROSS 6 CATEGORIES)
+    // =========================================================================
+    const CATEGORIES = [
+      'All',
+      'Folding Cartons',
+      'Corrugated & Mailers',
+      'Trays & Rigid',
+      'Bags & Folders',
+      'Food & Pouches',
+      'Specialty & Inserts',
+      'Flexible Packaging', 'Beverage & Bottles', 'Labels & Sleeves', 'Protective & Industrial', 'Agriculture & Bulk',
+    ];
+
+    const TEMPLATE_CATALOG = [
+      // 1. Folding Cartons (ECMA) — 6 Templates
+      { id: 'RTE',       cat: 'Folding Cartons',      name: 'Reverse Tuck End (RTE)',          code: 'ECMA A20',  desc: 'Opposing top & bottom tuck flaps',           defaultCaliper: 0.4, defaultDims: [80, 50, 120] },
+      { id: 'STE',       cat: 'Folding Cartons',      name: 'Straight Tuck End (STE)',         code: 'ECMA A21',  desc: 'Same-side top & bottom tuck flaps',          defaultCaliper: 0.4, defaultDims: [80, 50, 120] },
+      { id: 'TTSB',      cat: 'Folding Cartons',      name: 'Tuck Top 1-2-3 Snap Bottom',      code: '1-2-3',     desc: 'Interlocking snap bottom + tuck top',        defaultCaliper: 0.4, defaultDims: [80, 55, 120] },
+      { id: 'AUTOLOCK',  cat: 'Folding Cartons',      name: 'Auto-Lock (Crash Lock) Bottom',   code: 'CRASH',     desc: 'Pre-glued angled crash-lock bottom',         defaultCaliper: 0.4, defaultDims: [85, 55, 120] },
+      { id: 'SEALEND',   cat: 'Folding Cartons',      name: 'Seal End Box',                    code: 'SEAL',      desc: 'Full overlapping glued top & bottom',        defaultCaliper: 0.4, defaultDims: [90, 50, 140] },
+      { id: 'HANGTAB',   cat: 'Folding Cartons',      name: 'Hang Tab Retail Box (Euro-Slot)', code: 'EURO-TAB',  desc: 'Tuck carton with peg-hook Euro-slot header', defaultCaliper: 0.4, defaultDims: [75, 40, 110] },
+
+      // 2. Corrugated & Mailers (FEFCO) — 5 Templates
+      { id: 'RETT',      cat: 'Corrugated & Mailers', name: 'Roll End Tuck Top Mailer',        code: 'FEFCO 0427',desc: 'E-commerce mailer with rollover walls',      defaultCaliper: 1.5, defaultDims: [150, 110, 45] },
+      { id: 'RSC',       cat: 'Corrugated & Mailers', name: 'Regular Slotted Container (RSC)', code: 'FEFCO 0201',desc: 'Standard shipping box, meeting flaps',       defaultCaliper: 3.0, defaultDims: [180, 120, 110] },
+      { id: 'FOL',       cat: 'Corrugated & Mailers', name: 'Full Overlap Slotted (FOL)',      code: 'FEFCO 0203',desc: 'Heavy-duty full-overlap shipping box',       defaultCaliper: 3.0, defaultDims: [180, 110, 100] },
+      { id: 'PIZZA',     cat: 'Corrugated & Mailers', name: 'Pizza / Flat Hinged Box',         code: 'FEFCO 0426',desc: 'Chamfered flat hinged bakery & pizza box',   defaultCaliper: 1.8, defaultDims: [250, 250, 45] },
+      { id: 'BOOKWRAP',  cat: 'Corrugated & Mailers', name: 'Book / Document Wrap Mailer',     code: 'FEFCO 0409',desc: 'Variable-depth wrap mailer with tear strip', defaultCaliper: 1.5, defaultDims: [220, 160, 28] },
+
+      // 3. Trays & Rigid — 5 Templates
+      { id: 'TELESCOPE', cat: 'Trays & Rigid',        name: 'Two-Piece Rigid / Telescope Box', code: 'BASE+LID',  desc: 'Base tray + oversized matching lid',         defaultCaliper: 1.5, defaultDims: [120, 90, 45] },
+      { id: 'MATCHBOX',  cat: 'Trays & Rigid',        name: 'Slide / Drawer Sleeve Box',       code: 'MATCHBOX',  desc: 'Outer wrap sleeve + inner drawer tray',      defaultCaliper: 0.5, defaultDims: [100, 70, 32] },
+      { id: 'SLEEVE',    cat: 'Trays & Rigid',        name: 'Open-End Packaging Sleeve',       code: 'BELLY BAND',desc: 'Wrap-around open sleeve with glue tab',      defaultCaliper: 0.4, defaultDims: [100, 65, 35] },
+      { id: 'BAKERY',    cat: 'Trays & Rigid',        name: 'Self-Locking Bakery 4-Corner',    code: '4-CORNER',  desc: '4-corner gusseted miter-fold tray',          defaultCaliper: 0.5, defaultDims: [130, 100, 40] },
+      { id: 'MAGNETIC',  cat: 'Trays & Rigid',        name: 'Magnetic Closure Rigid Box',      code: 'MAG-RIGID', desc: 'Hardboard wrap cover + inner rigid tray',    defaultCaliper: 2.0, defaultDims: [140, 100, 45] },
+
+      // 4. Bags & Folders — 4 Templates
+      { id: 'SHOPBAG',   cat: 'Bags & Folders',       name: 'Retail Paper Shopping Bag',       code: 'PAPER BAG', desc: 'Gusseted bag, turnover cuff & rope holes',   defaultCaliper: 0.3, defaultDims: [200, 90, 260] },
+      { id: 'FOLDER',    cat: 'Bags & Folders',       name: 'Presentation Pocket Folder',      code: 'POCKET',    desc: 'Bi-fold cover, glued pocket & card slits',   defaultCaliper: 0.35,defaultDims: [220, 310, 8] },
+      { id: 'ENVELOPE',  cat: 'Bags & Folders',       name: 'Commercial Wallet Envelope',      code: 'DL / C5',   desc: 'Standard gummed seal flap print envelope',   defaultCaliper: 0.15,defaultDims: [220, 110, 5] },
+      { id: 'BOTTLETAG', cat: 'Bags & Folders',       name: 'Bottle Neck Hanger / Collar Tag', code: 'NECK TAG',  desc: 'Die-cut bottle neck collar with slits',      defaultCaliper: 0.4, defaultDims: [60, 38, 140] },
+
+      // 5. Food & Pouches — 3 Templates
+      { id: 'DOYPACK',   cat: 'Food & Pouches',       name: 'Stand-Up Pouch / Doypack',        code: 'DOYPACK',   desc: 'W-bottom gusset, heat-seal & tear notches',  defaultCaliper: 0.2, defaultDims: [140, 70, 210] },
+      { id: 'FRIES',     cat: 'Food & Pouches',       name: 'French Fries / Tapered Scoop',    code: 'SCOOP',     desc: 'Curved lip fast-food scoop + auto-bottom',   defaultCaliper: 0.4, defaultDims: [80, 48, 115] },
+      { id: 'PAIL',      cat: 'Food & Pouches',       name: 'Takeout Food Pail / Noodle Box',  code: 'OYSTER',    desc: '4 tapered walls + interlocking top flaps',   defaultCaliper: 0.45,defaultDims: [85, 85, 105] },
+
+      // 6. Specialty & Inserts — 7 Templates
+      { id: 'PILLOW',    cat: 'Specialty & Inserts',  name: 'Pillow Box',                      code: 'PILLOW',    desc: 'Curved elliptical tuck-end pouch',           defaultCaliper: 0.4, defaultDims: [100, 35, 130] },
+      { id: 'GABLE',     cat: 'Specialty & Inserts',  name: 'Gable Top Handle Box',            code: 'GABLE',     desc: 'Pitched roof + die-cut carrying handle',     defaultCaliper: 0.5, defaultDims: [110, 75, 100] },
+      { id: 'HEXAGON',   cat: 'Specialty & Inserts',  name: 'Hexagonal Box (6-Sided)',         code: 'HEX-6',     desc: '6 side panels + hexagonal tuck lids',        defaultCaliper: 0.4, defaultDims: [90, 90, 120] },
+      { id: 'PDQ',       cat: 'Specialty & Inserts',  name: 'Counter Display Box (PDQ)',       code: 'PDQ',       desc: 'Open-front angled display + header',         defaultCaliper: 1.5, defaultDims: [140, 100, 85] },
+      { id: 'PYRAMID',   cat: 'Specialty & Inserts',  name: 'Pyramid Box',                     code: 'PYRAMID',   desc: '4 triangular faces + apex ribbon holes',     defaultCaliper: 0.4, defaultDims: [80, 80, 95] },
+      { id: 'PRISM',     cat: 'Specialty & Inserts',  name: 'Triangular Prism / Toblerone',    code: 'PRISM-3',   desc: '3-sided tube with triangular end flaps',     defaultCaliper: 0.4, defaultDims: [65, 65, 180] },
+      { id: 'DIVIDER',   cat: 'Specialty & Inserts',  name: 'Box Partition / Grid Divider',    code: 'FEFCO 0933',desc: 'Interlocking slotted 3×2 cell insert',       defaultCaliper: 1.8, defaultDims: [210, 140, 70] },
+
+      { id:'FEFCO0200',cat:'Corrugated & Mailers',name:'Slotted Tray (FEFCO 0200)',code:'FEFCO 0200',desc:'Open corrugated tray with four walls',defaultCaliper:3,defaultDims:[300,220,55] },
+      { id:'FEFCO0202',cat:'Corrugated & Mailers',name:'Half Slotted Container',code:'FEFCO 0202',desc:'Open-top shipping container',defaultCaliper:3,defaultDims:[250,180,120] },
+      { id:'FEFCO0204',cat:'Corrugated & Mailers',name:'Centre Special Slotted Case',code:'FEFCO 0204',desc:'Overlapping centre meeting flaps',defaultCaliper:3,defaultDims:[260,180,140] },
+      { id:'FEFCO0401',cat:'Corrugated & Mailers',name:'Telescopic Cover / Lid',code:'FEFCO 0401',desc:'Separate telescopic cover blank',defaultCaliper:2.5,defaultDims:[260,190,65] },
+      { id:'FEFCO0403',cat:'Corrugated & Mailers',name:'Tray with Hinged Lid',code:'FEFCO 0403',desc:'One-piece hinged lid corrugated tray',defaultCaliper:2.5,defaultDims:[240,180,65] },
+      { id:'FEFCO0404',cat:'Corrugated & Mailers',name:'Four-Panel Folder',code:'FEFCO 0404',desc:'Flat folder with closing flaps',defaultCaliper:2,defaultDims:[300,220,35] },
+      { id:'FEFCO0421',cat:'Corrugated & Mailers',name:'Die-Cut Roll End Box',code:'FEFCO 0421',desc:'One-piece roll-end shipping box',defaultCaliper:2,defaultDims:[220,160,75] },
+      { id:'FEFCO0422',cat:'Corrugated & Mailers',name:'Roll End Tray',code:'FEFCO 0422',desc:'Self-locking roll-end display tray',defaultCaliper:2,defaultDims:[220,160,60] },
+      { id:'FEFCO0423',cat:'Corrugated & Mailers',name:'Wrap-Around Case',code:'FEFCO 0423',desc:'Wrap-around case with glued seam',defaultCaliper:3,defaultDims:[240,180,100] },
+      { id:'FEFCO0452',cat:'Corrugated & Mailers',name:'Five-Panel Wrap',code:'FEFCO 0452',desc:'Five-panel wraparound blank',defaultCaliper:2,defaultDims:[280,190,70] },
+      { id:'GUSSETPOUCH',cat:'Flexible Packaging',name:'Side-Gusset Pouch',code:'SG POUCH',desc:'Side gussets with top and bottom seals',defaultCaliper:.18,defaultDims:[150,65,220] },
+      { id:'FLATPOUCH',cat:'Flexible Packaging',name:'Three-Side Seal Sachet',code:'3SS',desc:'Flat sachet with three sealed edges',defaultCaliper:.12,defaultDims:[100,5,150] },
+      { id:'QUADSEAL',cat:'Flexible Packaging',name:'Quad-Seal Bag',code:'QUAD',desc:'Four sealed corners and side gussets',defaultCaliper:.18,defaultDims:[160,70,240] },
+      { id:'SPPOUCH',cat:'Flexible Packaging',name:'Spout Pouch',code:'SPOUT',desc:'Stand-up pouch with spout zone',defaultCaliper:.2,defaultDims:[150,65,210] },
+      { id:'RETORT',cat:'Flexible Packaging',name:'Retort / Vacuum Pouch',code:'RETORT',desc:'High-barrier flat heat-seal pouch',defaultCaliper:.16,defaultDims:[180,8,250] },
+      { id:'SACHET',cat:'Flexible Packaging',name:'Stick Pack / Sachet',code:'STICK',desc:'Narrow vertical fin-seal sachet',defaultCaliper:.1,defaultDims:[35,5,160] },
+      { id:'FLOWWRAP',cat:'Flexible Packaging',name:'Flow-Wrap Pillow Pack',code:'FLOW',desc:'Fin seal with crimped end seals',defaultCaliper:.12,defaultDims:[160,45,220] },
+      { id:'VACUUM',cat:'Flexible Packaging',name:'Vacuum Skin Pack',code:'VSP',desc:'Flat thermoform skin-pack blank',defaultCaliper:.25,defaultDims:[180,120,12] },
+      { id:'BOTTLECARRIER',cat:'Beverage & Bottles',name:'Bottle Carrier (4-Pack)',code:'4-PACK',desc:'Partitioned four-bottle carry carton',defaultCaliper:.8,defaultDims:[180,180,260] },
+      { id:'CANWRAP',cat:'Beverage & Bottles',name:'Can Multipack Wrap',code:'CAN WRAP',desc:'Wraparound beverage can carrier',defaultCaliper:.6,defaultDims:[210,140,125] },
+      { id:'BOTTLESLEEVE',cat:'Beverage & Bottles',name:'Bottle Neck Sleeve',code:'NECK',desc:'Tapered neck band with locking tab',defaultCaliper:.35,defaultDims:[55,35,90] },
+      { id:'WINEBOX',cat:'Beverage & Bottles',name:'Wine Bottle Carton',code:'WINE',desc:'Tall bottle carton with protective base',defaultCaliper:.6,defaultDims:[90,90,330] },
+      { id:'CUPCARRIER',cat:'Beverage & Bottles',name:'Cup Carrier Tray',code:'CUP-2',desc:'Two-cup carrier with handle bridge',defaultCaliper:.8,defaultDims:[190,100,45] },
+      { id:'SHRINKSLEEVE',cat:'Labels & Sleeves',name:'Shrink Sleeve Label',code:'SHRINK',desc:'Wraparound sleeve with seam allowance',defaultCaliper:.08,defaultDims:[210,75,120] },
+      { id:'WRAPLABEL',cat:'Labels & Sleeves',name:'Wraparound Product Label',code:'LABEL',desc:'Rectangular label with overlap',defaultCaliper:.08,defaultDims:[180,65,2] },
+      { id:'WRAPBAND',cat:'Labels & Sleeves',name:'Paper Belly Band',code:'BAND',desc:'Simple wrap band for multipacks',defaultCaliper:.25,defaultDims:[220,55,2] },
+      { id:'HANGTAG',cat:'Labels & Sleeves',name:'Retail Hang Tag',code:'TAG',desc:'Die-cut tag with eyelet hole',defaultCaliper:.4,defaultDims:[55,3,90] },
+      { id:'CORNERPROTECTOR',cat:'Protective & Industrial',name:'L-Profile Corner Protector',code:'L-PROFILE',desc:'Folded right-angle edge protector',defaultCaliper:3,defaultDims:[70,70,180] },
+      { id:'EDGEGUARD',cat:'Protective & Industrial',name:'U-Channel Edge Guard',code:'U-CHANNEL',desc:'Three-panel protective channel',defaultCaliper:3,defaultDims:[60,60,220] },
+      { id:'HONEYCOMB',cat:'Protective & Industrial',name:'Honeycomb Pad Blank',code:'HC PAD',desc:'Flat protective separator pad',defaultCaliper:8,defaultDims:[300,220,8] },
+      { id:'FOAMINSERT',cat:'Protective & Industrial',name:'Foam Insert Layout',code:'FOAM',desc:'Pocketed protective insert layout',defaultCaliper:10,defaultDims:[220,160,35] },
+      { id:'PALLET',cat:'Protective & Industrial',name:'Pallet Layer Pad',code:'PALLET',desc:'Large-format pallet separator sheet',defaultCaliper:5,defaultDims:[800,600,5] },
+      { id:'SEEDBAG',cat:'Agriculture & Bulk',name:'Seed / Fertilizer Bag',code:'SEED',desc:'Gusseted bag blank with top seal',defaultCaliper:.2,defaultDims:[260,90,380] },
+      { id:'SACK',cat:'Agriculture & Bulk',name:'Multiwall Paper Sack',code:'SACK',desc:'Multi-ply sack tube with pinch ends',defaultCaliper:.35,defaultDims:[300,100,450] },
+      { id:'FIBC',cat:'Agriculture & Bulk',name:'Bulk Bag / FIBC Panel',code:'FIBC',desc:'Bulk bag body and base panel layout',defaultCaliper:1,defaultDims:[900,900,1100] },
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & DEFAULTS
+    // =========================================================================
+    const DEFAULTS = {
+      style: 'RTE',
+      L: 80,
+      W: 50,
+      H: 120,
+      caliper: 0.4,
+      strokeWidth: 0.3,
+      bleed: 2.5,
+      glueWidth: 15,
+      tuckHeight: 15,
+      dustRatio: 60,
+      guideMargin: 3,
+      layers: {
+        cut: true,
+        crease: true,
+        bleed: true,
+        guides: true,
+        dimension: true,
+      },
+      colors: {
+        cut: '#E11D48',
+        crease: '#2563EB',
+        bleed: '#10B981',
+        guides: '#06B6D4',
+        dimension: '#F59E0B',
+      },
+      options: {
+        panelLabels: true,
+        thumbNotch: true,
+        lockSlits: true,
+        cropMarks: true,
+        windowEnabled: false,
+        windowW: 60,
+        windowH: 50,
+        windowR: 6,
+      },
+      darkCanvas: false,
+    };
+
+    let state = JSON.parse(JSON.stringify(DEFAULTS));
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let currentModel = null;
+
+    const camera = {
+      x: 0, y: 0, width: 400, height: 400,
+      baseViewWidth: 400,
+      isPanning: false,
+      startClientX: 0, startClientY: 0,
+      startCamX: 0, startCamY: 0,
+    };
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const el = {
+      headerTemplateSelect: document.getElementById('headerTemplateSelect'),
+      templateSearch: document.getElementById('templateSearch'),
+      templateCountLabel: document.getElementById('templateCountLabel'),
+      categoryTabs: document.getElementById('categoryTabs'),
+      templateGrid: document.getElementById('templateGrid'),
+      activeTemplateCode: document.getElementById('activeTemplateCode'),
+      sideTemplateName: document.getElementById('sideTemplateName'),
+
+      inputLength: document.getElementById('inputLength'),
+      inputWidth: document.getElementById('inputWidth'),
+      inputHeight: document.getElementById('inputHeight'),
+      inputCaliper: document.getElementById('inputCaliper'),
+      validationMsg: document.getElementById('validationMsg'),
+
+      chkCut: document.getElementById('chkCut'),
+      chkCrease: document.getElementById('chkCrease'),
+      chkBleed: document.getElementById('chkBleed'),
+      chkGuides: document.getElementById('chkGuides'),
+      chkDimension: document.getElementById('chkDimension'),
+
+      colorCut: document.getElementById('colorCut'),
+      colorCrease: document.getElementById('colorCrease'),
+      colorBleed: document.getElementById('colorBleed'),
+      colorGuides: document.getElementById('colorGuides'),
+      colorDimension: document.getElementById('colorDimension'),
+
+      swatchCut: document.getElementById('swatchCut'),
+      swatchCrease: document.getElementById('swatchCrease'),
+      swatchBleed: document.getElementById('swatchBleed'),
+      swatchGuides: document.getElementById('swatchGuides'),
+      swatchDimension: document.getElementById('swatchDimension'),
+      bleedBadge: document.getElementById('bleedBadge'),
+
+      inputStroke: document.getElementById('inputStroke'),
+      inputBleed: document.getElementById('inputBleed'),
+      inputGlue: document.getElementById('inputGlue'),
+      inputTuck: document.getElementById('inputTuck'),
+      inputGuideMargin: document.getElementById('inputGuideMargin'),
+
+      chkPanelLabels: document.getElementById('chkPanelLabels'),
+      chkThumbNotch: document.getElementById('chkThumbNotch'),
+      chkLockSlits: document.getElementById('chkLockSlits'),
+      chkCropMarks: document.getElementById('chkCropMarks'),
+      chkWindow: document.getElementById('chkWindow'),
+      windowControls: document.getElementById('windowControls'),
+      inputWinW: document.getElementById('inputWinW'),
+      inputWinH: document.getElementById('inputWinH'),
+      inputWinR: document.getElementById('inputWinR'),
+
+      toggleAdvanceBtn: document.getElementById('toggleAdvanceBtn'),
+      advancePanel: document.getElementById('advancePanel'),
+      advanceChevron: document.getElementById('advanceChevron'),
+      btnResetDefaults: document.getElementById('btnResetDefaults'),
+
+      topCutSize: document.getElementById('topCutSize'),
+      topBleedSize: document.getElementById('topBleedSize'),
+      topSheetFit: document.getElementById('topSheetFit'),
+      sideCutSize: document.getElementById('sideCutSize'),
+      sideBleedSize: document.getElementById('sideBleedSize'),
+      sideStrokeSize: document.getElementById('sideStrokeSize'),
+      sideSheetFit: document.getElementById('sideSheetFit'),
+      mobileSheetSize: document.getElementById('mobileSheetSize'),
+      mobileSheetPill: document.getElementById('mobileSheetPill'),
+
+      canvasContainer: document.getElementById('canvasContainer'),
+      canvasControlsBar: document.getElementById('canvasControlsBar'),
+      canvasLegend: document.getElementById('canvasLegend'),
+      canvasHint: document.getElementById('canvasHint'),
+      rulerTop: document.getElementById('rulerTop'),
+      rulerLeft: document.getElementById('rulerLeft'),
+      rulerCorner: document.getElementById('rulerCorner'),
+      svg: document.getElementById('dielineSvg'),
+      viewport: document.getElementById('canvasViewport'),
+      legendItems: document.getElementById('legendItems'),
+      zoomReadout: document.getElementById('zoomReadout'),
+
+      btnToggleTheme: document.getElementById('btnToggleTheme'),
+      themeIconSun: document.getElementById('themeIconSun'),
+      themeIconMoon: document.getElementById('themeIconMoon'),
+      themeLabel: document.getElementById('themeLabel'),
+      btnZoomIn: document.getElementById('btnZoomIn'),
+      btnZoomOut: document.getElementById('btnZoomOut'),
+      btnFitScreen: document.getElementById('btnFitScreen'),
+
+      btnDownloadSVG: document.getElementById('btnDownloadSVG'),
+      btnDownloadPDF: document.getElementById('btnDownloadPDF'),
+      btnDownloadEPS: document.getElementById('btnDownloadEPS'),
+      btnDownloadDXF: document.getElementById('btnDownloadDXF'),
+
+      sidebar: document.getElementById('sidebar'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      mobileBackdrop: document.getElementById('mobileBackdrop'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText'),
+    };
+
+    // =========================================================================
+    // 4. GEOMETRY & OUTWARD BLEED OFFSET ENGINE
+    // =========================================================================
+    function fmt(n) {
+      return Number(Number(n).toFixed(3));
     }
-    addLine(m.guides,(x[i]+x[i+1])/2,5,(x[i]+x[i+1])/2,H-5);
-    addLabel(m,(x[i]+x[i+1])/2,H/2,names[i]);
-  }
-  for(i=1;i<=4;i++)addLine(m.crease,x[i],0,x[i],H);
-  addLabel(m,xe+g/2,H/2,'Glue');
-  return m;
-}
 
-/* ---------- four-corner tray ---------- */
-function tray(L,W,H,tag){
-  var m=newModel(),x=H,y=H,X=x+L,Y=y+W,c=Math.min(6,H/3);
-  addPath(m,[[x-H+c,y-H],[X+H-c,y-H],[X+H,y-H+c],[X+H,Y+H-c],[X+H-c,Y+H],[x-H+c,Y+H],[x-H,Y+H-c],[x-H,y-H+c]],true);
-  [[x,y-H,x,y],[X,y-H,X,y],[x,Y,x,Y+H],[X,Y,X,Y+H]].forEach(function(s){
-    addPath(m,[[s[0],s[1]],[s[2],s[3]]],false);
-  });
-  [[x,y,X,y],[x,Y,X,Y],[x,y,x,Y],[X,y,X,Y],[x-H,y,x,y],[x-H,Y,x,Y],[X,y,X+H,y],[X,Y,X+H,Y]].forEach(function(s){
-    addLine(m.crease,s[0],s[1],s[2],s[3]);
-  });
-  addLabel(m,(x+X)/2,(y+Y)/2,tag);
-  addLabel(m,(x+X)/2,y-H/2,'Wall');
-  addLabel(m,(x+X)/2,Y+H/2,'Wall');
-  addLabel(m,x-H/2,(y+Y)/2,'Wall');
-  addLabel(m,X+H/2,(y+Y)/2,'Wall');
-  return m;
-}
-
-/* ---------- mailer: base, back wall + lid + tuck, front wall + tab, two side walls ---------- */
-function mailer(L,W,H,f){
-  var m=newModel(),x=0,X=L,y=0,Y=W,c=Math.min(6,H/3),r=Math.min(8,L/4),ft=Math.min(f,H);
-  addPath(m,[
-    [x,y],[x,y-H],[x,y-H-W],[x+r,y-H-W-f],[X-r,y-H-W-f],[X,y-H-W],[X,y-H],[X,y],
-    [X+H,y+c],[X+H,Y-c],[X,Y],
-    [X,Y+H],[X-r,Y+H+ft],[x+r,Y+H+ft],[x,Y+H],[x,Y],
-    [x-H,Y-c],[x-H,y+c]
-  ],true);
-  [[x,y,X,y],[x,Y,X,Y],[x,y,x,Y],[X,y,X,Y],
-   [x,y-H,X,y-H],[x,y-H-W,X,y-H-W],[x,Y+H,X,Y+H]].forEach(function(s){
-    addLine(m.crease,s[0],s[1],s[2],s[3]);
-  });
-  addLabel(m,(x+X)/2,(y+Y)/2,'Base');
-  addLabel(m,(x+X)/2,y-H/2,'Back wall');
-  addLabel(m,(x+X)/2,y-H-W/2,'Lid');
-  addLabel(m,(x+X)/2,y-H-W-f/2,'Tuck');
-  addLabel(m,(x+X)/2,Y+H/2,'Front wall');
-  addLabel(m,x-H/2,(y+Y)/2,'Side');
-  addLabel(m,X+H/2,(y+Y)/2,'Side');
-  return m;
-}
-
-/* ---------- pillow box: one wrapped panel with curved ends ---------- */
-function pillow(L,W,H,g){
-  var m=newModel(),C=2*(W+H),a=Math.min(W,H)*.35,N=24,gg=Math.min(g*.8,L/3),i,t,pts=[[0,0],[L,0]];
-  for(i=1;i<=N;i++){t=i/N;pts.push([L+a*Math.sin(Math.PI*t),C*t])}
-  pts.push([L-gg,C+g],[gg,C+g]);
-  for(i=N;i>=1;i--){t=i/N;pts.push([-a*Math.sin(Math.PI*t),C*t])}
-  addPath(m,pts,true);
-  [W,W+H,2*W+H,C].forEach(function(yy){addLine(m.crease,0,yy,L,yy)});
-  addLine(m.guides,L/2,5,L/2,C-5);
-  addLabel(m,L/2,W/2,'Top');
-  addLabel(m,L/2,W+H/2,'Side');
-  addLabel(m,L/2,W+H+W/2,'Bottom');
-  addLabel(m,L/2,2*W+H+H/2,'Side');
-  addLabel(m,L/2,C+g*.6,'Glue');
-  return m;
-}
-
-/* ---------- build ---------- */
-function setStatus(text,isError){
-  var s=$('status');
-  s.textContent=text;
-  s.className=isError?'err':'';
-}
-function build(){
-  try{
-    var L=num('L'),W=num('W'),H=num('H'),g=num('glue'),f=num('flap'),dp=num('dust'),t=$('type').value;
-    if(Math.min(L,W,H)<10||num('stroke')<=0){
-      setStatus('Enter dimensions ≥ 10 mm and a positive stroke width.',true);return;
+    function hexToRgb01(hex) {
+      const c = hex.replace('#', '');
+      return [
+        parseInt(c.substring(0, 2), 16) / 255,
+        parseInt(c.substring(2, 4), 16) / 255,
+        parseInt(c.substring(4, 6), 16) / 255,
+      ];
     }
-    if(g<=0||f<=0){setStatus('Glue flap and tuck / wall flap must be greater than 0.',true);return}
-    dp=Math.min(100,Math.max(10,dp));
-    var m,none=['none','none','none','none'],std=['none','dust','tuck','dust'];
-    switch(t){
-      case 'ste':m=strip(L,W,H,g,f,dp,std,std);break;
-      case 'rte':m=strip(L,W,H,g,f,dp,std,['tuck','dust','none','dust']);break;
-      case 'auto':m=strip(L,W,H,g,f,dp,std,['lock','lock','lock','lock']);break;
-      case 'gable':m=strip(L,W,H,g,f,dp,['roof','fin','roof','fin'],std);break;
-      case 'sleeve':m=strip(L,W,H,g,0,0,none,none);break;
-      case 'tray':m=tray(L,W,H,'Tray base');break;
-      case 'mailer':m=mailer(L,W,H,f);break;
-      case 'pillow':m=pillow(L,W,H,g);break;
-      case 'two':{
-        var tol=2*num('board')+1,Ll=L+tol,Wl=W+tol,Hl=Math.min(H,Math.max(15,Math.round(H*.35)));
-        var base=tray(L,W,H,'Base'),lid=tray(Ll,Wl,Hl,'Lid');
-        m=newModel();
-        var bh=W+2*H,lh=Wl+2*Hl;
-        place(m,base,0,0);
-        place(m,lid,L+2*H+30,(bh-lh)/2);
-        break;
+
+    function hexToAci(hex) {
+      const [r, g, b] = hexToRgb01(hex).map((v) => v * 255);
+      const palette = [
+        { aci: 1, rgb: [255, 0, 0] },
+        { aci: 2, rgb: [255, 255, 0] },
+        { aci: 3, rgb: [0, 255, 0] },
+        { aci: 4, rgb: [0, 255, 255] },
+        { aci: 5, rgb: [0, 0, 255] },
+        { aci: 6, rgb: [255, 0, 255] },
+        { aci: 30, rgb: [255, 127, 0] },
+        { aci: 7, rgb: [255, 255, 255] },
+      ];
+      let best = 7;
+      let minDist = Infinity;
+      for (const p of palette) {
+        const d = (r - p.rgb[0]) ** 2 + (g - p.rgb[1]) ** 2 + (b - p.rgb[2]) ** 2;
+        if (d < minDist) {
+          minDist = d;
+          best = p.aci;
+        }
       }
-      default:m=strip(L,W,H,g,f,dp,std,std);
+      return best;
     }
-    M=finish(m);
-    draw();
-  }catch(e){
-    setStatus('Error: '+e.message,true);
-    if(window.console)console.error(e);
-  }
-}
 
-/* ---------- render ---------- */
-function pathD(o){return 'M'+o.pts.map(function(p){return p[0]+','+p[1]}).join('L')+(o.closed?'Z':'')}
-function linesLayer(arr,id,color,dash,sw){
-  return '<g id="'+id+'" fill="none" stroke="'+color+'" stroke-width="'+sw+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'>'+
-    arr.map(function(q){return '<path d="M'+q[0]+','+q[1]+'L'+q[2]+','+q[3]+'"/>'}).join('')+'</g>';
-}
-function draw(){
-  var b=Math.max(0,num('bleed')),pad=Math.max(0,num('margin')),B=M.bounds,sw=num('stroke');
-  var bb=[B[0]-b-pad,B[1]-b-pad,B[2]+b+pad,B[3]+b+pad],w=bb[2]-bb[0],h=bb[3]-bb[1];
-  var fs=Math.max(3.5,Math.min(8,Math.max(w,h)/110));
-  var cutD=M.cut.map(pathD),closedD=M.cut.filter(function(o){return o.closed}).map(pathD);
-  var s='<svg xmlns="'+NS+'" width="'+r3(w)+'mm" height="'+r3(h)+'mm" viewBox="'+r3(bb[0])+' '+r3(bb[1])+' '+r3(w)+' '+r3(h)+'" preserveAspectRatio="xMidYMid meet">';
+    function sampleArc(cx, cy, r, startRad, endRad, segments = 14) {
+      const pts = [];
+      for (let i = 0; i <= segments; i++) {
+        const a = startRad + (endRad - startRad) * (i / segments);
+        pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+      return pts;
+    }
 
-  if($('bleedOn').checked&&b>0){
-    s+='<g id="BLEED" fill="none" stroke="#20a36a" stroke-width="'+(b*2)+'" opacity=".2" stroke-linejoin="round">'+
-       closedD.map(function(d){return '<path d="'+d+'"/>'}).join('')+'</g>';
-  }
-  if($('guides').checked)s+=linesLayer(M.guides,'GUIDES','#89939e','2 2',sw);
-  if($('cut').checked){
-    s+='<g id="CUT" fill="none" stroke="#e53935" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round">'+
-       cutD.map(function(d){return '<path d="'+d+'"/>'}).join('')+'</g>';
-  }
-  if($('crease').checked)s+=linesLayer(M.crease,'CREASE','#1769aa','4 2',sw);
-  if($('dimension').checked){
-    s+=linesLayer(M.dims,'DIMENSIONS','#1769aa','',Math.max(.2,sw*.7));
-    s+='<g id="DIM-TEXT" fill="#1769aa" font-family="Arial" font-size="'+fs+'" text-anchor="middle">'+
-       M.dimtxt.map(function(a){
-         return '<text x="'+r3(a.x)+'" y="'+r3(a.y)+'"'+(a.r?' transform="rotate('+a.r+' '+r3(a.x)+' '+r3(a.y)+')"':'')+'>'+a.t+'</text>';
-       }).join('')+'</g>';
-  }
-  if($('labels').checked){
-    s+='<g id="LABELS" fill="#64748b" font-family="Arial" font-size="'+fs+'" text-anchor="middle">'+
-       M.labels.map(function(a){return '<text x="'+a.x+'" y="'+a.y+'">'+a.t+'</text>'}).join('')+'</g>';
-  }
-  if($('grain').checked){
-    var gx=bb[0]+10,gy=bb[1]+8;
-    s+='<g id="GRAIN" stroke="#a65bce" fill="none" stroke-width=".7"><path d="M'+gx+','+gy+'v25 m-4,-5 l4,5 4,-5"/>'+
-       '<text x="'+(gx+7)+'" y="'+(gy+14)+'" fill="#a65bce" stroke="none" font-family="Arial" font-size="5">Grain</text></g>';
-  }
-  s+='</svg>';
-  lastSVG=s;
-  $('canvas').innerHTML=s;
-  $('canvas').style.backgroundImage=$('grid').checked
-    ?'linear-gradient(#edf1f5 1px,transparent 1px),linear-gradient(90deg,#edf1f5 1px,transparent 1px)':'none';
-  setStatus($('type').selectedOptions[0].text+' · '+num('L')+' × '+num('W')+' × '+num('H')+' mm',false);
-  $('info').textContent='Artwork size: '+w.toFixed(1)+' × '+h.toFixed(1)+' mm · Stroke '+sw+' mm · Bleed '+b+' mm';
-}
+    function sampleEllipseArc(cx, cy, rx, ry, startRad, endRad, segments = 24) {
+      const pts = [];
+      for (let i = 0; i <= segments; i++) {
+        const a = startRad + (endRad - startRad) * (i / segments);
+        pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
+      }
+      return pts;
+    }
 
-/* ---------- export ---------- */
-function save(name,data,type){
-  var u=URL.createObjectURL(new Blob([data],{type:type})),a=document.createElement('a');
-  a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(u)},1500);
-}
-function exportDXF(){
-  var a=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','0','ENDSEC',
-    '0','SECTION','2','TABLES',
-    '0','TABLE','2','LTYPE','70','1','0','LTYPE','2','CONTINUOUS','70','0','3','Solid line','72','65','73','0','40','0.0','0','ENDTAB',
-    '0','TABLE','2','LAYER','70','2',
-    '0','LAYER','2','CUT','70','0','62','1','6','CONTINUOUS',
-    '0','LAYER','2','CREASE','70','0','62','5','6','CONTINUOUS',
-    '0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES'];
-  function line(x,y,X,Y,layer){
-    a.push('0','LINE','8',layer,'10',x.toFixed(4),'20',(-y).toFixed(4),'30','0','11',X.toFixed(4),'21',(-Y).toFixed(4),'31','0');
-  }
-  M.cut.forEach(function(o){
-    var p=o.pts,n=o.closed?p.length:p.length-1;
-    for(var i=0;i<n;i++){var q=p[(i+1)%p.length];line(p[i][0],p[i][1],q[0],q[1],'CUT')}
-  });
-  M.crease.forEach(function(q){line(q[0],q[1],q[2],q[3],'CREASE')});
-  a.push('0','ENDSEC','0','EOF');
-  save('dieline-studio.dxf',a.join('\r\n'),'application/dxf');
-}
+    function makeRoundedRect(x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+      if (rad < 0.1) {
+        return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+      }
+      const pts = [];
+      pts.push(...sampleArc(x + rad, y + rad, rad, Math.PI, Math.PI * 1.5, 8));
+      pts.push(...sampleArc(x + w - rad, y + rad, rad, Math.PI * 1.5, Math.PI * 2, 8));
+      pts.push(...sampleArc(x + w - rad, y + h - rad, rad, 0, Math.PI * 0.5, 8));
+      pts.push(...sampleArc(x + rad, y + h - rad, rad, Math.PI * 0.5, Math.PI, 8));
+      return pts;
+    }
 
-/* ---------- events ---------- */
-$('regen').onclick=build;
-$('svg').onclick=function(){
-  if(!lastSVG){build();if(!lastSVG)return}
-  save('dieline-studio.svg','<?xml version="1.0" encoding="UTF-8"?>\n'+lastSVG,'image/svg+xml');
-};
-$('pdf').onclick=function(){if(!lastSVG)build();window.print()};
-$('dxf').onclick=function(){if(!M){build();if(!M)return}exportDXF()};
-$('reset').onclick=function(){
-  var d={L:250,W:80,H:250,stroke:.3,board:.5,glue:18,flap:35,dust:55,bleed:2.5,margin:12};
-  Object.keys(d).forEach(function(k){$(k).value=d[k]});
-  $('type').value='ste';
-  ['guides','dimension','cut','crease','bleedOn','labels','grid'].forEach(function(k){$(k).checked=true});
-  $('grain').checked=false;$('units').value='mm';
-  build();
-};
-Array.prototype.forEach.call(document.querySelectorAll('input,select'),function(e){
-  e.addEventListener('input',build);
-  e.addEventListener('change',build);
-});
-build();
-})();
-</script>
+    /** Robust outward polygon offsetter for clean Bleed contours */
+    function offsetPolygonOutward(rawPts, dist) {
+      if (!rawPts || rawPts.length < 3 || dist <= 0.001) return rawPts || [];
+
+      const pts = [];
+      for (let i = 0; i < rawPts.length; i++) {
+        const curr = rawPts[i];
+        const prev = pts[pts.length - 1];
+        if (!prev || Math.hypot(curr[0] - prev[0], curr[1] - prev[1]) > 0.05) {
+          pts.push([curr[0], curr[1]]);
+        }
+      }
+      if (pts.length > 2 && Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 0.05) {
+        pts.pop();
+      }
+      const n = pts.length;
+      if (n < 3) return pts;
+
+      let area2 = 0;
+      for (let i = 0; i < n; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % n];
+        area2 += a[0] * b[1] - b[0] * a[1];
+      }
+      const sign = area2 >= 0 ? 1 : -1;
+
+      const normals = [];
+      for (let i = 0; i < n; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % n];
+        const dx = b[0] - a[0];
+        const dy = b[1] - a[1];
+        const len = Math.hypot(dx, dy) || 1;
+        normals.push([(sign * dy) / len, (-sign * dx) / len]);
+      }
+
+      const out = [];
+      const miterLimit = 1.65;
+
+      for (let i = 0; i < n; i++) {
+        const p = pts[i];
+        const n1 = normals[(i - 1 + n) % n];
+        const n2 = normals[i];
+
+        const bx = n1[0] + n2[0];
+        const by = n1[1] + n2[1];
+        const bLen = Math.hypot(bx, by);
+        const cross = n1[0] * n2[1] - n1[1] * n2[0];
+        const isConvex = sign * cross > 0;
+
+        if (bLen < 0.001) {
+          out.push([p[0] + n1[0] * dist, p[1] + n1[1] * dist]);
+          out.push([p[0] + n2[0] * dist, p[1] + n2[1] * dist]);
+          continue;
+        }
+
+        const ux = bx / bLen;
+        const uy = by / bLen;
+        const cosHalf = ux * n1[0] + uy * n1[1];
+        const miterScale = cosHalf > 0.1 ? 1 / cosHalf : miterLimit + 1;
+
+        if (isConvex && miterScale > miterLimit) {
+          out.push([p[0] + n1[0] * dist, p[1] + n1[1] * dist]);
+          out.push([p[0] + n2[0] * dist, p[1] + n2[1] * dist]);
+        } else {
+          const clampedScale = Math.min(miterScale, isConvex ? miterLimit : 1.35);
+          out.push([p[0] + ux * dist * clampedScale, p[1] + uy * dist * clampedScale]);
+        }
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // 5. DIELINE BUILDER CLASS
+    // =========================================================================
+    class DielineBuilder {
+      constructor(cfg) {
+        this.cfg = cfg;
+        this.layers = { bleed: [], guides: [], crease: [], cut: [], dimension: [] };
+        this.bleedSources = [];
+        this.frontPanelRect = null;
+        this.cutMinX = Infinity;
+        this.cutMaxX = -Infinity;
+        this.cutMinY = Infinity;
+        this.cutMaxY = -Infinity;
+      }
+
+      trackPoint(x, y) {
+        if (x < this.cutMinX) this.cutMinX = x;
+        if (x > this.cutMaxX) this.cutMaxX = x;
+        if (y < this.cutMinY) this.cutMinY = y;
+        if (y > this.cutMaxY) this.cutMaxY = y;
+      }
+
+      addLine(layer, x1, y1, x2, y2) {
+        this.layers[layer].push({ type: 'line', x1, y1, x2, y2 });
+        if (layer === 'cut') {
+          this.trackPoint(x1, y1);
+          this.trackPoint(x2, y2);
+        }
+      }
+
+      addPoly(layer, points, closed = false, registerBleed = false) {
+        this.layers[layer].push({ type: 'polyline', points, closed });
+        if (layer === 'cut') {
+          for (const p of points) this.trackPoint(p[0], p[1]);
+          if (registerBleed && closed) this.bleedSources.push(points);
+        }
+      }
+
+      addCircle(layer, cx, cy, r) {
+        this.layers[layer].push({ type: 'circle', cx, cy, r });
+        if (layer === 'cut') {
+          this.trackPoint(cx - r, cy - r);
+          this.trackPoint(cx + r, cy + r);
+        }
+      }
+
+      addText(layer, x, y, text, size, anchor = 'middle', rotate = 0) {
+        this.layers[layer].push({ type: 'text', x, y, text, size, anchor, rotate });
+      }
+
+      addSafeRect(rx, ry, rw, rh) {
+        const m = Math.min(Math.max(1, this.cfg.guideMargin || 3), rw * 0.28, rh * 0.28);
+        if (rw - 2 * m <= 2 || rh - 2 * m <= 2) return;
+        this.addPoly('guides', [
+          [rx + m, ry + m],
+          [rx + rw - m, ry + m],
+          [rx + rw - m, ry + rh - m],
+          [rx + m, ry + rh - m],
+        ], true);
+      }
+
+      addCrosshair(cx, cy, size = 5) {
+        this.addLine('guides', cx - size, cy, cx + size, cy);
+        this.addLine('guides', cx, cy - size, cx, cy + size);
+      }
+
+      addPanelLabel(cx, cy, text, size = 4.2, rotate = 0, maxWidth = Infinity) {
+        if (!this.cfg.options.panelLabels) return;
+        // SVG text is measured approximately in ems; shrink labels instead of
+        // allowing long captions to collide with adjacent panels or fold lines.
+        const clean = String(text);
+        const estimatedWidth = clean.length * size * 0.56;
+        const safeWidth = Number.isFinite(maxWidth) ? maxWidth : Math.max(10, Math.min(this.cfg.L || 80, this.cfg.W || 50, this.cfg.H || 120) * 0.92);
+        const fitted = Math.min(size, safeWidth / Math.max(1, clean.length * 0.56));
+        const finalSize = Math.max(1.8, Math.min(size, fitted));
+        this.addText('guides', cx, cy, clean, finalSize, 'middle', rotate);
+      }
+
+      addHDim(ax, bx, refY, dimY, label, fontSize) {
+        if (Math.abs(bx - ax) < 1) return;
+        const dir = dimY < refY ? -1 : 1;
+        const arrowLen = fontSize * 0.85;
+        const arrowHalfW = fontSize * 0.28;
+        this.addLine('dimension', ax, refY + 2 * dir, ax, dimY + 2.2 * dir);
+        this.addLine('dimension', bx, refY + 2 * dir, bx, dimY + 2.2 * dir);
+        this.addLine('dimension', ax, dimY, bx, dimY);
+        this.layers.dimension.push({
+          type: 'polygon',
+          points: [[ax, dimY], [ax + arrowLen, dimY - arrowHalfW], [ax + arrowLen, dimY + arrowHalfW]],
+        });
+        this.layers.dimension.push({
+          type: 'polygon',
+          points: [[bx, dimY], [bx - arrowLen, dimY - arrowHalfW], [bx - arrowLen, dimY + arrowHalfW]],
+        });
+        this.addText('dimension', (ax + bx) / 2, dimY + (dir < 0 ? -fontSize * 0.65 : fontSize * 0.95), label, fontSize, 'middle', 0);
+      }
+
+      addVDim(ay, by, refX, dimX, label, fontSize) {
+        if (Math.abs(by - ay) < 1) return;
+        const dir = dimX < refX ? -1 : 1;
+        const arrowLen = fontSize * 0.85;
+        const arrowHalfW = fontSize * 0.28;
+        this.addLine('dimension', refX + 2 * dir, ay, dimX + 2.2 * dir, ay);
+        this.addLine('dimension', refX + 2 * dir, by, dimX + 2.2 * dir, by);
+        this.addLine('dimension', dimX, ay, dimX, by);
+        this.layers.dimension.push({
+          type: 'polygon',
+          points: [[dimX, ay], [dimX - arrowHalfW, ay + arrowLen], [dimX + arrowHalfW, ay + arrowLen]],
+        });
+        this.layers.dimension.push({
+          type: 'polygon',
+          points: [[dimX, by], [dimX - arrowHalfW, by - arrowLen], [dimX + arrowHalfW, by - arrowLen]],
+        });
+        this.addText('dimension', dimX + (dir < 0 ? -fontSize * 0.72 : fontSize * 0.88), (ay + by) / 2, label, fontSize, 'middle', -90);
+      }
+
+      finalize(extraDimMeta = {}) {
+        const B = Math.max(0, Number(this.cfg.bleed) || 0);
+
+        // Fallback bounds guard if empty
+        if (!isFinite(this.cutMinX)) {
+          this.cutMinX = 0; this.cutMaxX = 100; this.cutMinY = 0; this.cutMaxY = 100;
+        }
+
+        // 1. Optional Die-Cut Front Window
+        if (this.cfg.options.windowEnabled && this.frontPanelRect) {
+          const fr = this.frontPanelRect;
+          const ww = fr.w * (Math.max(15, Math.min(85, this.cfg.options.windowW)) / 100);
+          const wh = fr.h * (Math.max(15, Math.min(85, this.cfg.options.windowH)) / 100);
+          const wx = fr.x + (fr.w - ww) / 2;
+          const wy = fr.y + (fr.h - wh) / 2;
+          const wr = Math.max(0, Math.min(this.cfg.options.windowR, ww / 2, wh / 2));
+          this.addPoly('cut', makeRoundedRect(wx, wy, ww, wh, wr), true, false);
+          if (this.cfg.options.panelLabels) {
+            this.addText('guides', fr.x + fr.w / 2, wy + wh / 2, `WINDOW ${fmt(ww)}×${fmt(wh)}`, Math.max(2.6, Math.min(4.2, ww * 0.08)), 'middle', 0);
+          }
+        }
+
+        // 2. Outward Bleed Contours
+        if (B > 0) {
+          for (const poly of this.bleedSources) {
+            const offsetPts = offsetPolygonOutward(poly, B);
+            this.addPoly('bleed', offsetPts, true, false);
+          }
+        }
+
+        // 3. Crop & Registration Marks on Guides Layer
+        if (this.cfg.options.cropMarks) {
+          const gap = Math.max(3, B + 1.5);
+          const markLen = 6;
+          const xL = this.cutMinX, xR = this.cutMaxX;
+          const yT = this.cutMinY, yB = this.cutMaxY;
+          this.addLine('guides', xL - gap - markLen, yT, xL - gap, yT);
+          this.addLine('guides', xL, yT - gap - markLen, xL, yT - gap);
+          this.addLine('guides', xR + gap, yT, xR + gap + markLen, yT);
+          this.addLine('guides', xR, yT - gap - markLen, xR, yT - gap);
+          this.addLine('guides', xL - gap - markLen, yB, xL - gap, yB);
+          this.addLine('guides', xL, yB + gap, xL, yB + gap + markLen);
+          this.addLine('guides', xR + gap, yB, xR + gap + markLen, yB);
+          this.addLine('guides', xR, yB + gap, xR, yB + gap + markLen);
+
+          const regOff = gap + 4;
+          const regR = 2.2;
+          const regPts = [
+            [(xL + xR) / 2, yT - regOff],
+            [(xL + xR) / 2, yB + regOff],
+            [xL - regOff, (yT + yB) / 2],
+            [xR + regOff, (yT + yB) / 2],
+          ];
+          for (const [rx, ry] of regPts) {
+            this.addCircle('guides', rx, ry, regR);
+            this.addCrosshair(rx, ry, regR + 1.8);
+          }
+        }
+
+        // 4. Overall Flat Sheet Dimensions
+        const cutWidth = this.cutMaxX - this.cutMinX;
+        const cutHeight = this.cutMaxY - this.cutMinY;
+        const bleedWidth = cutWidth + 2 * B;
+        const bleedHeight = cutHeight + 2 * B;
+
+        const dimFont = Math.max(3.6, Math.min(5.6, Math.max(cutWidth, cutHeight) * 0.0175));
+        const topOffset1 = this.cutMinY - B - 12;
+        const topOffset2 = topOffset1 - (extraDimMeta.hasTopBreakdown ? 13 : 0);
+        const rightOffset1 = this.cutMaxX + B + 12;
+        const rightOffset2 = rightOffset1 + (extraDimMeta.hasRightBreakdown ? 14 : 0);
+
+        this.addHDim(this.cutMinX, this.cutMaxX, extraDimMeta.hasTopBreakdown ? topOffset1 - 2 : this.cutMinY - B, topOffset2, `Total Flat Width: ${fmt(cutWidth)} mm`, dimFont);
+        this.addVDim(this.cutMinY, this.cutMaxY, extraDimMeta.hasRightBreakdown ? rightOffset1 + 2 : this.cutMaxX + B, rightOffset2, `Total Flat Height: ${fmt(cutHeight)} mm`, dimFont);
+
+        const pad = 14;
+        const hasDim = this.cfg.layers.dimension;
+        const viewMinX = this.cutMinX - B - pad - (this.cfg.options.cropMarks ? 10 : 0);
+        const viewMaxX = (hasDim ? rightOffset2 + 12 : this.cutMaxX + B + (this.cfg.options.cropMarks ? 10 : 0)) + pad;
+        const viewMinY = (hasDim ? topOffset2 - 12 : this.cutMinY - B - (this.cfg.options.cropMarks ? 10 : 0)) - pad;
+        const viewMaxY = this.cutMaxY + B + pad + (this.cfg.options.cropMarks ? 10 : 0);
+
+        return {
+          layers: this.layers,
+          bounds: {
+            cutMinX: this.cutMinX, cutMaxX: this.cutMaxX,
+            cutMinY: this.cutMinY, cutMaxY: this.cutMaxY,
+            cutWidth, cutHeight, bleedWidth, bleedHeight,
+            viewMinX, viewMaxX, viewMinY, viewMaxY,
+            viewWidth: viewMaxX - viewMinX,
+            viewHeight: viewMaxY - viewMinY,
+          },
+          params: {
+            L: this.cfg.L, W: this.cfg.W, H: this.cfg.H,
+            B, caliper: this.cfg.caliper, style: this.cfg.style,
+          },
+        };
+      }
+    }
+
+    // =========================================================================
+    // 6. ALL 30 PARAMETRIC PACKAGING TEMPLATE GENERATORS
+    // =========================================================================
+    function generateDieline(cfg) {
+      const L = Math.max(15, Number(cfg.L) || 80);
+      const W = Math.max(2, Number(cfg.W) || 50);
+      const H = Math.max(2, Number(cfg.H) || 120);
+      const t = Math.max(0.1, Number(cfg.caliper) || 0.4);
+      const G = Math.max(6, Math.min(Number(cfg.glueWidth) || 15, L * 0.75));
+      const T = Math.max(6, Math.min(Number(cfg.tuckHeight) || 15, H * 0.65));
+      const D = W * (Math.max(30, Math.min(95, Number(cfg.dustRatio) || 60)) / 100);
+      const B = Math.max(0, Number(cfg.bleed) || 0);
+
+      const b = new DielineBuilder(cfg);
+      const style = cfg.style || 'RTE';
+
+      const dimFont = Math.max(3.4, Math.min(5.2, Math.max(L * 2 + W * 2, H + W * 2) * 0.015));
+      const labelFont = Math.max(3.0, Math.min(5.2, Math.min(L, W, Math.max(H, 25)) * 0.09));
+
+      // Shared helper for standard 4-wall corner-glue tray
+      const buildCornerGlueTray = (ox, oy, trayL, trayW, trayH, title) => {
+        const tabW = Math.min(Math.max(10, trayH * 0.72), trayL * 0.35, 28);
+        const taper = Math.min(4, trayH * 0.15);
+        const pts = [
+          [ox, oy - trayH], [ox + trayL, oy - trayH], [ox + trayL, oy],
+          [ox + trayL + taper, oy - tabW], [ox + trayL + trayH - taper, oy - tabW], [ox + trayL + trayH, oy],
+          [ox + trayL + trayH, oy + trayW],
+          [ox + trayL + trayH - taper, oy + trayW + tabW], [ox + trayL + taper, oy + trayW + tabW], [ox + trayL, oy + trayW],
+          [ox + trayL, oy + trayW + trayH], [ox, oy + trayW + trayH], [ox, oy + trayW],
+          [ox - taper, oy + trayW + tabW], [ox - trayH + taper, oy + trayW + tabW], [ox - trayH, oy + trayW],
+          [ox - trayH, oy],
+          [ox - trayH + taper, oy - tabW], [ox - taper, oy - tabW], [ox, oy],
+        ];
+        b.addPoly('cut', pts, true, true);
+        b.addPoly('crease', [[ox, oy], [ox + trayL, oy], [ox + trayL, oy + trayW], [ox, oy + trayW]], true);
+        b.addLine('crease', ox - trayH, oy, ox, oy);
+        b.addLine('crease', ox + trayL, oy, ox + trayL + trayH, oy);
+        b.addLine('crease', ox - trayH, oy + trayW, ox, oy + trayW);
+        b.addLine('crease', ox + trayL, oy + trayW, ox + trayL + trayH, oy + trayW);
+        b.addSafeRect(ox, oy, trayL, trayW);
+        b.addCrosshair(ox + trayL / 2, oy + trayW / 2, 5);
+        b.addPanelLabel(ox + trayL / 2, oy + trayW / 2 - 7, title, labelFont);
+        b.addPanelLabel(ox + trayL / 2, oy - trayH / 2, 'WALL', labelFont * 0.72);
+        b.addPanelLabel(ox + trayL / 2, oy + trayW + trayH / 2, 'WALL', labelFont * 0.72);
+      };
+
+      // =======================================================================
+      // 1-6: FOLDING CARTONS (RTE, STE, TTSB, AUTOLOCK, SEALEND, HANGTAB)
+      // =======================================================================
+      if (['RTE', 'STE', 'TTSB', 'AUTOLOCK', 'SEALEND', 'HANGTAB'].includes(style)) {
+        const x0 = 0, x1 = G, x2 = x1 + W, x3 = x2 + L, x4 = x3 + W, x5 = x4 + L;
+        const glueTaper = Math.min(5, H * 0.12);
+        const dustSlope = Math.min(6, W * 0.18, D * 0.35);
+        const dustRel = Math.min(1.2, W * 0.04);
+        const tuckR = Math.min(T * 0.6, L * 0.18, 9);
+        const slitLen = Math.min(8, L * 0.14);
+        const notchR = Math.min(7, L * 0.14, H * 0.12);
+        const slitGap = cfg.options.lockSlits ? slitLen : 0;
+
+        const cutPts = [];
+        const bleedHull = [];
+        const pushBoth = (pt) => { cutPts.push(pt); bleedHull.push(pt); };
+
+        pushBoth([x0, H - glueTaper]);
+        pushBoth([x0, glueTaper]);
+        pushBoth([x1, 0]);
+
+        // TOP
+        if (style === 'SEALEND') {
+          const majorH = W;
+          const minorH = Math.min(W * 0.72, D);
+          pushBoth([x1 + dustRel, -minorH + dustSlope * 0.5]);
+          pushBoth([x1 + dustRel + dustSlope * 0.5, -minorH]);
+          pushBoth([x2 - dustRel - dustSlope * 0.5, -minorH]);
+          pushBoth([x2 - dustRel, -minorH + dustSlope * 0.5]);
+          pushBoth([x2, 0]);
+          pushBoth([x2 + dustRel, -majorH]);
+          pushBoth([x3 - dustRel, -majorH]);
+          pushBoth([x3, 0]);
+          pushBoth([x3 + dustRel, -minorH + dustSlope * 0.5]);
+          pushBoth([x3 + dustRel + dustSlope * 0.5, -minorH]);
+          pushBoth([x4 - dustRel - dustSlope * 0.5, -minorH]);
+          pushBoth([x4 - dustRel, -minorH + dustSlope * 0.5]);
+          pushBoth([x4, 0]);
+          pushBoth([x4 + dustRel, -majorH]);
+          pushBoth([x5 - dustRel, -majorH]);
+          pushBoth([x5, 0]);
+          pushBoth([x5, H]);
+
+          b.addLine('crease', x1, 0, x5, 0);
+          b.addSafeRect(x2, -majorH, L, majorH);
+          b.addSafeRect(x4, -majorH, L, majorH);
+          b.addPanelLabel((x2 + x3) / 2, -majorH / 2, 'TOP SEAL', labelFont * 0.8);
+          b.addPanelLabel((x4 + x5) / 2, -majorH / 2, 'TOP SEAL', labelFont * 0.8);
+        } else if (style === 'HANGTAB') {
+          const headerH = Math.max(28, Math.min(48, L * 0.52));
+          const hdrR = Math.min(7, L * 0.12);
+          pushBoth([x1 + dustRel, -D + dustSlope]);
+          pushBoth([x1 + dustRel + dustSlope * 0.6, -D]);
+          pushBoth([x2 - dustRel - dustSlope * 0.6, -D]);
+          pushBoth([x2 - dustRel, -D + dustSlope]);
+          pushBoth([x2, 0]);
+          const topTuckY = -(W + T);
+          pushBoth([x2, -W]);
+          for (const p of sampleArc(x2 + tuckR, topTuckY + tuckR, tuckR, Math.PI, Math.PI * 1.5, 10)) pushBoth(p);
+          for (const p of sampleArc(x3 - tuckR, topTuckY + tuckR, tuckR, Math.PI * 1.5, Math.PI * 2, 10)) pushBoth(p);
+          pushBoth([x3, -W]);
+          pushBoth([x3, 0]);
+          pushBoth([x3 + dustRel, -D + dustSlope]);
+          pushBoth([x3 + dustRel + dustSlope * 0.6, -D]);
+          pushBoth([x4 - dustRel - dustSlope * 0.6, -D]);
+          pushBoth([x4 - dustRel, -D + dustSlope]);
+          pushBoth([x4, 0]);
+          for (const p of sampleArc(x4 + hdrR, -headerH + hdrR, hdrR, Math.PI, Math.PI * 1.5, 8)) pushBoth(p);
+          for (const p of sampleArc(x5 - hdrR, -headerH + hdrR, hdrR, Math.PI * 1.5, Math.PI * 2, 8)) pushBoth(p);
+          pushBoth([x5, 0]);
+          pushBoth([x5, H]);
+
+          const cx = (x4 + x5) / 2;
+          const cy = -headerH * 0.52;
+          const slotW = Math.min(32, L * 0.52);
+          const slotH = 6;
+          const crownR = 4.5;
+          const euroPts = [
+            [cx - slotW / 2 + slotH / 2, cy + slotH / 2],
+            ...sampleArc(cx - slotW / 2 + slotH / 2, cy, slotH / 2, Math.PI * 0.5, Math.PI * 1.5, 8),
+            [cx - crownR, cy - slotH / 2],
+            ...sampleArc(cx, cy - slotH / 2, crownR, Math.PI, Math.PI * 2, 10),
+            [cx + slotW / 2 - slotH / 2, cy - slotH / 2],
+            ...sampleArc(cx + slotW / 2 - slotH / 2, cy, slotH / 2, Math.PI * 1.5, Math.PI * 2.5, 8),
+          ];
+          b.addPoly('cut', euroPts, true, false);
+          b.addLine('crease', x1, 0, x4, 0);
+          b.addLine('crease', x2 + slitGap, -W, x3 - slitGap, -W);
+          if (cfg.options.lockSlits) {
+            b.addLine('cut', x2, -W, x2 + slitLen, -W);
+            b.addLine('cut', x3 - slitLen, -W, x3, -W);
+          }
+          b.addSafeRect(x2, -W, L, W);
+          b.addSafeRect(x4, -headerH, L, headerH);
+          b.addPanelLabel((x2 + x3) / 2, -W / 2, 'TOP FLAP', labelFont * 0.78);
+          b.addPanelLabel((x4 + x5) / 2, -headerH * 0.22, 'EURO HEADER', labelFont * 0.72);
+        } else {
+          pushBoth([x1 + dustRel, -D + dustSlope]);
+          pushBoth([x1 + dustRel + dustSlope * 0.6, -D]);
+          pushBoth([x2 - dustRel - dustSlope * 0.6, -D]);
+          pushBoth([x2 - dustRel, -D + dustSlope]);
+          pushBoth([x2, 0]);
+          if (cfg.options.thumbNotch) {
+            const midF = (x2 + x3) / 2;
+            cutPts.push([midF - notchR, 0]);
+            const nPts = sampleArc(midF, 0, notchR, Math.PI, 0, 14);
+            for (let i = 1; i < nPts.length; i++) cutPts.push(nPts[i]);
+          }
+          pushBoth([x3, 0]);
+          pushBoth([x3 + dustRel, -D + dustSlope]);
+          pushBoth([x3 + dustRel + dustSlope * 0.6, -D]);
+          pushBoth([x4 - dustRel - dustSlope * 0.6, -D]);
+          pushBoth([x4 - dustRel, -D + dustSlope]);
+          pushBoth([x4, 0]);
+
+          const topTuckY = -(W + T);
+          pushBoth([x4, -W]);
+          for (const p of sampleArc(x4 + tuckR, topTuckY + tuckR, tuckR, Math.PI, Math.PI * 1.5, 10)) pushBoth(p);
+          for (const p of sampleArc(x5 - tuckR, topTuckY + tuckR, tuckR, Math.PI * 1.5, Math.PI * 2, 10)) pushBoth(p);
+          pushBoth([x5, -W]);
+          pushBoth([x5, H]);
+
+          b.addLine('crease', x1, 0, x2, 0);
+          b.addLine('crease', x3, 0, x4, 0);
+          b.addLine('crease', x4, 0, x5, 0);
+          b.addLine('crease', x4 + slitGap, -W, x5 - slitGap, -W);
+          if (cfg.options.lockSlits) {
+            b.addLine('cut', x4, -W, x4 + slitLen, -W);
+            b.addLine('cut', x5 - slitLen, -W, x5, -W);
+          }
+          b.addSafeRect(x4, -W, L, W);
+          b.addPanelLabel((x4 + x5) / 2, -W / 2, 'TOP FLAP', labelFont * 0.8);
+          b.addPanelLabel((x4 + x5) / 2, -(W + T / 2), 'TUCK', labelFont * 0.7);
+        }
+
+        // BOTTOM
+        if (style === 'RTE' || style === 'HANGTAB') {
+          if (cfg.options.thumbNotch) {
+            const midB = (x4 + x5) / 2;
+            cutPts.push([midB + notchR, H]);
+            const nPts = sampleArc(midB, H, notchR, 0, -Math.PI, 14);
+            for (let i = 1; i < nPts.length; i++) cutPts.push(nPts[i]);
+          }
+          pushBoth([x4, H]);
+          pushBoth([x4 - dustRel, H + D - dustSlope]);
+          pushBoth([x4 - dustRel - dustSlope * 0.6, H + D]);
+          pushBoth([x3 + dustRel + dustSlope * 0.6, H + D]);
+          pushBoth([x3 + dustRel, H + D - dustSlope]);
+          pushBoth([x3, H]);
+          const botTuckY = H + W + T;
+          pushBoth([x3, H + W]);
+          for (const p of sampleArc(x3 - tuckR, botTuckY - tuckR, tuckR, 0, Math.PI * 0.5, 10)) pushBoth(p);
+          for (const p of sampleArc(x2 + tuckR, botTuckY - tuckR, tuckR, Math.PI * 0.5, Math.PI, 10)) pushBoth(p);
+          pushBoth([x2, H + W]);
+          pushBoth([x2, H]);
+          pushBoth([x2 - dustRel, H + D - dustSlope]);
+          pushBoth([x2 - dustRel - dustSlope * 0.6, H + D]);
+          pushBoth([x1 + dustRel + dustSlope * 0.6, H + D]);
+          pushBoth([x1 + dustRel, H + D - dustSlope]);
+          pushBoth([x1, H]);
+
+          b.addLine('crease', x1, H, x4, H);
+          b.addLine('crease', x2 + slitGap, H + W, x3 - slitGap, H + W);
+          if (cfg.options.lockSlits) {
+            b.addLine('cut', x2, H + W, x2 + slitLen, H + W);
+            b.addLine('cut', x3 - slitLen, H + W, x3, H + W);
+          }
+          b.addSafeRect(x2, H, L, W);
+          b.addPanelLabel((x2 + x3) / 2, H + W / 2, 'BOTTOM FLAP', labelFont * 0.78);
+        } else if (style === 'STE') {
+          const botTuckY = H + W + T;
+          pushBoth([x5, H + W]);
+          for (const p of sampleArc(x5 - tuckR, botTuckY - tuckR, tuckR, 0, Math.PI * 0.5, 10)) pushBoth(p);
+          for (const p of sampleArc(x4 + tuckR, botTuckY - tuckR, tuckR, Math.PI * 0.5, Math.PI, 10)) pushBoth(p);
+          pushBoth([x4, H + W]);
+          pushBoth([x4, H]);
+          pushBoth([x4 - dustRel, H + D - dustSlope]);
+          pushBoth([x4 - dustRel - dustSlope * 0.6, H + D]);
+          pushBoth([x3 + dustRel + dustSlope * 0.6, H + D]);
+          pushBoth([x3 + dustRel, H + D - dustSlope]);
+          pushBoth([x3, H]);
+          if (cfg.options.thumbNotch) {
+            const midF = (x2 + x3) / 2;
+            cutPts.push([midF + notchR, H]);
+            const nPts = sampleArc(midF, H, notchR, 0, -Math.PI, 14);
+            for (let i = 1; i < nPts.length; i++) cutPts.push(nPts[i]);
+          }
+          pushBoth([x2, H]);
+          pushBoth([x2 - dustRel, H + D - dustSlope]);
+          pushBoth([x2 - dustRel - dustSlope * 0.6, H + D]);
+          pushBoth([x1 + dustRel + dustSlope * 0.6, H + D]);
+          pushBoth([x1 + dustRel, H + D - dustSlope]);
+          pushBoth([x1, H]);
+
+          b.addLine('crease', x1, H, x2, H);
+          b.addLine('crease', x3, H, x5, H);
+          b.addLine('crease', x4 + slitGap, H + W, x5 - slitGap, H + W);
+          if (cfg.options.lockSlits) {
+            b.addLine('cut', x4, H + W, x4 + slitLen, H + W);
+            b.addLine('cut', x5 - slitLen, H + W, x5, H + W);
+          }
+          b.addSafeRect(x4, H, L, W);
+          b.addPanelLabel((x4 + x5) / 2, H + W / 2, 'BOTTOM FLAP', labelFont * 0.78);
+        } else if (style === 'TTSB') {
+          const snapMainH = Math.min(W * 0.88, W * 0.5 + 18);
+          const snapSideH = W * 0.68;
+          const snapBackH = W * 0.62;
+          const backInset = Math.min(10, L * 0.14);
+          pushBoth([x5 - backInset * 0.4, H + snapBackH * 0.65]);
+          pushBoth([x5 - backInset, H + snapBackH]);
+          pushBoth([x4 + backInset, H + snapBackH]);
+          pushBoth([x4 + backInset * 0.4, H + snapBackH * 0.65]);
+          pushBoth([x4, H]);
+          pushBoth([x4 - dustRel, H + snapSideH * 0.55]);
+          pushBoth([x4 - W * 0.35, H + snapSideH]);
+          pushBoth([x3 + W * 0.22, H + snapSideH]);
+          pushBoth([x3 + W * 0.22, H + snapSideH * 0.55]);
+          pushBoth([x3 + dustRel, H + snapSideH * 0.45]);
+          pushBoth([x3, H]);
+          const tabInset = L * 0.22;
+          const shY = H + snapMainH * 0.62;
+          pushBoth([x3 - dustRel, shY]);
+          pushBoth([x3 - tabInset, shY]);
+          pushBoth([x3 - tabInset - 3, H + snapMainH]);
+          pushBoth([x2 + tabInset + 3, H + snapMainH]);
+          pushBoth([x2 + tabInset, shY]);
+          pushBoth([x2 + dustRel, shY]);
+          pushBoth([x2, H]);
+          pushBoth([x2 - dustRel, H + snapSideH * 0.45]);
+          pushBoth([x2 - W * 0.22, H + snapSideH * 0.55]);
+          pushBoth([x2 - W * 0.22, H + snapSideH]);
+          pushBoth([x1 + W * 0.35, H + snapSideH]);
+          pushBoth([x1 + dustRel, H + snapSideH * 0.55]);
+          pushBoth([x1, H]);
+          b.addLine('crease', x1, H, x5, H);
+          b.addPanelLabel((x2 + x3) / 2, H + snapMainH * 0.45, 'SNAP LOCK', labelFont * 0.72);
+        } else if (style === 'AUTOLOCK') {
+          const lockH = Math.min(W * 0.72, L * 0.65);
+          const sideH = W * 0.58;
+          const hookX = L * 0.45;
+          pushBoth([x5 - dustRel, H + lockH * 0.75]);
+          pushBoth([x5 - hookX * 0.45, H + lockH]);
+          pushBoth([x4 + hookX, H + lockH]);
+          pushBoth([x4 + hookX * 0.85, H + lockH * 0.62]);
+          pushBoth([x4 + dustRel, H + lockH * 0.42]);
+          pushBoth([x4, H]);
+          pushBoth([x4 - dustRel, H + sideH]);
+          pushBoth([x3 + W * 0.35, H + sideH]);
+          pushBoth([x3 + dustRel, H + sideH * 0.45]);
+          pushBoth([x3, H]);
+          pushBoth([x3 - dustRel, H + lockH * 0.75]);
+          pushBoth([x3 - hookX * 0.45, H + lockH]);
+          pushBoth([x2 + hookX, H + lockH]);
+          pushBoth([x2 + hookX * 0.85, H + lockH * 0.62]);
+          pushBoth([x2 + dustRel, H + lockH * 0.42]);
+          pushBoth([x2, H]);
+          pushBoth([x2 - dustRel, H + sideH]);
+          pushBoth([x1 + W * 0.35, H + sideH]);
+          pushBoth([x1 + dustRel, H + sideH * 0.45]);
+          pushBoth([x1, H]);
+          b.addLine('crease', x1, H, x5, H);
+          const diag = Math.min(lockH * 0.75, L * 0.48);
+          b.addLine('crease', x2, H, x2 + diag, H + diag);
+          b.addLine('crease', x4, H, x4 + diag, H + diag);
+          b.addPanelLabel((x2 + x3) / 2, H + lockH * 0.42, 'CRASH LOCK', labelFont * 0.7);
+          b.addPanelLabel((x4 + x5) / 2, H + lockH * 0.42, 'CRASH LOCK', labelFont * 0.7);
+        } else if (style === 'SEALEND') {
+          const majorH = W;
+          const minorH = Math.min(W * 0.72, D);
+          pushBoth([x5 - dustRel, H + majorH]);
+          pushBoth([x4 + dustRel, H + majorH]);
+          pushBoth([x4, H]);
+          pushBoth([x4 - dustRel, H + minorH - dustSlope * 0.5]);
+          pushBoth([x4 - dustRel - dustSlope * 0.5, H + minorH]);
+          pushBoth([x3 + dustRel + dustSlope * 0.5, H + minorH]);
+          pushBoth([x3 + dustRel, H + minorH - dustSlope * 0.5]);
+          pushBoth([x3, H]);
+          pushBoth([x3 - dustRel, H + majorH]);
+          pushBoth([x2 + dustRel, H + majorH]);
+          pushBoth([x2, H]);
+          pushBoth([x2 - dustRel, H + minorH - dustSlope * 0.5]);
+          pushBoth([x2 - dustRel - dustSlope * 0.5, H + minorH]);
+          pushBoth([x1 + dustRel + dustSlope * 0.5, H + minorH]);
+          pushBoth([x1 + dustRel, H + minorH - dustSlope * 0.5]);
+          pushBoth([x1, H]);
+          b.addLine('crease', x1, H, x5, H);
+          b.addSafeRect(x2, H, L, majorH);
+          b.addSafeRect(x4, H, L, majorH);
+          b.addPanelLabel((x2 + x3) / 2, H + majorH / 2, 'BTM SEAL', labelFont * 0.8);
+          b.addPanelLabel((x4 + x5) / 2, H + majorH / 2, 'BTM SEAL', labelFont * 0.8);
+        }
+
+        b.addPoly('cut', cutPts, true, false);
+        b.bleedSources.push(bleedHull);
+
+        b.addLine('crease', x1, 0, x1, H);
+        b.addLine('crease', x2, 0, x2, H);
+        b.addLine('crease', x3, 0, x3, H);
+        b.addLine('crease', x4, 0, x4, H);
+
+        b.addSafeRect(x1, 0, W, H);
+        b.addSafeRect(x2, 0, L, H);
+        b.addSafeRect(x3, 0, W, H);
+        b.addSafeRect(x4, 0, L, H);
+        b.addCrosshair((x2 + x3) / 2, H / 2, Math.min(5, L * 0.1));
+        b.addCrosshair((x4 + x5) / 2, H / 2, Math.min(5, L * 0.1));
+        b.addPanelLabel((x0 + x1) / 2, H / 2, 'GLUE', labelFont * 0.78, -90);
+        b.addPanelLabel((x1 + x2) / 2, H / 2, 'SIDE', labelFont);
+        b.addPanelLabel((x2 + x3) / 2, H / 2 - 8, 'FRONT', labelFont);
+        b.addPanelLabel((x3 + x4) / 2, H / 2, 'SIDE', labelFont);
+        b.addPanelLabel((x4 + x5) / 2, H / 2 - 8, 'BACK', labelFont);
+
+        b.frontPanelRect = { x: x2, y: 0, w: L, h: H };
+
+        const topY1 = b.cutMinY - B - 12;
+        const rightX1 = b.cutMaxX + B + 12;
+        b.addHDim(x0, x1, b.cutMinY - B, topY1, `${fmt(G)}`, dimFont);
+        b.addHDim(x1, x2, b.cutMinY - B, topY1, `W ${fmt(W)}`, dimFont);
+        b.addHDim(x2, x3, b.cutMinY - B, topY1, `L ${fmt(L)}`, dimFont);
+        b.addHDim(x3, x4, b.cutMinY - B, topY1, `W ${fmt(W)}`, dimFont);
+        b.addHDim(x4, x5, b.cutMinY - B, topY1, `L ${fmt(L)}`, dimFont);
+        b.addVDim(0, H, b.cutMaxX + B, rightX1, `H ${fmt(H)}`, dimFont);
+        return b.finalize({ hasTopBreakdown: true, hasRightBreakdown: true });
+      }
+
+
+      // Template-specific construction for the extended catalogue. Every
+      // layout is drawn as a single outer cut contour plus independent score
+      // lines; avoid stacking complete rectangles on top of existing edges.
+      const id=style;
+      const poly=(layer,pts,bleed=false)=>b.addPoly(layer,pts,true,bleed);
+      const open=(layer,pts)=>b.addPoly(layer,pts,false,false);
+      const line=(layer,x1,y1,x2,y2)=>b.addLine(layer,x1,y1,x2,y2);
+      const rect=(layer,x,y,w,h,bleed=false)=>poly(layer,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],bleed);
+      const label=(x,y,txt,rot=0)=>b.addPanelLabel(x,y,txt,labelFont,rot);
+      const safe=(x,y,w,h)=>b.addSafeRect(x,y,w,h);
+      const dims=()=>{}; // finalize() adds the single overall width and height dimensions.
+      const outlineWithTopBottomFlaps=(x,y,widths,bodyH,flapTop,flapBottom)=>{
+        const xs=[x];widths.forEach(w=>xs.push(xs[xs.length-1]+w));
+        const pts=[[xs[0],y]];
+        for(let i=0;i<widths.length;i++){pts.push([xs[i],y-flapTop],[xs[i+1],y-flapTop],[xs[i+1],y]);}
+        pts.push([xs[xs.length-1],y+bodyH]);
+        for(let i=widths.length-1;i>=0;i--){pts.push([xs[i+1],y+bodyH+flapBottom],[xs[i],y+bodyH+flapBottom],[xs[i],y+bodyH]);}
+        return {pts,xs};
+      };
+
+      // One-piece tray with an attached lid: the lid is joined to the rear
+      // wall by a score, not drawn as a disconnected overlapping rectangle.
+      if(id==='FEFCO0403'){
+        const wall=Math.max(15,Math.min(H,Math.min(L,W)*.42)),x=wall+8,y=wall+8;
+        const lidDepth=Math.max(W*.65,wall*1.4);
+        const pts=[[x,y-wall],[x+L,y-wall],[x+L,y],[x+L+wall,y],[x+L+wall,y+W],[x+L,y+W],[x+L,y+W+wall],[x+L,y+W+wall+lidDepth],[x,y+W+wall+lidDepth],[x,y+W+wall],[x,y+W],[x-wall,y+W],[x-wall,y],[x,y]];
+        poly('cut',pts,true,true);
+        line('crease',x,y,x+L,y);line('crease',x,y+W,x+L,y+W);line('crease',x,y,x,y+W);line('crease',x+L,y,x+L,y+W);
+        line('crease',x,y+W+wall,x+L,y+W+wall);line('crease',x,y+W+wall+lidDepth,x+L,y+W+wall+lidDepth);
+        line('crease',x,y+W+wall,x,y+W+wall+lidDepth);line('crease',x+L,y+W+wall,x+L,y+W+wall+lidDepth);
+        safe(x,y,L,W);label(x+L/2,y+W/2,'TRAY BASE');label(x+L/2,y+W+wall+lidDepth/2,'HINGED LID');dims();return b.finalize();
+      }
+
+      // Food-service carton shapes that are not rectangular shipping cases.
+      if(id==='FRIES'){
+        const topW=L*1.35,bottomW=L*.72,bodyH=H,side=Math.max(12,W*.55),x=side;
+        const pts=[[x,0],[x+topW,0],[x+topW-side,bodyH],[x+side,bodyH]];
+        poly('cut',pts,true,true);line('crease',x+side,bodyH,x+topW-side,bodyH);line('crease',x,bodyH*.18,x+topW,bodyH*.18);
+        open('crease',[[x+side*.35,bodyH*.18],[x+topW/2,bodyH*.08],[x+topW-side*.35,bodyH*.18]]);
+        label(x+topW/2,bodyH*.58,'FRIES SCOOP');dims();return b.finalize();
+      }
+      if(id==='PAIL'){
+        const side=Math.max(18,Math.min(L,W)*.45),w=L,h=H,roof=Math.max(18,W*.45),x=G;
+        const widths=[w,side,w,side],total=widths.reduce((a,v)=>a+v,0);
+        rect('cut',x,0,total,h+roof,true);let xx=x;
+        widths.forEach((ww,i)=>{if(i)line('crease',xx,0,xx,h);line('crease',xx,h,xx+ww,h);label(xx+ww/2,h*.52,['FRONT','SIDE','BACK','SIDE','GLUE OVERLAP'][i]);xx+=ww;});
+        line('crease',x,roof,x+total,roof);line('crease',x,h,x+total,h);
+        label(x+w/2,roof*.5,'TOP TUCK');dims();return b.finalize();
+      }
+
+      // FEFCO-style slotted cases, wraps and one-piece mailers.
+      if(['RETT','RSC','FOL','BOOKWRAP','PIZZA','PDQ','FEFCO0202','FEFCO0204','FEFCO0404','FEFCO0421','FEFCO0423','FEFCO0452'].includes(id)){
+        const x=G, widths=id==='FEFCO0452'?[L,W,L,W,L]:[L,W,L,W];
+        const xs=[x];widths.forEach(w=>xs.push(xs[xs.length-1]+w));
+        const xEnd=xs[xs.length-1];
+        const topFlap=(id==='FOL'||id==='FEFCO0204')?W:Math.min(W*.5,L*.48);
+        const botFlap=id==='FEFCO0202'?0:topFlap;
+        // The blank is one continuous silhouette. Scores form the flap hinges;
+        // vertical cut slits separate adjacent flaps. This avoids self-crossing
+        // polygon paths and duplicated cut/crease edges.
+        const glueTab=Math.min(G,Math.max(8,H*.22));
+        poly('cut',[[x,-topFlap],[xEnd,-topFlap],[xEnd,H+botFlap],[x,H+botFlap],[x,H-Math.min(5,H*.08)],[x-glueTab,H-Math.min(5,H*.08)],[x-glueTab,Math.min(5,H*.08)],[x,Math.min(5,H*.08)]],true,true);
+        line('crease',x,0,x,H);
+        line('crease',x,0,xEnd,0);line('crease',x,H,xEnd,H);
+        for(let i=1;i<widths.length;i++){
+          line('crease',xs[i],0,xs[i],H);
+          if(topFlap>0)line('cut',xs[i],-topFlap,xs[i],0);
+          if(botFlap>0)line('cut',xs[i],H,xs[i],H+botFlap);
+        }
+        for(let i=0;i<widths.length;i++){
+          const pw=widths[i],px=xs[i];safe(px,0,pw,H);label(px+pw/2,H/2,['FRONT','SIDE','BACK','SIDE','OVERLAP'][i]);
+        }
+        if(id==='FOL'){label((x+xEnd)/2,-topFlap*.52,'FULL OVERLAP TOP');label((x+xEnd)/2,H+botFlap*.52,'FULL OVERLAP BOTTOM');}
+        if(id==='RSC'){label(xs[0]+L/2,-topFlap*.5,'TOP FLAP');label(xs[2]+L/2,H+botFlap*.5,'BOTTOM FLAP');}
+        if(id==='FEFCO0202'){label((x+xEnd)/2,-topFlap*.5,'OPEN-TOP WALL FLAPS');}
+        if(id==='FEFCO0204'){label(xs[0]+L/2,-topFlap*.5,'CENTRE MEET');label(xs[2]+L/2,-topFlap*.5,'CENTRE MEET');}
+        if(id==='PIZZA'){label(xs[0]+L/2,-topFlap*.5,'HINGED LID');}
+        if(id==='PDQ'){line('crease',x,H*.72,xEnd,H*.72);label((x+xEnd)/2,H*.35,'DISPLAY BACK');}
+        if(id==='BOOKWRAP'||id==='FEFCO0404'){line('crease',x,H*.5,xEnd,H*.5);label((x+xEnd)/2,H*.25,'WRAP PANEL');}
+        if(id==='FEFCO0423'||id==='FEFCO0452'){label((x+xEnd)/2,-topFlap*.5,'WRAPAROUND FLAP');}
+        dims();return b.finalize();
+      }
+
+      // Separate lid and base blanks / shallow tray blanks.
+      if(['TELESCOPE','MAGNETIC','BAKERY','FEFCO0200','FEFCO0401','FEFCO0422','CUPCARRIER','FOAMINSERT'].includes(id)){
+        const wall=Math.max(12,Math.min(H,Math.max(L,W)*.38));
+        const ox=wall+8,oy=wall+8;
+        const trayPts=[[ox,oy-wall],[ox+L,oy-wall],[ox+L,oy],[ox+L+wall,oy],[ox+L+wall,oy+W],[ox+L,oy+W],[ox+L,oy+W+wall],[ox,oy+W+wall],[ox,oy+W],[ox-wall,oy+W],[ox-wall,oy],[ox,oy]];
+        poly('cut',trayPts,true,true);
+        line('crease',ox,oy,ox+L,oy);line('crease',ox,oy+W,ox+L,oy+W);line('crease',ox,oy,ox,oy+W);line('crease',ox+L,oy,ox+L,oy+W);
+        // Corner glue tabs are diagonal scores; never draw a full wall rectangle.
+        [[ox,oy-wall,ox-wall,oy],[ox+L,oy-wall,ox+L+wall,oy],[ox+L+wall,oy+W,ox+L,oy+W+wall],[ox-wall,oy+W,ox,oy+W+wall]].forEach(q=>line('crease',...q));
+        safe(ox,oy,L,W);label(ox+L/2,oy+W/2,id==='FOAMINSERT'?'INSERT BASE':id==='CUPCARRIER'?'CARRIER BASE':'TRAY BASE');
+        if(id==='CUPCARRIER'){const rr=Math.min(W*.22,Math.max(10,L*.1));b.addCircle('cut',ox+L*.3,oy+W/2,rr);b.addCircle('cut',ox+L*.7,oy+W/2,rr);line('crease',ox+L*.3,oy-W*.42,ox+L*.7,oy-W*.42);label(ox+L/2,oy-W*.48,'HANDLE BRIDGE');}
+        if(id==='FOAMINSERT'){for(let j=0;j<3;j++)b.addCircle('cut',ox+L*(j+1)/4,oy+W/2,Math.min(W*.16,Math.max(8,L*.08)));}
+        if(['TELESCOPE','MAGNETIC','FEFCO0401'].includes(id)){
+          const xx=ox+L+wall*2+24, lidW=L+2*wall, lidH=W+2*wall;
+          rect('cut',xx,oy,lidW,lidH,true);
+          line('crease',xx+wall,oy,xx+wall,oy+lidH);line('crease',xx+wall+L,oy,xx+wall+L,oy+lidH);
+          line('crease',xx,oy+wall,xx+lidW,oy+wall);line('crease',xx,oy+wall+W,xx+lidW,oy+wall+W);
+          label(xx+lidW/2,oy+lidH/2,'LID / COVER');
+        }
+        dims();return b.finalize();
+      }
+
+      // Sleeve blanks: one continuous wrap strip with clearly spaced scores.
+      if(['SLEEVE','MATCHBOX','SHRINKSLEEVE','WRAPLABEL','WRAPBAND','CANWRAP','BOTTLESLEEVE'].includes(id)){
+        const seam=Math.max(8,Math.min(G,20));
+        const wrapW=id==='CANWRAP'?Math.PI*Math.max(25,W):id==='BOTTLESLEEVE'?Math.PI*Math.max(18,W):2*L+2*W;
+        const h=Math.max(12,H),w=wrapW+seam;
+        rect('cut',0,0,w,h,true);
+        if(id==='MATCHBOX'){
+          [L,L+W,2*L+W].forEach(x=>line('crease',x,0,x,h));
+          label(L/2,h/2,'DRAWER PANEL');label(L+W/2,h/2,'SIDE');label(2*L+W/2,h/2,'BASE');
+        } else if(id==='SLEEVE'){
+          [L,L+W,2*L+W].forEach(x=>line('crease',x,0,x,h));
+          label(L/2,h/2,'FRONT');label(L+W/2,h/2,'SIDE');label(2*L+W/2,h/2,'BACK');
+        } else if(id==='SHRINKSLEEVE'||id==='BOTTLESLEEVE'||id==='CANWRAP'){
+          line('crease',w-seam,0,w-seam,h);label((w-seam)/2,h/2,id==='SHRINKSLEEVE'?'SHRINK PANEL':id==='CANWRAP'?'CAN WRAP':'NECK BAND');
+        } else {line('crease',w-seam,0,w-seam,h);label((w-seam)/2,h/2,id==='WRAPLABEL'?'LABEL PANEL':'BELLY BAND');}
+        label(w-seam/2,h/2,'SEAM',-90);dims();return b.finalize();
+      }
+
+      // Flexible packs: flat, stand-up, side-gusset, quad-seal and flow-wrap.
+      if(['DOYPACK','FLATPOUCH','GUSSETPOUCH','QUADSEAL','SPPOUCH','RETORT','SACHET','FLOWWRAP','VACUUM'].includes(id)){
+        const narrow=id==='SACHET', bodyW=narrow?L:Math.max(25,L), seal=Math.max(4,Math.min(12,H*.07));
+        const sideGus=['GUSSETPOUCH','QUADSEAL'].includes(id)?Math.max(8,W):0;
+        const totalW=bodyW*2+sideGus*2;
+        const height=Math.max(30,H);
+        rect('cut',0,0,totalW,height,true);
+        line('crease',0,seal,totalW,seal);line('crease',0,height-seal,totalW,height-seal);
+        if(sideGus){[bodyW,bodyW+sideGus,2*bodyW+sideGus].forEach(x=>line('crease',x,seal,x,height-seal));label(bodyW/2,height/2,'FRONT');label(bodyW+sideGus/2,height/2,'GUSSET');label(bodyW*1.5+sideGus,height/2,'BACK');label(totalW-sideGus/2,height/2,'GUSSET');}
+        else {safe(0,seal,totalW,height-2*seal);label(id==='FLOWWRAP'?totalW*.25:totalW/2,height/2,id==='SACHET'?'STICK PACK':id==='FLOWWRAP'?'PACK BODY':id==='VACUUM'?'SKIN PACK':'POUCH PANEL');}
+        if(['DOYPACK','SPPOUCH'].includes(id)){
+          const gy=height-seal;open('crease',[[bodyW*.2,gy],[bodyW*.5,gy-Math.max(8,W*.65)],[bodyW*.8,gy]]);line('crease',bodyW*.5,gy-Math.max(8,W*.65),bodyW*.5,gy);label(bodyW/2,gy-Math.max(8,W*.3),'BOTTOM GUSSET');
+        }
+        if(id==='SPPOUCH'){const sx=totalW- Math.max(14,bodyW*.12),sr=Math.max(4,Math.min(7,bodyW*.05));b.addCircle('cut',sx,seal+sr+2,sr);label(sx,seal+sr*3+5,'SPOUT');}
+        if(id==='FLOWWRAP'){line('crease',totalW/2,0,totalW/2,height);label(totalW/2,height/2,'FIN SEAL');}
+        dims();return b.finalize();
+      }
+
+      // Bags, envelopes and folders: unfolded blanks with fold and gusset lines.
+      if(['ENVELOPE','FOLDER','SHOPBAG','SEEDBAG','SACK','FIBC'].includes(id)){
+        if(id==='ENVELOPE'){
+          const flap=Math.max(18,Math.min(H*.42,L*.38)),w=L,h=Math.max(35,H);
+          poly('cut',[[0,0],[w,0],[w,h],[w*.82,h+flap],[w*.5,h+flap+Math.min(W*.2,14)],[w*.18,h+flap],[0,h]],true,true);
+          line('crease',0,h,w,h);label(w/2,h*.48,'ENVELOPE BODY');label(w/2,h+flap*.55,'SEAL FLAP');safe(3,3,w-6,h-6);
+        } else if(id==='FOLDER'){
+          const w=L*2,h=H;rect('cut',0,0,w,h,true);line('crease',L,0,L,h);line('crease',0,h*.82,L,h*.82);line('crease',L,h*.82,w,h*.82);label(L/2,h*.38,'LEFT COVER');label(L+L/2,h*.38,'RIGHT COVER');label(L/2,h*.91,'POCKET');label(L+L/2,h*.91,'POCKET');
+        } else {
+          const gus=id==='FIBC'?Math.max(35,W*.5):Math.max(12,W),panel=L,total=panel*2+gus*2+G;
+          rect('cut',0,0,total,H,true);let x=G;
+          const widths=[panel,gus,panel,gus];
+          widths.forEach((ww,i)=>{if(i)line('crease',x,0,x,H);safe(x,0,ww,H);label(x+ww/2,H/2,['FRONT','GUSSET','BACK','GUSSET'][i]);x+=ww;});
+          line('crease',G,Math.min(10,H*.06),x,Math.min(10,H*.06));line('crease',G,H-Math.min(12,H*.08),x,H-Math.min(12,H*.08));
+          if(id==='SHOPBAG'){line('crease',G,H-20,x,H-20);const rr=Math.max(2,Math.min(4,L*.025));b.addCircle('cut',G+panel*.35,H-10,rr);b.addCircle('cut',G+panel*.65,H-10,rr);label(G+panel/2,H-30,'TURNOVER CUFF');}
+          if(id==='FIBC'){label(G+panel/2,H*.92,'LIFTING PANEL');label(G+panel*1.5+gus,H+12,'BASE / SEAM');}
+        }
+        dims();return b.finalize();
+      }
+
+      // Protective sheets, inserts, edge profiles and dividers.
+      if(['CORNERPROTECTOR','EDGEGUARD','HONEYCOMB','PALLET','FOAMINSERT','DIVIDER'].includes(id)){
+        if(id==='CORNERPROTECTOR'){
+          const leg=L,thick=Math.max(3,t),len=H;
+          poly('cut',[[0,0],[leg,0],[leg,thick],[thick,thick],[thick,len],[0,len]],true,true);
+          line('crease',thick,0,thick,len);safe(2,2,Math.max(1,leg-4),Math.max(1,len-4));label(leg/2, len*.45,'L PROFILE');
+        } else if(id==='EDGEGUARD'){
+          const a=L,bw=W,thick=Math.max(3,t),len=H,total=a+bw+a;
+          rect('cut',0,0,total,len,true);line('crease',a,0,a,len);line('crease',a+bw,0,a+bw,len);label(a/2,len/2,'FLANGE');label(a+bw/2,len/2,'WEB');label(a+bw+a/2,len/2,'FLANGE');
+        } else if(id==='DIVIDER'){
+          const slots=3,cell=L/slots;rect('cut',0,0,L,H,true);
+          for(let i=1;i<slots;i++){const x=i*cell;line('cut',x,H*.0,x,H*.62);line('cut',x,H*.38,x,H);}
+          line('crease',0,H/2,L,H/2);label(L/2,H*.22,'INTERLOCK SLOT GRID');label(L/2,H*.78,'INTERLOCK SLOT GRID');
+        } else {
+          rect('cut',0,0,L,W,true);safe(0,0,L,W);label(L/2,W/2,id==='FOAMINSERT'?'FOAM INSERT':id==='HONEYCOMB'?'HONEYCOMB PAD':'PALLET LAYER PAD');
+          if(id==='FOAMINSERT'){
+            const rr=Math.max(5,Math.min(W*.13,L*.1));
+            [[.25,.3],[.5,.3],[.75,.3],[.35,.7],[.65,.7]].forEach(([x,y])=>b.addCircle('cut',L*x,W*y,rr));
+          } else if(id==='HONEYCOMB'){
+            for(let y=1;y<4;y++)line('crease',0,W*y/4,L,W*y/4);for(let x=1;x<5;x++)line('crease',L*x/5,0,L*x/5,W);
+          }
+        }
+        dims();return b.finalize();
+      }
+
+      // Specialty packs, tags, bottle carriers and geometric cartons.
+      if(['PILLOW','GABLE','HEXAGON','PYRAMID','PRISM','BOTTLETAG','BOTTLECARRIER','WINEBOX','HANGTAG'].includes(id)){
+        if(id==='PILLOW'){
+          const w=L+G,h=H,r=Math.min(w*.16,h*.12);poly('cut',[[0,h*.18],[r,0],[w-r,0],[w,h*.18],[w,h*.82],[w-r,h],[r,h],[0,h*.82]],true,true);line('crease',0,h*.18,w,h*.18);line('crease',0,h*.82,w,h*.82);label(w/2,h/2,'PILLOW BODY');
+        } else if(id==='GABLE'||id==='WINEBOX'){
+          const panelW=id==='WINEBOX'?Math.max(L,W):L,wall=H,top= id==='GABLE'?Math.max(25,W*.55):W*.45;
+          const widths=[panelW,W,panelW,W],total=widths.reduce((a,v)=>a+v,0)+G;
+          rect('cut',0,0,total,wall+top,true);let x=G;
+          widths.forEach((ww,i)=>{if(i)line('crease',x,0,x,wall+top);line('crease',x,wall,x+ww,wall);label(x+ww/2,wall*.5,['FRONT','SIDE','BACK','SIDE','GLUE OVERLAP'][i]);x+=ww;});
+          if(id==='GABLE'){line('crease',G,top,G+widths[0],top);line('crease',G+widths[0]+W,top,G+widths[0]+W+panelW,top);poly('cut',[[G+panelW*.25,0],[G+panelW*.38,-top*.55],[G+panelW*.62,-top*.55],[G+panelW*.75,0]],false,false);label(G+panelW/2,-top*.25,'HANDLE');}
+          else label(total/2,wall+top*.5,'BOTTLE CARTON');
+        } else if(id==='HEXAGON'){
+          const side=Math.max(20,L/2),apothem=side*Math.sqrt(3)/2,stripW=6*side+G,y=0;rect('cut',0,0,stripW,H,true);for(let i=1;i<6;i++)line('crease',G+i*side,0,G+i*side,H);label(G+3*side,H/2,'HEXAGONAL WRAP');
+          const cx=G+3*side+side*.55,cy=H+apothem+10,pts=[];for(let j=0;j<6;j++){const a=Math.PI/3*j;pts.push([cx+side*Math.cos(a),cy+side*Math.sin(a)]);}poly('cut',pts,true,true);label(cx,cy,'END PANEL');
+        } else if(id==='PYRAMID'){
+          const base=L,triH=Math.max(20,H),ox=triH+8,oy=triH+8;
+          const pts=[[ox,oy],[ox+base/2,oy-triH],[ox+base,oy],[ox+base+triH,oy+base/2],[ox+base,oy+base],[ox+base/2,oy+base+triH],[ox,oy+base],[ox-triH,oy+base/2]];
+          poly('cut',pts,true,true);line('crease',ox,oy,ox+base,oy);line('crease',ox+base,oy,ox+base,oy+base);line('crease',ox+base,oy+base,ox,oy+base);line('crease',ox,oy+base,ox,oy);safe(ox,oy,base,base);label(ox+base/2,oy+base/2,'PYRAMID BASE');
+        } else if(id==='PRISM'){
+          const side=Math.max(20,Math.min(L,W)),alt=side*.866,total=3*side+G;rect('cut',0,0,total,H,true);line('crease',G+side,0,G+side,H);line('crease',G+2*side,0,G+2*side,H);label(G+side/2,H/2,'FACE 1');label(G+side*1.5,H/2,'FACE 2');label(G+side*2.5,H/2,'FACE 3');
+          const cx=G+total*.5,cy=H+alt+12,tri=[[cx-side/2,cy-alt/2],[cx+side/2,cy-alt/2],[cx,cy+alt/2]];poly('cut',tri,true,true);label(cx,cy,'END');
+        } else if(id==='HANGTAG'||id==='BOTTLETAG'){
+          const w=L,h=H;poly('cut',[[0,8],[8,0],[w-8,0],[w,8],[w,h-8],[w-8,h],[8,h],[0,h-8]],true,true);b.addCircle('cut',w/2,Math.min(16,h*.16),Math.max(2,Math.min(4,w*.07)));label(w/2,h*.58,id==='BOTTLETAG'?'BOTTLE TAG':'PRODUCT TAG');
+        } else {
+          const w=L,h=H;poly('cut',[[0,0],[w*.28,0],[w*.28,-h*.28],[w*.72,-h*.28],[w*.72,0],[w,0],[w,h],[0,h]],true,true);line('crease',w*.28,0,w*.28,h);line('crease',w*.72,0,w*.72,h);b.addCircle('cut',w/2,-h*.14,Math.max(5,Math.min(12,w*.1)));label(w/2,h*.5,'BOTTLE CARRIER');
+        }
+        dims();return b.finalize();
+      }
+
+      // Safe fallback for any future catalogue addition.
+      rect('cut',0,0,L,H,true);safe(0,0,L,H);label(L/2,H/2,id);dims();return b.finalize();
+    }
+
+    // =========================================================================
+    // Application renderer, live controls, and production exports
+    // =========================================================================
+    const NS='http://www.w3.org/2000/svg', order=['bleed','guides','crease','cut','dimension'];
+    const layerNames={bleed:'01_BLEED',guides:'02_GUIDES',crease:'03_CREASE',cut:'04_CUT',dimension:'05_DIMENSIONS'};
+    const $=id=>document.getElementById(id), num=(id,d)=>{const n=Number($(id)?.value);return Number.isFinite(n)?n:d;};
+    let zoom=1, panX=0, panY=0, activeCat='All', searchText='', toastTimer;
+    const colors={cut:'#E11D48',crease:'#2563EB',bleed:'#10B981',guides:'#06B6D4',dimension:'#F59E0B'};
+    const visible={cut:true,crease:true,bleed:true,guides:true,dimension:true};
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function toast(msg){if($('toastText'))$('toastText').textContent=msg;$('toast')?.classList.remove('translate-y-20','opacity-0');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast')?.classList.add('translate-y-20','opacity-0'),2200);}
+    function readConfig(){return {style:window.currentStyle||'RTE',L:num('inputLength',80),W:num('inputWidth',50),H:num('inputHeight',120),caliper:num('inputCaliper',.4),strokeWidth:num('inputStroke',.3),bleed:num('inputBleed',2.5),glueWidth:num('inputGlue',15),tuckHeight:num('inputTuck',15),dustRatio:60,guideMargin:num('inputGuideMargin',3),layers:{...visible},colors:{...colors},options:{panelLabels:$('chkPanelLabels')?.checked??true,thumbNotch:$('chkThumbNotch')?.checked??true,lockSlits:$('chkLockSlits')?.checked??true,cropMarks:$('chkCropMarks')?.checked??true,windowEnabled:$('chkWindow')?.checked??false,windowW:num('inputWinW',60),windowH:num('inputWinH',50),windowR:num('inputWinR',6)}};}
+    function pressFit(w,h){for(const [n,a,b] of [['A4',210,297],['A3',297,420],['A2',420,594],['A1',594,841],['A0',841,1189],['SRA3',320,450]])if((w<=a&&h<=b)||(w<=b&&h<=a))return `${n} (${a}×${b})`;return 'Oversize';}
+    function svgShape(o){if(o.type==='line')return `<line x1="${fmt(o.x1)}" y1="${fmt(o.y1)}" x2="${fmt(o.x2)}" y2="${fmt(o.y2)}"/>`;if(o.type==='polyline'||o.type==='polygon')return `<${o.type} points="${o.points.map(p=>p.join(',')).join(' ')}" ${o.closed?'data-closed="1"':''}/>`;if(o.type==='circle')return `<circle cx="${o.cx}" cy="${o.cy}" r="${o.r}"/>`;if(o.type==='text')return `<text x="${o.x}" y="${o.y}" font-size="${o.size}" text-anchor="${o.anchor||'middle'}" transform="rotate(${o.rotate||0} ${o.x} ${o.y})">${esc(o.text)}</text>`;return '';}
+    let activeViewBox = null;
+    function draw(){
+      if(!currentModel)return;
+      const svg=$('dielineSvg'), viewport=$('canvasViewport'), bb=currentModel.bounds;
+      const r=viewport.getBoundingClientRect();
+      const vw=Math.max(1,r.width), vh=Math.max(1,r.height);
+      // Keep equal X/Y scale: one model millimetre is always the same screen
+      // length in both axes. The previous independent viewBox scaling drifted
+      // the rulers and made their first labels pile into the corner.
+      const fitScale=Math.min(vw/bb.viewWidth,vh/bb.viewHeight);
+      const scale=Math.max(0.0001,fitScale*zoom);
+      const viewW=vw/scale, viewH=vh/scale;
+      const cx=(bb.viewMinX+bb.viewMaxX)/2+panX;
+      const cy=(bb.viewMinY+bb.viewMaxY)/2+panY;
+      activeViewBox={x:cx-viewW/2,y:cy-viewH/2,w:viewW,h:viewH,scale,pxPerMM:scale};
+      svg.setAttribute('viewBox',`${activeViewBox.x} ${activeViewBox.y} ${viewW} ${viewH}`);
+      svg.setAttribute('preserveAspectRatio','none');
+      svg.innerHTML=order.map(k=>visible[k]?`<g id="layer-${k}" fill="none" stroke="${colors[k]}" stroke-width="${Math.max(.18,num('inputStroke',.3))}" stroke-linecap="round" stroke-linejoin="round" ${k==='crease'?'stroke-dasharray="4 2"':k==='guides'?'stroke-dasharray="1.2 2"':''}>${currentModel.layers[k].map(svgShape).join('')}</g>`:'').join('');
+      svg.querySelectorAll('polyline[data-closed="1"]').forEach(n=>{const pts=n.getAttribute('points').trim().split(/\s+/);if(pts.length>2)n.setAttribute('points',n.getAttribute('points')+' '+pts[0]);});
+      svg.querySelectorAll('text').forEach(n=>{n.setAttribute('fill',colors.guides);n.setAttribute('stroke','none');n.setAttribute('font-family','Arial,sans-serif');n.setAttribute('paint-order','stroke');n.setAttribute('stroke',document.getElementById('canvasContainer')?.classList.contains('cad-grid-dark')?'#10284b':'#ffffff');n.setAttribute('stroke-width','2.4');n.setAttribute('stroke-linejoin','round');});
+      const flat=`${fmt(bb.cutWidth)} × ${fmt(bb.cutHeight)} mm`,bleed=`${fmt(bb.bleedWidth)} × ${fmt(bb.bleedHeight)} mm`;
+      ['topCutSize','sideCutSize','mobileSheetSize'].forEach(id=>{if($(id))$(id).textContent=flat;});['topBleedSize','sideBleedSize'].forEach(id=>{if($(id))$(id).textContent=bleed;});
+      const t=TEMPLATE_CATALOG.find(x=>x.id===window.currentStyle);if($('sideTemplateName'))$('sideTemplateName').textContent=t?.name||window.currentStyle;if($('activeTemplateCode'))$('activeTemplateCode').textContent=t?.code||window.currentStyle;
+      const sheet=pressFit(bb.bleedWidth,bb.bleedHeight);['topSheetFit','sideSheetFit'].forEach(id=>{if($(id))$(id).textContent=sheet;});
+      if($('sideStrokeSize'))$('sideStrokeSize').textContent=`${num('inputStroke',.3).toFixed(2)} / ${num('inputCaliper',.4).toFixed(2)} mm`;
+      if($('zoomReadout'))$('zoomReadout').textContent=Math.round(zoom*100)+'%';
+      if($('legendItems'))$('legendItems').innerHTML=order.map(k=>`<span class="inline-flex items-center gap-1"><i style="width:14px;border-top:2px ${['crease','guides'].includes(k)?'dashed':'solid'} ${colors[k]}"></i>${k}</span>`).join('');
+      drawRulers();
+    }
+    function drawRulers(){
+      if(!currentModel||!activeViewBox)return;
+      const v=activeViewBox;
+      const setup=(canvas,w,h)=>{const d=window.devicePixelRatio||1;canvas.width=Math.max(1,Math.round(w*d));canvas.height=Math.max(1,Math.round(h*d));const ctx=canvas.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return ctx;};
+      const top=$('rulerTop'),left=$('rulerLeft');
+      if(top){const r=top.getBoundingClientRect(),ctx=setup(top,r.width,r.height);ctx.fillStyle='#334155';ctx.strokeStyle='#64748b';ctx.lineWidth=1;ctx.font='9px ui-monospace,monospace';ctx.textBaseline='alphabetic';
+        const px=v.pxPerMM,step=px>=3?1:px>=1?5:10,labelStep=px>=8?10:px>=2.5?50:100;
+        const first=Math.ceil(v.x/step)*step,last=v.x+v.w;
+        for(let mm=first;mm<=last;mm+=step){const x=(mm-v.x)*px-24;if(x<0||x>r.width)continue;const major=Math.abs(mm/labelStep-Math.round(mm/labelStep))<1e-6;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,major?7:15);ctx.lineTo(Math.round(x)+.5,23);ctx.stroke();if(major&&x>24&&x<r.width-15){ctx.fillText(String(Math.round(mm)),x+2,9);}}
+      }
+      if(left){const r=left.getBoundingClientRect(),ctx=setup(left,r.width,r.height);ctx.fillStyle='#334155';ctx.strokeStyle='#64748b';ctx.lineWidth=1;ctx.font='9px ui-monospace,monospace';ctx.textAlign='left';
+        const px=v.pxPerMM,step=px>=3?1:px>=1?5:10,labelStep=px>=8?10:px>=2.5?50:100;
+        const first=Math.ceil(v.y/step)*step,last=v.y+v.h;
+        for(let mm=first;mm<=last;mm+=step){const y=(mm-v.y)*px-24;if(y<0||y>r.height)continue;const major=Math.abs(mm/labelStep-Math.round(mm/labelStep))<1e-6;ctx.beginPath();ctx.moveTo(major?7:15,Math.round(y)+.5);ctx.lineTo(23,Math.round(y)+.5);ctx.stroke();if(major&&y>10&&y<r.height-8)ctx.fillText(String(Math.round(mm)),1,y-2);}
+      }
+    }
+    function fit(){if(!currentModel)return;zoom=1;panX=panY=0;draw();}
+    function update(){const c=readConfig();if(c.L<15||c.W<2||c.H<2||c.L>1500||c.W>1500||c.H>1500){if($('validationMsg')){$('validationMsg').textContent='L must be 15–1500 mm; W and H must be 2–1500 mm.';$('validationMsg').classList.remove('hidden');}return;}$('validationMsg')?.classList.add('hidden');currentModel=generateDieline(c);draw();}
+    function renderTemplates(){
+      const filtered=TEMPLATE_CATALOG.filter(t=>(activeCat==='All'||t.cat===activeCat)&&(!searchText||`${t.name} ${t.code} ${t.desc} ${t.cat}`.toLowerCase().includes(searchText)));
+      if($('templateCountLabel'))$('templateCountLabel').textContent=TEMPLATE_CATALOG.length;
+      if($('categoryTabs'))$('categoryTabs').innerHTML=CATEGORIES.map(c=>`<button type="button" data-cat="${esc(c)}" class="px-2 py-1 rounded-md text-[10px] border ${activeCat===c?'bg-violet-600 border-violet-400 text-white':'bg-slate-900/70 border-slate-700 text-slate-300'}">${esc(c)}</button>`).join('');
+      if($('templateGrid'))$('templateGrid').innerHTML=filtered.map(t=>`<button type="button" data-template="${t.id}" class="w-full text-left rounded-lg px-2.5 py-2 border ${window.currentStyle===t.id?'border-violet-400 bg-violet-950/70':'border-slate-700/60 bg-[#0b0916]/65 hover:bg-violet-950/40'}"><span class="flex items-center justify-between gap-2"><b class="text-[11px]">${esc(t.name)}</b><small class="font-mono text-[9px] text-violet-300">${esc(t.code)}</small></span><span class="block text-[10px] text-slate-400 mt-0.5">${esc(t.desc)}</span></button>`).join('')||'<p class="text-xs text-slate-500 p-3">No matching templates.</p>';
+      if($('headerTemplateSelect'))$('headerTemplateSelect').innerHTML=CATEGORIES.slice(1).map(c=>`<optgroup label="${esc(c)}">${TEMPLATE_CATALOG.filter(t=>t.cat===c).map(t=>`<option value="${t.id}">${esc(t.name)} — ${esc(t.code)}</option>`).join('')}</optgroup>`).join('');
+      if($('headerTemplateSelect'))$('headerTemplateSelect').value=window.currentStyle||'RTE';
+    }
+    function selectTemplate(id,reset=true){const t=TEMPLATE_CATALOG.find(x=>x.id===id);if(!t)return;window.currentStyle=id;if(reset){['inputLength','inputWidth','inputHeight'].forEach((k,i)=>$(k).value=t.defaultDims[i]);$('inputCaliper').value=t.defaultCaliper;}renderTemplates();if($('headerTemplateSelect'))$('headerTemplateSelect').value=id;update();}
+    function svgFile(){const bb=currentModel.bounds,groups=order.map(k=>`<g id="${layerNames[k]}" fill="none" stroke="${colors[k]}" stroke-width="${num('inputStroke',.3)}" ${k==='crease'?'stroke-dasharray="4 2"':''}>${currentModel.layers[k].map(svgShape).join('')}</g>`).join('');return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="${NS}" width="${fmt(bb.viewWidth)}mm" height="${fmt(bb.viewHeight)}mm" viewBox="${bb.viewMinX} ${bb.viewMinY} ${bb.viewWidth} ${bb.viewHeight}"><title>${esc(window.currentStyle)} dieline</title>${groups}</svg>`;}
+    function save(content,type,name){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);toast(`${name} exported`);}
+    function epsFile(){const bb=currentModel.bounds,cv=(x,y)=>`${fmt(x-bb.viewMinX)} ${fmt(bb.viewHeight-(y-bb.viewMinY))}`,a=[`%!PS-Adobe-3.0 EPSF-3.0`,`%%BoundingBox: 0 0 ${Math.ceil(bb.viewWidth*72/25.4)} ${Math.ceil(bb.viewHeight*72/25.4)}`,'1 1 scale'];for(const k of order)for(const o of currentModel.layers[k]){if(o.type==='line')a.push(`${cv(o.x1,o.y1)} moveto ${cv(o.x2,o.y2)} lineto stroke`);else if(o.type==='polyline'||o.type==='polygon'){if(o.points.length)a.push(`${cv(...o.points[0])} moveto ${o.points.slice(1).map(p=>cv(...p)+' lineto').join(' ')} ${o.closed?'closepath ':''}stroke`);}else if(o.type==='circle')a.push(`${cv(o.cx+o.r,o.cy)} ${o.r} 0 360 arc stroke`);}return a.concat('showpage','%%EOF').join('\n');}
+    function dxfFile(){const a=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'],pair=(type,obj)=>{a.push('0',type);Object.entries(obj).forEach(([k,v])=>a.push(k,String(v)));};for(const k of order)for(const o of currentModel.layers[k]){const layer=layerNames[k];if(o.type==='line')pair('LINE',{8:layer,10:o.x1,20:o.y1,30:0,11:o.x2,21:o.y2,31:0});else if(o.type==='circle')pair('CIRCLE',{8:layer,10:o.cx,20:o.cy,30:0,40:o.r});else if(o.type==='polyline'||o.type==='polygon')for(let i=0;i<o.points.length;i++){if(i===o.points.length-1&&!o.closed)break;const p=o.points[i],q=o.points[(i+1)%o.points.length];pair('LINE',{8:layer,10:p[0],20:p[1],30:0,11:q[0],21:q[1],31:0});}else if(o.type==='text')pair('TEXT',{8:layer,10:o.x,20:o.y,30:0,40:o.size,1:o.text});}a.push('0','ENDSEC','0','EOF');return a.join('\n');}
+    function pdfFile(){const bb=currentModel.bounds,s=72/25.4,cmd=[],xy=(x,y)=>`${fmt((x-bb.viewMinX)*s)} ${fmt((bb.viewHeight-(y-bb.viewMinY))*s)}`;for(const k of order){const c=colors[k].match(/[A-Fa-f0-9]{2}/g).map(v=>(parseInt(v,16)/255).toFixed(3));cmd.push(`${c.join(' ')} RG`);for(const o of currentModel.layers[k]){if(o.type==='line')cmd.push(`${xy(o.x1,o.y1)} m ${xy(o.x2,o.y2)} l S`);else if(o.type==='polyline'||o.type==='polygon'){if(!o.points.length)continue;cmd.push(`${xy(...o.points[0])} m`);o.points.slice(1).forEach(p=>cmd.push(`${xy(...p)} l`));if(o.closed)cmd.push('h');cmd.push('S');}}}const stream=cmd.join('\n'),w=fmt(bb.viewWidth*s),h=fmt(bb.viewHeight*s),objs=[`<< /Type /Catalog /Pages 2 0 R >>`,`<< /Type /Pages /Kids [3 0 R] /Count 1 >>`,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << >> /Contents 4 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`];let pdf='%PDF-1.4\n',offs=[0];objs.forEach((o,i)=>{offs.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`;});const x=pdf.length;pdf+=`xref\n0 5\n0000000000 65535 f \n${offs.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;return pdf;}
+    function bind(){
+      $('headerTemplateSelect')?.addEventListener('change',e=>selectTemplate(e.target.value));
+      $('templateSearch')?.addEventListener('input',e=>{searchText=e.target.value.toLowerCase().trim();renderTemplates();});
+      $('categoryTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){activeCat=b.dataset.cat;renderTemplates();}});
+      $('templateGrid')?.addEventListener('click',e=>{const b=e.target.closest('[data-template]');if(b)selectTemplate(b.dataset.template);});
+      ['inputLength','inputWidth','inputHeight','inputCaliper','inputStroke','inputBleed','inputGlue','inputTuck','inputGuideMargin','inputWinW','inputWinH','inputWinR'].forEach(id=>$(id)?.addEventListener('input',update));
+      [['Cut','cut'],['Crease','crease'],['Bleed','bleed'],['Guides','guides'],['Dimension','dimension']].forEach(([n,k])=>{$('chk'+n)?.addEventListener('change',e=>{visible[k]=e.target.checked;draw();});$('color'+n)?.addEventListener('input',e=>{colors[k]=e.target.value;draw();});});
+      ['chkPanelLabels','chkThumbNotch','chkLockSlits','chkCropMarks','chkWindow'].forEach(id=>$(id)?.addEventListener('change',()=>{if(id==='chkWindow')$('windowControls')?.classList.toggle('hidden',!$(id).checked);update();}));
+      $('toggleAdvanceBtn')?.addEventListener('click',()=>{$('advancePanel')?.classList.toggle('hidden');$('advanceChevron')?.classList.toggle('rotate-180');});
+      $('btnResetDefaults')?.addEventListener('click',()=>selectTemplate(window.currentStyle||'RTE'));
+      $('btnToggleTheme')?.addEventListener('click',()=>{const c=$('canvasContainer'),dark=c.classList.toggle('cad-grid-dark');c.classList.toggle('cad-grid-light',!dark);$('themeLabel').textContent=dark?'Paper':'Blueprint';});
+      $('btnZoomIn')?.addEventListener('click',()=>{zoom=Math.min(8,zoom*1.2);draw();});$('btnZoomOut')?.addEventListener('click',()=>{zoom=Math.max(.08,zoom/1.2);draw();});$('btnFitScreen')?.addEventListener('click',fit);
+      $('btnDownloadSVG')?.addEventListener('click',()=>save(svgFile(),'image/svg+xml',`${window.currentStyle}-dieline.svg`));$('btnDownloadPDF')?.addEventListener('click',()=>save(pdfFile(),'application/pdf',`${window.currentStyle}-dieline.pdf`));$('btnDownloadEPS')?.addEventListener('click',()=>save(epsFile(),'application/postscript',`${window.currentStyle}-dieline.eps`));$('btnDownloadDXF')?.addEventListener('click',()=>save(dxfFile(),'application/dxf',`${window.currentStyle}-dieline.dxf`));
+      const v=$('canvasViewport');let drag=null;v?.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,px:panX,py:panY};v.setPointerCapture(e.pointerId);});v?.addEventListener('pointermove',e=>{if(!drag)return;const r=v.getBoundingClientRect(),scale=activeViewBox?.pxPerMM||1;panX=drag.px-(e.clientX-drag.x)/scale;panY=drag.py-(e.clientY-drag.y)/scale;draw();});v?.addEventListener('pointerup',()=>drag=null);v?.addEventListener('pointercancel',()=>drag=null);v?.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.08,Math.min(8,zoom*(e.deltaY<0?1.12:.89)));draw();},{passive:false});
+      $('mobileMenuBtn')?.addEventListener('click',()=>{$('sidebar').classList.toggle('-translate-x-full');$('mobileBackdrop').classList.toggle('hidden');});$('mobileBackdrop')?.addEventListener('click',()=>{$('sidebar').classList.add('-translate-x-full');$('mobileBackdrop').classList.add('hidden');});
+      window.addEventListener('resize',draw);
+    }
+    function init(){window.currentStyle='RTE';renderTemplates();bind();selectTemplate('RTE');if($('templateSearch'))$('templateSearch').placeholder=`Search ${TEMPLATE_CATALOG.length} packaging templates...`;const badge=$('bleedBadge');if(badge)badge.textContent=num('inputBleed',2.5)+'mm';$('inputBleed')?.addEventListener('input',()=>{if(badge)badge.textContent=num('inputBleed',2.5)+'mm';});}
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  </script>
 </body>
 </html>
