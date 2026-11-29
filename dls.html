@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dline generator</title>
+  <title>Dieline generator</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -73,9 +73,107 @@
       user-select: none;
       -webkit-user-select: none;
     }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.36s ease-in-out;
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans h-screen w-screen overflow-hidden flex flex-col">
+
+  <!-- LUXURY DAILY ACCESS CODE MODAL (MYLOGGO GRAPHIC STUDIO) -->
+  <div id="accessGateOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl transition-opacity duration-300">
+    <!-- Subtle ambient luxury radial glow -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-sky-500/15 via-indigo-500/15 to-rose-500/15 blur-3xl"></div>
+    </div>
+
+    <div id="accessGateCard" class="relative w-full max-w-md rounded-2xl bg-slate-900/90 border border-sky-400/25 shadow-[0_24px_70px_-12px_rgba(0,0,0,0.85)] p-6 sm:p-8 text-center space-y-6">
+      <!-- Top Gold Accent Line -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
+
+      <!-- Studio Emblem & Luxury Branding -->
+      <div class="flex flex-col items-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 via-sky-500 to-sky-700 p-[1px] shadow-lg shadow-sky-500/20">
+          <div class="w-full h-full rounded-2xl bg-slate-950 flex items-center justify-center">
+            <svg class="w-7 h-7 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-400/90">Welcome to Myloggo Graphic Studio</p>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Packaging Dieline Studio Pro</h2>
+          <p class="text-xs text-slate-400">Precision 1:1 MM Structural CAD &amp; Prepress Suite</p>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700/80 to-transparent"></div>
+
+      <!-- Access Code Form -->
+      <form id="accessGateForm" class="space-y-4 text-left" autocomplete="off">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="accessCodeInput" class="text-xs font-medium text-slate-300">Please enter access code or</label>
+            <span class="text-[10px] font-mono text-sky-400/80 bg-sky-500/10 border border-sky-500/20 px-2 py-0.5 rounded-md">WhatsApp +91 9881800000</span>
+          </div>
+
+          <div class="relative">
+            <input
+              id="accessCodeInput"
+              type="password"
+              inputmode="numeric"
+              maxlength="8"
+              placeholder="••••••••"
+              autofocus
+              class="w-full bg-slate-950/90 border border-slate-700/90 focus:border-sky-400 rounded-xl px-4 py-3 text-center font-mono text-lg tracking-[0.35em] text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-sky-400/30 transition"
+            />
+            <button
+              id="toggleAccessVisibility"
+              type="button"
+              title="Show / Hide Access Code"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-sky-300 transition cursor-pointer"
+            >
+              <svg id="eyeIconShow" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg id="eyeIconHide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+
+          <p id="accessErrorMsg" class="hidden text-xs text-rose-400 text-center pt-1 font-medium">
+            Invalid access code for today. Please verify and try again.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-sky-400 to-sky-500 hover:from-sky-400 hover:to-sky-300 active:scale-[0.99] text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-sky-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+          </svg>
+          <span>Unlock Studio Workspace</span>
+        </button>
+      </form>
+
+      <!-- Footer Security Notice -->
+      <div class="pt-1 flex items-center justify-center gap-2 text-[11px] text-slate-500">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Authorized Studio Session • Daily Rotating Key</span>
+      </div>
+    </div>
+  </div>
 
   <!-- TOP APPLICATION HEADER & EXPORT TOOLBAR -->
   <header class="h-14 bg-slate-900 border-b border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-30">
@@ -99,7 +197,7 @@
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight truncate">Dline generator Pro</h1>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight truncate">Dieline Generator Pro</h1>
           <p class="text-[11px] text-slate-400 hidden sm:block leading-tight">31 Commercial Templates • ECMA / FEFCO • 1:1 MM Vector CAD</p>
         </div>
       </div>
@@ -155,7 +253,7 @@
         id="btnDownloadEPS"
         type="button"
         title="Download 1:1 Scale Vector EPS (Illustrator & CorelDRAW)"
-        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+        class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 active:scale-95 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition cursor-pointer"
       >
         <svg class="w-3.5 h-3.5 hidden sm:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -274,7 +372,7 @@
             </div>
           </div>
 
-          <div id="validationMsg" class="hidden text-[11px] text-amber-400 bg-amber-950/50 border border-amber-800/60 rounded-lg px-2.5 py-1.5"></div>
+          <div id="validationMsg" class="hidden text-[11px] text-sky-400 bg-sky-950/50 border border-sky-800/60 rounded-lg px-2.5 py-1.5"></div>
         </section>
 
         <!-- SECTION 3: VECTOR LAYERS & DISTINCT COLORS (INCLUDING KEYLINE LAYER) -->
@@ -371,7 +469,7 @@
           <!-- Dimension -->
           <div class="flex items-center justify-between bg-slate-900/75 hover:bg-slate-900 border border-slate-700/50 rounded-lg px-2.5 py-1.5 transition">
             <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-              <input id="chkDimension" type="checkbox" checked class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+              <input id="chkDimension" type="checkbox" checked class="w-4 h-4 rounded accent-sky-500 cursor-pointer" />
               <div>
                 <div class="text-xs font-semibold text-slate-100 leading-tight">Dimension</div>
                 <div class="text-[10px] text-slate-400">Arrows, callouts &amp; total mm size</div>
@@ -392,7 +490,7 @@
             class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-slate-800/90 transition cursor-pointer"
           >
             <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
@@ -585,7 +683,7 @@
             title="Toggle Light Paper / Dark CAD Blueprint"
             class="px-2 py-1 rounded-lg hover:bg-slate-100 active:bg-slate-200 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
           >
-            <svg id="themeIconSun" class="w-3.5 h-3.5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="themeIconSun" class="w-3.5 h-3.5 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
             <svg id="themeIconMoon" class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -652,7 +750,7 @@
   <script>
     /**
      * =========================================================================
-     * Dline generator PRO — 31-TEMPLATE COMMERCIAL CAD ENGINE & EXPORTER
+     * DIELINE GENERATOR PRO — 31-TEMPLATE COMMERCIAL CAD ENGINE & EXPORTER
      * =========================================================================
      * Ported & enhanced from Myloggo_Dline (Adobe Illustrator JSX):
      *  - All 31 ECMA / FEFCO / Retail commercial templates across 6 categories
@@ -2437,7 +2535,7 @@
       ];
 
       let out = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n`;
-      out += `<!-- Generated by Dline generator Pro | True 1:1 Millimeter Scale -->\n`;
+      out += `<!-- Generated by Dieline Generator Pro | True 1:1 Millimeter Scale -->\n`;
       out += `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="${vx} ${vy} ${w} ${h}">\n`;
 
       for (const item of order) {
@@ -2571,7 +2669,7 @@
       const py = (y) => ((bounds.viewMaxY - y) * MM_TO_PT).toFixed(3);
       const escapePs = (s) => String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 
-      let eps = `%!PS-Adobe-3.0 EPSF-3.0\n%%Title: ${getBaseFilename()}\n%%Creator: Dline generator Pro\n`;
+      let eps = `%!PS-Adobe-3.0 EPSF-3.0\n%%Title: ${getBaseFilename()}\n%%Creator: Dieline Generator Pro\n`;
       eps += `%%BoundingBox: 0 0 ${Math.ceil(pageW)} ${Math.ceil(pageH)}\n%%HiResBoundingBox: 0 0 ${pageW.toFixed(3)} ${pageH.toFixed(3)}\n%%EndComments\n`;
       eps += `1 setlinecap 1 setlinejoin\n`;
 
@@ -2945,7 +3043,75 @@
 
     window.addEventListener('resize', () => { fitToScreen(); });
 
+    // =========================================================================
+    // 9. DAILY AUTO-UPDATING ACCESS CODE GATE (FORMAT: DDMMYYYY)
+    // =========================================================================
+    function getTodaysAccessCode() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = String(now.getFullYear());
+      return `${dd}${mm}${yyyy}`;
+    }
+
+    function initAccessGate() {
+      const overlay = document.getElementById('accessGateOverlay');
+      const card = document.getElementById('accessGateCard');
+      const form = document.getElementById('accessGateForm');
+      const input = document.getElementById('accessCodeInput');
+      const errorMsg = document.getElementById('accessErrorMsg');
+      const toggleVisBtn = document.getElementById('toggleAccessVisibility');
+      const eyeShow = document.getElementById('eyeIconShow');
+      const eyeHide = document.getElementById('eyeIconHide');
+
+      const sessionKey = 'myloggo_dieline_unlocked_date';
+      const todayCode = getTodaysAccessCode();
+
+      // Automatically unlock if already verified today
+      if (sessionStorage.getItem(sessionKey) === todayCode) {
+        overlay.classList.add('hidden');
+        return;
+      }
+
+      toggleVisBtn.addEventListener('click', () => {
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        eyeShow.classList.toggle('hidden', isPwd);
+        eyeHide.classList.toggle('hidden', !isPwd);
+        input.focus();
+      });
+
+      input.addEventListener('input', () => {
+        errorMsg.classList.add('hidden');
+        input.classList.remove('border-rose-500');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = input.value.trim().replace(/[:\-\/\s]/g, '');
+        const expected = getTodaysAccessCode();
+
+        if (entered === expected) {
+          sessionStorage.setItem(sessionKey, expected);
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            fitToScreen();
+          }, 300);
+          showToast('Welcome to Myloggo Graphic Studio');
+        } else {
+          errorMsg.classList.remove('hidden');
+          input.classList.add('border-rose-500');
+          card.classList.remove('animate-shake');
+          void card.offsetWidth;
+          card.classList.add('animate-shake');
+          input.select();
+        }
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initAccessGate();
       renderCategoryTabs();
       renderTemplateList();
       applyCanvasTheme();
