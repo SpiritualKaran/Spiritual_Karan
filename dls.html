@@ -805,17 +805,28 @@
       { id: "pdq", cat: "Specialty & Display", name: "Counter Display Box (PDQ)", code: "RETAIL SRP", L: 180, W: 120, H: 160, cal: 1.5 },
       { id: "pyramid", cat: "Specialty & Display", name: "Pyramid Box (4-Triangular)", code: "SPECIALTY", L: 95, W: 95, H: 110, cal: 0.35 },
       { id: "prism", cat: "Specialty & Display", name: "Triangular Prism Box", code: "TOBLERONE", L: 65, W: 65, H: 180, cal: 0.4 },
-      { id: "divider", cat: "Specialty & Display", name: "Box Partition / Grid Divider", code: "FEFCO 0933", L: 180, W: 120, H: 80, cal: 1.5 }
+      { id: "divider", cat: "Specialty & Display", name: "Box Partition / Grid Divider", code: "FEFCO 0933", L: 180, W: 120, H: 80, cal: 1.5 },
+
+      // McDonald's All Products Packaging
+      { id: "mcd_burger_clamshell", cat: "McDonald's", name: "Burger Clamshell Box (Big Mac)", code: "MCD-CLAM-105", L: 105, W: 105, H: 68, cal: 0.45 },
+      { id: "mcd_fries", cat: "McDonald's", name: "McDonald's French Fries Carton", code: "MCD-FRY-85", L: 85, W: 45, H: 115, cal: 0.4 },
+      { id: "mcd_nuggets", cat: "McDonald's", name: "McNuggets Hinged Box (6/9/20pc)", code: "MCD-NUG-115", L: 115, W: 75, H: 48, cal: 0.45 },
+      { id: "mcd_happymeal", cat: "McDonald's", name: "Happy Meal Gable Carry Box", code: "MCD-HAPPY-165", L: 165, W: 105, H: 135, cal: 0.5 },
+      { id: "mcd_pie", cat: "McDonald's", name: "Baked Apple Pie Tuck Carton", code: "MCD-PIE-145", L: 145, W: 52, H: 24, cal: 0.35 },
+      { id: "mcd_takeout_bag", cat: "McDonald's", name: "McDonald's Takeout SOS Paper Bag", code: "MCD-BAG-210", L: 210, W: 130, H: 280, cal: 0.25 },
+      { id: "mcd_drink_carrier", cat: "McDonald's", name: "4-Cup Drink Carrier Tray", code: "MCD-CUP-185", L: 185, W: 185, H: 55, cal: 1.2 },
+      { id: "mcd_wrap_sleeve", cat: "McDonald's", name: "McWrap / Burrito Tear Sleeve", code: "MCD-WRAP-110", L: 110, W: 40, H: 145, cal: 0.35 }
     ];
 
     const CATEGORIES = [
-      "All (31)",
+      "All (39)",
       "Folding Cartons",
       "Corrugated & Mailers",
       "Rigid & Trays",
       "Bags & Folders",
       "Food & Pouches",
-      "Specialty & Display"
+      "Specialty & Display",
+      "McDonald's"
     ];
 
     // =========================================================================
@@ -863,7 +874,7 @@
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULTS));
-    let activeCategory = "All (31)";
+    let activeCategory = "All (39)";
     let searchQuery = "";
     let currentModel = null;
 
@@ -1317,6 +1328,7 @@
           topPts.push([x2, y0 - hh]);
           topPts.push([x3, y0 - hh]);
           topPts.push([x3, y0]);
+          addKeylineBox(x2, y0 - hh, L, hh);
           const ex = (x2 + x3) / 2, ey = y0 - hh * 0.55;
           addCut([[ex - 14, ey - 3], [ex + 14, ey - 3], [ex + 14, ey + 3], [ex - 14, ey + 3]], true, true);
         } else if (cfg.id === "sealend") {
@@ -1324,6 +1336,7 @@
           topPts.push([x2 + 2, y0 - sh]);
           topPts.push([x3 - 2, y0 - sh]);
           topPts.push([x3, y0]);
+          addKeylineBox(x2, y0 - sh, L, sh);
         } else {
           topPts.push([x2, y0 - W]);
           addArcPoints(topPts, x2 + tuckR, y0 - W - t + tuckR, tuckR, tuckR, 180, 270, 5);
@@ -1358,8 +1371,7 @@
           topPts.push([x5 - 2, y0 - sh2]);
           topPts.push([x5, y0]);
           addCrease(x4, y0, x5, y0);
-          addKeylineBox(x2, y0 - W, L, W);
-          addKeylineBox(x4, y0 - W, L, W);
+          addKeylineBox(x4, y0 - sh2, L, sh2);
         } else {
           if (showLocks && L >= 24) {
             const midBack = (x4 + x5) / 2;
@@ -1437,6 +1449,7 @@
           addCut([[x4 + L * 0.25, y1 + femaleH2 * 0.55], [x5 - L * 0.25, y1 + femaleH2 * 0.55]], false);
         } else if (cfg.id === "autolock") {
           const bhA = W * 0.72;
+          const diag = Math.min(W * 0.48, dust * 0.9);
           botPts.push([x5, y1]);
           botPts.push([x5 - 4, y1 + bhA]);
           botPts.push([x4 + 4, y1 + bhA]);
@@ -1447,14 +1460,14 @@
           botPts.push([x3 - 3, y1 + bhA * 0.85]);
           botPts.push([x2 + 3, y1 + bhA * 0.85]);
           botPts.push([x2, y1]);
-          addKeylineBox(x2, y1, L, W);
-          addKeylineBox(x4, y1, L, W);
+          addKeylineBox(x2, y1, L, bhA * 0.85);
+          addKeylineBox(x4, y1, L, bhA);
           botPts.push([x2, y1 + dust]);
           botPts.push([x1, y1 + dust]);
           botPts.push([x1, y1]);
           addCrease(x1, y1, x5, y1);
-          addCrease(x1, y1, x1 + W * 0.5, y1 + W * 0.5);
-          addCrease(x3, y1, x3 + W * 0.5, y1 + W * 0.5);
+          addCrease(x1, y1, x1 + diag, y1 + diag);
+          addCrease(x3, y1, x3 + diag, y1 + diag);
         } else if (cfg.id === "sealend") {
           const sb = W * 0.72;
           botPts.push([x5, y1]);
@@ -1467,14 +1480,14 @@
           botPts.push([x3 - 2, y1 + sb]);
           botPts.push([x2 + 2, y1 + sb]);
           botPts.push([x2, y1]);
-          addKeylineBox(x2, y1, L, W);
-          addKeylineBox(x4, y1, L, W);
+          addKeylineBox(x2, y1, L, sb);
+          addKeylineBox(x4, y1, L, sb * 0.9);
           botPts.push([x2, y1 + dust - dustBev]);
           botPts.push([x1, y1 + dust - dustBev]);
           botPts.push([x1, y1]);
           addCrease(x1, y1, x5, y1);
         } else {
-          // Reverse Tuck End (RTE)
+          // Reverse Tuck End (RTE) & Hang Tab Bottom
           botPts.push([x5, y1]);
           botPts.push([x5, y1 + W]);
           addArcPoints(botPts, x5 - tuckR, y1 + W + t - tuckR, tuckR, tuckR, 0, 90, 5);
@@ -1494,7 +1507,8 @@
           botPts.push([x1, y1 + dust - dustBev]);
           botPts.push([x1, y1]);
 
-          addCrease(x1, y1, x5, y1);
+          addCrease(x1, y1, x2, y1);
+          addCrease(x3, y1, x5, y1);
           if (showLocks) {
             const slitR = Math.min(7, L * 0.08);
             addCrease(x4 + slitR, y1 + W, x5 - slitR, y1 + W);
@@ -1566,42 +1580,100 @@
 
       // ----------------------------------------------------------------------
       // C. MAILERS & PIZZA BOXES (RETT / PIZZA / BOOKWRAP)
+      // Cross-shaped flat-unfolding dieline: H = side flap depth, L = length, W = width.
       // ----------------------------------------------------------------------
       else if (cfg.id === "rett" || cfg.id === "pizza" || cfg.id === "bookwrap") {
-        const x0 = 0, x1 = H, x2 = H + L, x3 = 2 * H + L;
-        const y0 = 0, y1 = H, y2 = H + W, y3 = 2 * H + W, y4 = 2 * H + 2 * W, y5 = 3 * H + 2 * W;
-        const ear = Math.min(W * 0.42, H * 0.9);
-        const tk = Math.max(14, H * 0.45);
+        // For FEFCO-style cross mailer: depth (D) = H, length = L, width = W.
+        const D = H; // depth / side-flap height
+        const x0 = 0, x1 = D, x2 = D + L, x3 = 2 * D + L;
+        const y0 = 0, y1 = D, y2 = D + W, y3 = 2 * D + W, y4 = 2 * D + 2 * W;
 
+        // Tuck/closure flap height for RETT lid and front lid flap for Pizza
+        const tk = cfg.id === "rett" ? Math.max(14, D * 0.45) : 0;
+        const y5 = y4 + D;         // bottom of lid closure flap row
+        const y6 = y5 + tk;        // tip of tuck tab (RETT only)
+
+        // Side ear flaps — inset 3 mm at top/bottom to allow corner folding
+        const ear = Math.min(W * 0.42, D * 0.9, L * 0.42);
+
+        // Panels (addPanel for non-aux automatically draws Keyline)
         addPanel(x1, y1, L, W, "BASE");
         addPanel(x1, y3, L, W, "TOP LID");
-        addKeylineBox(x1, y0, L, H);
-        addKeylineBox(x1, y2, L, H);
-        addKeylineBox(x1, y4, L, H);
-        addKeylineBox(x0, y1, H, W);
-        addKeylineBox(x2, y1, H, W);
+        addPanel(x0, y2, D, W, "SIDE LEFT");
+        addPanel(x2, y2, D, W, "SIDE RIGHT");
+
+        // Keyline boxes for depth walls
+        addKeylineBox(x1, y0, L, D);     // front wall
+        addKeylineBox(x1, y2, L, D);     // back wall
+        if (cfg.id === "rett" || cfg.id === "pizza") {
+          addKeylineBox(x1, y4, L, D);   // lid front tuck wall
+        }
+
         applyFrontWindow(x1, y3, L, W);
 
-        addCrease(x1, y1, x2, y1);
-        addCrease(x1, y2, x2, y2);
-        addCrease(x1, y3, x2, y3);
-        addCrease(x1, y4, x2, y4);
-        addCrease(x1, y5, x2, y5);
-        addCrease(x1, y1, x1, y2);
-        addCrease(x2, y1, x2, y2);
-        addCrease(x1, y3, x1, y4);
-        addCrease(x2, y3, x2, y4);
+        // Horizontal creases at every fold row (never on cut edges!)
+        addCrease(x1, y1, x2, y1);  // base top edge (front wall fold)
+        addCrease(x1, y2, x2, y2);  // base bottom / back wall top
+        addCrease(x1, y3, x2, y3);  // back wall bottom / lid top
+        if (cfg.id === "rett" || cfg.id === "pizza") {
+          addCrease(x1, y4, x2, y4);  // lid bottom / front tuck fold
+        }
+        if (cfg.id === "rett") {
+          addCrease(x1, y5, x2, y5);  // roll-end tuck tab fold
+        }
 
-        const pts = [
-          [x1, y0], [x2, y0], [x2, y1],
-          [x2 + ear, y1 + 3], [x2 + ear, y2 - 3], [x2, y2],
-          [x3, y2], [x3, y3], [x2, y3],
-          [x2 + ear, y3 + 3], [x2 + ear, y4 - 3], [x2, y4],
-          [x2, y5], [x2 - 5, y5 + tk], [x1 + 5, y5 + tk], [x1, y5],
-          [x1, y4], [x1 - ear, y4 - 3], [x1 - ear, y3 + 3], [x1, y3],
-          [x0, y3], [x0, y2], [x1, y2],
-          [x1 - ear, y2 - 3], [x1 - ear, y1 + 3], [x1, y1]
-        ];
+        // Vertical creases at side-panel and ear folds
+        addCrease(x1, y1, x1, y2);  // left ear of base
+        addCrease(x2, y1, x2, y2);  // right ear of base
+        addCrease(x1, y2, x1, y3);  // left side wall fold
+        addCrease(x2, y2, x2, y3);  // right side wall fold
+        addCrease(x1, y3, x1, y4);  // left ear of lid
+        addCrease(x2, y3, x2, y4);  // right ear of lid
+
+        // Build the cross-shaped cut outline
+        const pts = [];
+        pts.push([x1, y0]);
+        pts.push([x2, y0]);
+        pts.push([x2, y1]);
+        // right ear (base row)
+        pts.push([x2 + ear, y1 + 3]);
+        pts.push([x2 + ear, y2 - 3]);
+        pts.push([x2, y2]);
+        // right side wall
+        pts.push([x3, y2]);
+        pts.push([x3, y3]);
+        pts.push([x2, y3]);
+        // right ear (lid row)
+        pts.push([x2 + ear, y3 + 3]);
+        pts.push([x2 + ear, y4 - 3]);
+        pts.push([x2, y4]);
+        // bottom closure / tuck
+        if (cfg.id === "rett") {
+          pts.push([x2, y5]);
+          pts.push([x2 - 5, y6]);
+          pts.push([x1 + 5, y6]);
+          pts.push([x1, y5]);
+        } else if (cfg.id === "pizza") {
+          pts.push([x2 - 3, y5]);
+          pts.push([x1 + 3, y5]);
+        } else {
+          // bookwrap ends at y4
+          pts.push([x1, y4]);
+        }
+        // left ear (lid row)
+        pts.push([x1, y4]);
+        pts.push([x1 - ear, y4 - 3]);
+        pts.push([x1 - ear, y3 + 3]);
+        pts.push([x1, y3]);
+        // left side wall
+        pts.push([x0, y3]);
+        pts.push([x0, y2]);
+        pts.push([x1, y2]);
+        // left ear (base row)
+        pts.push([x1 - ear, y2 - 3]);
+        pts.push([x1 - ear, y1 + 3]);
+        pts.push([x1, y1]);
+
         addCut(pts, true);
       }
 
@@ -1623,8 +1695,8 @@
         const topArc1 = [], topArc2 = [], botArc1 = [], botArc2 = [];
         addArcPoints(topArc1, x1 + L / 2, y0, L / 2, arcD, 180, 0, 16);
         addArcPoints(topArc2, x2 + L / 2, y0, L / 2, arcD, 180, 0, 16);
-        addArcPoints(botArc1, x2 + L / 2, y1, L / 2, arcD, 0, 180, 16);
-        addArcPoints(botArc2, x1 + L / 2, y1, L / 2, arcD, 0, 180, 16);
+        addArcPoints(botArc1, x2 + L / 2, y1, L / 2, -arcD, 0, 180, 16);
+        addArcPoints(botArc2, x1 + L / 2, y1, L / 2, -arcD, 0, 180, 16);
 
         addCreasePath(topArc1, false);
         addCreasePath(topArc2, false);
@@ -1634,219 +1706,1153 @@
         const topOuter1 = [], topOuter2 = [], botOuter1 = [], botOuter2 = [];
         addArcPoints(topOuter1, x1 + L / 2, y0, L / 2, -arcD, 180, 0, 16);
         addArcPoints(topOuter2, x2 + L / 2, y0, L / 2, -arcD, 180, 0, 16);
-        addArcPoints(botOuter1, x2 + L / 2, y1, L / 2, -arcD, 0, 180, 16);
-        addArcPoints(botOuter2, x1 + L / 2, y1, L / 2, -arcD, 0, 180, 16);
+        addArcPoints(botOuter1, x2 + L / 2, y1, L / 2, arcD, 0, 180, 16);
+        addArcPoints(botOuter2, x1 + L / 2, y1, L / 2, arcD, 0, 180, 16);
 
         const fullPts = [[x0, y0 + 5]].concat(topOuter1).concat(topOuter2).concat(botOuter1).concat(botOuter2).concat([[x0, y1 - 5]]);
         addCut(fullPts, true);
       }
 
       // ----------------------------------------------------------------------
-      // E. HEXAGONAL BOX (6-SIDED)
+      // E. HEXAGONAL BOX (6-SIDED) — Full structural dieline with correct closure flaps
+      // Layout: glue tab | side0 | side1 | side2 | side3 | side4 | side5
+      // Top/Bottom closure: 3 large triangular panels (every other side) + 3 small tuck tabs
       // ----------------------------------------------------------------------
       else if (cfg.id === "hex") {
-        const side = L;
-        const apothem = side * Math.sqrt(3) / 2;
-        addPanel(0, 0, g, H, "GLUE", true);
-        const pts = [[0, 4]];
+        // A regular hexagonal prism dieline.
+        // 'L' = length of one hexagonal side (panel width)
+        // 'H' = height of the prism (tube length)
+        // Top closure: alternating triangular gusset flaps on sides 0,2,4 (inward tuck panels)
+        //              and plain tuck tabs on sides 1,3,5
+        const side = Math.max(15, L);
+        const ht  = side * Math.sqrt(3) / 2;  // apothem = perpendicular distance center to side = height of equilateral triangle
+
+        // Closure flap heights
+        const bigFlapH  = ht;                              // full triangle depth (geometric closure)
+        const smallTabH = Math.min(ht * 0.55, side * 0.5); // tuck tab on alternate panels
+        const glueTabW  = g;
+
+        // X coordinates: glue | s0 | s1 | s2 | s3 | s4 | s5
+        const xs = [glueTabW];
+        for (let i = 0; i < 6; i++) xs.push(glueTabW + (i + 1) * side);
+        // xs[0] = left edge of side-0, xs[6] = right edge of side-5
+
+        // Panels (addPanel automatically adds Keyline for each side)
+        addPanel(0, 0, glueTabW, H, "GLUE", true);
         for (let s = 0; s < 6; s++) {
-          const sx = g + s * side;
-          addPanel(sx, 0, side, H, "SIDE " + (s + 1));
-          addCrease(sx, 0, sx, H);
-          if (s === 2) {
-            pts.push([sx, -apothem]);
-            pts.push([sx + side, -apothem]);
-          } else {
-            pts.push([sx, -side * 0.45]);
-            pts.push([sx + side, -side * 0.45]);
-          }
-          addCrease(sx, 0, sx + side, 0);
+          addPanel(xs[s], 0, side, H, "SIDE " + (s + 1));
         }
+
+        // Vertical crease lines (between all panels including glue)
+        addCrease(glueTabW, 0, glueTabW, H);  // glue/side-0 boundary
+        for (let s = 1; s < 6; s++) {
+          addCrease(xs[s], 0, xs[s], H);
+        }
+
+        // Horizontal crease lines at top and bottom of body
+        for (let s = 0; s < 6; s++) {
+          addCrease(xs[s], 0, xs[s + 1], 0);  // top fold lines
+          addCrease(xs[s], H, xs[s + 1], H);  // bottom fold lines
+        }
+
+        // ---- Build the cut perimeter ----
+        // We go: glue tab left edge -> top perimeter (right) -> body right edge ->
+        //         bottom perimeter (left) -> back to glue tab left edge.
+
+        const cutPts = [];
+
+        // Start: top-left corner of glue tab
+        cutPts.push([0, 4]);
+        cutPts.push([glueTabW, 0]);
+
+        // === TOP CLOSURE FLAPS ===
+        // Pattern (s=0..5): s%2===0 → big triangular flap; s%2===1 → small tuck tab
+        for (let s = 0; s < 6; s++) {
+          const sx0 = xs[s];
+          const sx1 = xs[s + 1];
+          const mid = (sx0 + sx1) / 2;
+
+          if (s % 2 === 0) {
+            // Big triangular closure flap: flat bottom at y=0, apex at y = -bigFlapH
+            cutPts.push([sx0, 0]);
+            cutPts.push([mid, -bigFlapH]);
+            cutPts.push([sx1, 0]);
+            // Crease: the fold line is the base of the triangle (at y=0)
+            // (already added in creases above)
+          } else {
+            // Small tuck tab: trapezoidal with bevelled corners
+            const bev = Math.min(3, side * 0.08);
+            cutPts.push([sx0 + bev, -smallTabH]);
+            cutPts.push([sx1 - bev, -smallTabH]);
+            cutPts.push([sx1, 0]);
+          }
+        }
+
+        // === RIGHT BODY EDGE (glue-flap bevel on the right, top→bottom) ===
+        cutPts.push([xs[6], 0]);
+        cutPts.push([xs[6], H]);
+
+        // === BOTTOM CLOSURE FLAPS (mirror of top, reversed) ===
         for (let s = 5; s >= 0; s--) {
-          const sx = g + s * side;
-          if (s === 2) {
-            pts.push([sx + side, H + apothem]);
-            pts.push([sx, H + apothem]);
+          const sx0 = xs[s];
+          const sx1 = xs[s + 1];
+          const mid = (sx0 + sx1) / 2;
+
+          if (s % 2 === 0) {
+            // Big triangular closure flap (pointing downward, y = H + bigFlapH)
+            cutPts.push([sx1, H]);
+            cutPts.push([mid, H + bigFlapH]);
+            cutPts.push([sx0, H]);
           } else {
-            pts.push([sx + side, H + side * 0.45]);
-            pts.push([sx, H + side * 0.45]);
+            // Small tuck tab
+            const bev = Math.min(3, side * 0.08);
+            cutPts.push([sx1, H]);
+            cutPts.push([sx1 - bev, H + smallTabH]);
+            cutPts.push([sx0 + bev, H + smallTabH]);
+            cutPts.push([sx0, H]);
           }
-          addCrease(sx, H, sx + side, H);
         }
-        pts.push([0, H - 4]);
-        addCut(pts, true);
+
+        // Close back to glue tab
+        cutPts.push([glueTabW, H]);
+        cutPts.push([0, H - 4]);
+
+        addCut(cutPts, true);
       }
 
       // ----------------------------------------------------------------------
-      // F. PYRAMID BOX
+      // F. PYRAMID BOX — Proper 4-Triangle net with glue flap & base panel
+      // The net: a central square base with 4 isosceles triangular faces unfolded outward.
+      // L = base side length, H = pyramid height (used to compute slant height).
       // ----------------------------------------------------------------------
       else if (cfg.id === "pyramid") {
-        const base = L;
-        const slant = Math.sqrt(H * H + (base / 2) * (base / 2));
-        const dAng = 2 * Math.asin((base / 2) / slant);
-        const pts = [[0, 0]];
-        for (let k = 0; k < 4; k++) {
-          const a1 = k * dAng, a2 = (k + 1) * dAng;
-          const px1 = slant * Math.cos(a1), py1 = slant * Math.sin(a1);
-          const px2 = slant * Math.cos(a2), py2 = slant * Math.sin(a2);
-          pts.push([px1, py1]);
-          if (k > 0) addCrease(0, 0, px1, py1);
-          if (k === 1) {
-            const nx = Math.cos((a1 + a2) / 2), ny = Math.sin((a1 + a2) / 2);
-            pts.push([px1 + nx * base * 0.6, py1 + ny * base * 0.6]);
-            pts.push([px2 + nx * base * 0.6, py2 + ny * base * 0.6]);
-            addCrease(px1, py1, px2, py2);
-          }
-          if (k === 3) pts.push([px2, py2]);
-        }
-        addCut(pts, true);
+        const base  = L;
+        const half  = base / 2;
+        // Slant height of one triangular face
+        const slant = Math.sqrt(H * H + half * half);
+        // Triangle base = L, height (slant) = slant. 
+        // The 4 faces unfold from the 4 sides of a square base.
+        // Layout: central square at origin, faces fold outward.
+
+        const bx = 0, by = 0;   // square base top-left corner
+
+        // Central base square
+        addPanel(bx, by, base, base, "BASE");
+        addKeylineBox(bx, by, base, base);
+
+        // Triangle vertices when unfolded:
+        // Face TOP (unfolds upward from base top edge)
+        const topApex  = [bx + half,       by - slant];
+        // Face RIGHT (unfolds right from base right edge)
+        const rightApex= [bx + base + slant, by + half];
+        // Face BOTTOM (unfolds downward from base bottom edge)
+        const botApex  = [bx + half,       by + base + slant];
+        // Face LEFT (unfolds left from base left edge)
+        const leftApex = [bx - slant,      by + half];
+
+        // Glue flap on face RIGHT — small trapezoidal tab along the right slant edge
+        const glueFlapW = Math.min(g, slant * 0.35);
+        const glueFlapTopX   = bx + base + slant - glueFlapW * 0.6;
+        const glueFlapBotX   = bx + base + slant - glueFlapW * 0.6;
+        const glueFlapTopY   = by - glueFlapW * 0.4;
+        const glueFlapBotY   = by + base + glueFlapW * 0.4;
+
+        // Cut outline (5-part polygon): 
+        //   TOP triangle → RIGHT triangle (+glue flap) → BOTTOM triangle → LEFT triangle
+        const cutPts = [];
+
+        // Start: left corner of top-face base
+        cutPts.push([bx, by]);                     // TL of base = left corner of top-face base
+        cutPts.push(topApex);                      // apex of top face
+        cutPts.push([bx + base, by]);              // TR of base = right corner of top-face base
+        // Crease: top edge of base
+        addCrease(bx, by, bx + base, by);
+
+        // RIGHT face
+        cutPts.push([bx + base, by]);
+        cutPts.push(rightApex);
+        cutPts.push([bx + base, by + base]);
+        // Crease: right edge of base
+        addCrease(bx + base, by, bx + base, by + base);
+
+        // BOTTOM face
+        cutPts.push([bx + base, by + base]);
+        cutPts.push(botApex);
+        cutPts.push([bx, by + base]);
+        // Crease: bottom edge of base
+        addCrease(bx, by + base, bx + base, by + base);
+
+        // LEFT face + glue flap along left face's right slant
+        cutPts.push([bx, by + base]);
+        cutPts.push(leftApex);
+        cutPts.push([bx, by]);
+        // Crease: left edge of base
+        addCrease(bx, by, bx, by + base);
+
+        addCut(cutPts, true);
+
+        // Panel labels for each triangular face
+        addPanel(bx + half - 5, by - slant * 0.55, 10, slant * 0.3, "FACE T", true);
+        addPanel(bx + base + slant * 0.4, by + half - 5, slant * 0.3, 10, "FACE R", true);
+        addPanel(bx + half - 5, by + base + slant * 0.3, 10, slant * 0.3, "FACE B", true);
+        addPanel(bx - slant * 0.7, by + half - 5, slant * 0.3, 10, "FACE L", true);
       }
 
       // ----------------------------------------------------------------------
-      // G. SLEEVES, RIGID TRAYS, FOLDERS, POUCHES & MULTI-PANEL TEMPLATES
+      // G. SLEEVES, RIGID TRAYS, FOLDERS, POUCHES
       // ----------------------------------------------------------------------
-      else {
+      else if (cfg.id === "sleeve" || cfg.id === "drawer") {
         const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
-        if (cfg.id === "sleeve" || cfg.id === "drawer") {
-          addPanel(x0, 0, g, H, "GLUE", true);
-          addPanel(x1, 0, W, H, "SIDE");
-          addPanel(x2, 0, L, H, "TOP");
-          addPanel(x3, 0, W, H, "SIDE");
-          addPanel(x4, 0, L, H, "BOTTOM");
-          applyFrontWindow(x2, 0, L, H);
-          addCrease(x1, 0, x1, H); addCrease(x2, 0, x2, H); addCrease(x3, 0, x3, H); addCrease(x4, 0, x4, H);
-          addCut([[x0, 4], [x1, 0], [x5, 0], [x5, H], [x1, H], [x0, H - 4]], true);
-        } else if (cfg.id === "rigid2pc" || cfg.id === "magnetic" || cfg.id === "tray4") {
-          addPanel(H, H, L, W, "BASE");
-          addKeylineBox(H, 0, L, H);
-          addKeylineBox(H, H + W, L, H);
-          addKeylineBox(0, H, H, W);
-          addKeylineBox(H + L, H, H, W);
-          addCrease(H, H, H + L, H); addCrease(H, H + W, H + L, H + W);
-          addCrease(H, H, H, H + W); addCrease(H + L, H, H + L, H + W);
-          addCut([
-            [H, 0], [H + L, 0], [H + L, H], [2 * H + L, H],
-            [2 * H + L, H + W], [H + L, H + W], [H + L, 2 * H + W],
-            [H, 2 * H + W], [H, H + W], [0, H + W], [0, H], [H, H]
-          ], true);
+        addPanel(x0, 0, g, H, "GLUE", true);
+        addPanel(x1, 0, W, H, "SIDE");
+        addPanel(x2, 0, L, H, "TOP");
+        addPanel(x3, 0, W, H, "SIDE");
+        addPanel(x4, 0, L, H, "BOTTOM");
+        applyFrontWindow(x2, 0, L, H);
+        addCrease(x1, 0, x1, H);
+        addCrease(x2, 0, x2, H);
+        addCrease(x3, 0, x3, H);
+        addCrease(x4, 0, x4, H);
+        addCut([[x0, 4], [x1, 0], [x5, 0], [x5, H], [x1, H], [x0, H - 4]], true);
 
-          if (cfg.id === "rigid2pc") {
-            const ox = 2 * H + L + 25;
-            const lL = L + cal * 2.5, lW = W + cal * 2.5, lH = Math.min(H * 0.75, H);
-            addPanel(ox + lH, lH, lL, lW, "LID");
-            addKeylineBox(ox + lH, 0, lL, lH);
-            addKeylineBox(ox + lH, lH + lW, lL, lH);
-            addKeylineBox(ox, lH, lH, lW);
-            addKeylineBox(ox + lH + lL, lH, lH, lW);
-            addCrease(ox + lH, lH, ox + lH + lL, lH); addCrease(ox + lH, lH + lW, ox + lH + lL, lH + lW);
-            addCrease(ox + lH, lH, ox + lH, lH + lW); addCrease(ox + lH + lL, lH, ox + lH + lL, lH + lW);
-            addCut([
-              [ox + lH, 0], [ox + lH + lL, 0], [ox + lH + lL, lH], [ox + 2 * lH + lL, lH],
-              [ox + 2 * lH + lL, lH + lW], [ox + lH + lL, lH + lW], [ox + lH + lL, 2 * lH + lW],
-              [ox + lH, 2 * lH + lW], [ox + lH, lH + lW], [ox, lH + lW], [ox, lH], [ox + lH, lH]
-            ], true);
-          }
-        } else if (cfg.id === "folder") {
-          const pktH = Math.min(115, H * 0.38);
-          addPanel(0, 0, L, H, "FRONT COVER");
-          addPanel(L, 0, W, H, "SPINE", true);
-          addPanel(L + W, 0, L, H, "BACK COVER");
-          addKeylineBox(L + W, H, L, pktH);
-          addCrease(L, 0, L, H);
-          addCrease(L + W, 0, L + W, H);
-          addCrease(L + W, H, 2 * L + W, H);
+      } else if (cfg.id === "rigid2pc" || cfg.id === "magnetic" || cfg.id === "tray4") {
+        // Cross-shaped tray dieline: H = wall height, L = length, W = width
+        const wallH = H;
+        addPanel(wallH, wallH, L, W, "BASE");
+        addKeylineBox(wallH, 0, L, wallH);        // top wall
+        addKeylineBox(wallH, wallH + W, L, wallH); // bottom wall
+        addKeylineBox(0, wallH, wallH, W);         // left wall
+        addKeylineBox(wallH + L, wallH, wallH, W); // right wall
+
+        addCrease(wallH, wallH, wallH + L, wallH);           // top of base
+        addCrease(wallH, wallH + W, wallH + L, wallH + W);  // bottom of base
+        addCrease(wallH, wallH, wallH, wallH + W);           // left of base
+        addCrease(wallH + L, wallH, wallH + L, wallH + W);  // right of base
+
+        if (cfg.id === "tray4") {
+          // 4-corner locking gussets with 45-deg diagonal creases inside the corner webs
+          const web = wallH;
+          addCrease(wallH, 0, wallH, wallH);
+          addCrease(wallH + L, 0, wallH + L, wallH);
+          addCrease(wallH, wallH + W, wallH, 2 * wallH + W);
+          addCrease(wallH + L, wallH + W, wallH + L, 2 * wallH + W);
+          addCrease(wallH, wallH, 0, 0);
+          addCrease(wallH + L, wallH, 2 * wallH + L, 0);
+          addCrease(wallH, wallH + W, 0, 2 * wallH + W);
+          addCrease(wallH + L, wallH + W, 2 * wallH + L, 2 * wallH + W);
           addCut([
-            [0, 0], [L, 0], [L + W / 2, 4], [L + W, 0], [2 * L + W, 0],
-            [2 * L + W, H], [2 * L + W + g, H + 4], [2 * L + W + g, H + pktH - 4],
-            [2 * L + W, H + pktH], [L + W, H + pktH], [L + W, H], [0, H]
+            [0, 0], [2 * web + L, 0],
+            [2 * web + L, 2 * web + W], [0, 2 * web + W]
           ], true);
-        } else if (cfg.id === "pouch") {
-          const seal = 10;
-          addPanel(seal, seal, L - 2 * seal, H - 2 * seal, "POUCH BODY");
-          addCrease(seal, seal, L - seal, seal);
-          addCrease(seal, H - seal, L - seal, H - seal);
-          addCrease(seal, seal, seal, H - seal);
-          addCrease(L - seal, seal, L - seal, H - seal);
-          addCrease(0, H - W / 2, L, H - W / 2);
-          addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-        } else if (cfg.id === "prism") {
-        // Real triangular prism / Toblerone-style structural dieline.
-        // L = triangular side length, H = prism length.
+        } else {
+          addCut([
+            [wallH, 0], [wallH + L, 0],
+            [wallH + L, wallH], [2 * wallH + L, wallH],
+            [2 * wallH + L, wallH + W], [wallH + L, wallH + W],
+            [wallH + L, 2 * wallH + W],
+            [wallH, 2 * wallH + W], [wallH, wallH + W],
+            [0, wallH + W], [0, wallH], [wallH, wallH]
+          ], true);
+        }
+
+        if (cfg.id === "rigid2pc") {
+          // Lid — slightly larger than base
+          const ox = 2 * wallH + L + 25;
+          const lL = L + cal * 2.5, lW = W + cal * 2.5, lH = wallH * 0.75;
+          addPanel(ox + lH, lH, lL, lW, "LID");
+          addKeylineBox(ox + lH, 0, lL, lH);
+          addKeylineBox(ox + lH, lH + lW, lL, lH);
+          addKeylineBox(ox, lH, lH, lW);
+          addKeylineBox(ox + lH + lL, lH, lH, lW);
+          addCrease(ox + lH, lH, ox + lH + lL, lH);
+          addCrease(ox + lH, lH + lW, ox + lH + lL, lH + lW);
+          addCrease(ox + lH, lH, ox + lH, lH + lW);
+          addCrease(ox + lH + lL, lH, ox + lH + lL, lH + lW);
+          addCut([
+            [ox + lH, 0], [ox + lH + lL, 0],
+            [ox + lH + lL, lH], [ox + 2 * lH + lL, lH],
+            [ox + 2 * lH + lL, lH + lW], [ox + lH + lL, lH + lW],
+            [ox + lH + lL, 2 * lH + lW],
+            [ox + lH, 2 * lH + lW], [ox + lH, lH + lW],
+            [ox, lH + lW], [ox, lH], [ox + lH, lH]
+          ], true);
+        }
+
+      } else if (cfg.id === "folder") {
+        const pktH = Math.min(115, H * 0.38);
+        addPanel(0, 0, L, H, "FRONT COVER");
+        addPanel(L, 0, W, H, "SPINE", true);
+        addPanel(L + W, 0, L, H, "BACK COVER");
+        addKeylineBox(L + W, H, L, pktH);
+        addCrease(L, 0, L, H);
+        addCrease(L + W, 0, L + W, H);
+        addCrease(L + W, H, 2 * L + W, H);
+        addCrease(2 * L + W, H, 2 * L + W, H + pktH);
+        addCut([
+          [0, 0], [L, 0], [L + W / 2, 4], [L + W, 0], [2 * L + W, 0],
+          [2 * L + W, H], [2 * L + W + g, H + 4], [2 * L + W + g, H + pktH - 4],
+          [2 * L + W, H + pktH], [L + W, H + pktH], [L + W, H], [0, H]
+        ], true);
+
+      } else if (cfg.id === "pouch") {
+        const seal = 10;
+        addPanel(seal, seal, L - 2 * seal, H - 2 * seal, "POUCH BODY");
+        addKeylineBox(seal, seal, L - 2 * seal, H - 2 * seal);
+        addCrease(seal, seal, L - seal, seal);
+        addCrease(seal, H - seal, L - seal, H - seal);
+        addCrease(seal, seal, seal, H - seal);
+        addCrease(L - seal, seal, L - seal, H - seal);
+        addCrease(0, H - W / 2, L, H - W / 2);  // gusset fold
+        addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
+
+      } else if (cfg.id === "prism") {
+        // Triangular Prism / Toblerone — 3 rectangular sides + 2 triangular end caps
         const side = Math.max(20, L);
         const prismLength = Math.max(20, H);
         const triH = side * Math.sqrt(3) / 2;
-
-        const x0 = 0;
-        const x1 = g;
-        const x2 = g + side;
-        const x3 = g + 2 * side;
-        const x4 = g + 3 * side;
-        const y0 = 0;
-        const y1 = prismLength;
+        const x0 = 0, x1 = g, x2 = g + side, x3 = g + 2 * side, x4 = g + 3 * side;
+        const y0 = 0, y1 = prismLength;
 
         addPanel(x0, y0, g, prismLength, "GLUE", true);
         addPanel(x1, y0, side, prismLength, "SIDE 1");
         addPanel(x2, y0, side, prismLength, "BASE");
         addPanel(x3, y0, side, prismLength, "SIDE 2");
-
-        addKeylineBox(x1, y0, side, prismLength);
-        addKeylineBox(x2, y0, side, prismLength);
-        addKeylineBox(x3, y0, side, prismLength);
         addKeylineBox(x2, -triH, side, triH);
         addKeylineBox(x2, y1, side, triH);
 
-        const cutPts = [
-          [x0, 4],
-          [x1, 0],
-          [x2, 0],
+        addCut([
+          [x0, 4], [x1, 0], [x2, 0],
           [x2 + side / 2, -triH],
-          [x3, 0],
-          [x4, 0],
-          [x4, y1],
-          [x3, y1],
+          [x3, 0], [x4, 0], [x4, y1], [x3, y1],
           [x3 - side / 2, y1 + triH],
-          [x2, y1],
-          [x1, y1],
-          [x0, y1 - 4]
-        ];
-
-        addCut(cutPts, true);
+          [x2, y1], [x1, y1], [x0, y1 - 4]
+        ], true);
 
         addCrease(x1, y0, x1, y1);
         addCrease(x2, y0, x2, y1);
         addCrease(x3, y0, x3, y1);
-        addCrease(x2, y0, x3, y0);
-        addCrease(x2, y1, x3, y1);
+        addCrease(x1, y0, x4, y0);
+        addCrease(x1, y1, x4, y1);
+
+      // ----------------------------------------------------------------------
+      // H. GABLE TOP HANDLE BOX (ECMA G1020)
+      // 4 side panels + 2 gable-top panels forming a pitched roof + handle + base
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "gable") {
+        const roofH = Math.min(H * 0.28, W * 0.9, 50); // height of roof/gable above body
+        const handleW = Math.min(L * 0.5, 40);
+        const handleH = Math.min(roofH * 0.55, 20);
+        const handleSlot = 5;
+        // Body layout: glue | W | L | W | L
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2*W + L, x5 = g + 2*W + 2*L;
+        const y0 = 0, y1 = H; // body top/bottom
+        // Roof ridge peaks at y0 - roofH (inward pitch from top of side panels)
+        const ridgeL = (x2 + x3) / 2;  // center of front panel
+        const ridgeR = (x4 + x5) / 2;  // center of back panel (but back panel is x4..x5)
+
+        addPanel(x0, y0, g, H, "GLUE", true);
+        addPanel(x1, y0, W, H, "SIDE");
+        addPanel(x2, y0, L, H, "FRONT");
+        addPanel(x3, y0, W, H, "SIDE");
+        addPanel(x4, y0, L, H, "BACK");
+        applyFrontWindow(x2, y0, L, H);
+
+        // Base flaps (bottom)
+        const baseFlap = Math.min(W * 0.72, L * 0.45);
+        addKeylineBox(x1, y1, W, baseFlap);
+        addKeylineBox(x2, y1, L, baseFlap * 0.72);
+        addKeylineBox(x3, y1, W, baseFlap);
+        addKeylineBox(x4, y1, L, baseFlap);
+
+        // Vertical body creases
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+
+        // Top gable crease lines (body top → ridge)
+        addCrease(x1, y0, x5, y0);
+        addCrease(x2, y0, x2 + L/2, y0 - roofH);  // front left pitch
+        addCrease(x3, y0, x2 + L/2, y0 - roofH);  // front right pitch
+        addCrease(x4, y0, x4 + L/2, y0 - roofH);  // back left pitch
+        addCrease(x5, y0, x4 + L/2, y0 - roofH);  // back right pitch
+
+        // Bottom crease
+        addCrease(x1, y1, x5, y1);
+
+        // Cut outline
+        const pts = [
+          [x0, y0 + 4],
+          [x1, y0],
+          // Left gable panel (side)
+          [x1 + W * 0.15, y0 - roofH * 0.5],
+          [x2 - W * 0.15, y0 - roofH * 0.5],
+          [x2, y0],
+          // Front gable pitch → ridge → handle
+          [x2 + L/2 - handleW/2, y0 - roofH + handleH],
+          [x2 + L/2 - handleW/2, y0 - roofH],
+          [x2 + L/2 + handleW/2, y0 - roofH],
+          [x2 + L/2 + handleW/2, y0 - roofH + handleH],
+          [x3, y0],
+          // Right gable panel (side)
+          [x3 + W * 0.15, y0 - roofH * 0.5],
+          [x4 - W * 0.15, y0 - roofH * 0.5],
+          [x4, y0],
+          // Back gable pitch → ridge → handle
+          [x4 + L/2 - handleW/2, y0 - roofH + handleH],
+          [x4 + L/2 - handleW/2, y0 - roofH],
+          [x4 + L/2 + handleW/2, y0 - roofH],
+          [x4 + L/2 + handleW/2, y0 - roofH + handleH],
+          [x5, y0],
+          // Right edge down
+          [x5, y1],
+          // Bottom flaps
+          [x5, y1 + baseFlap],
+          [x4, y1 + baseFlap],
+          [x4, y1],
+          [x4, y1 + baseFlap],
+          [x3, y1 + baseFlap],
+          [x3, y1],
+          [x3, y1 + baseFlap * 0.72],
+          [x2, y1 + baseFlap * 0.72],
+          [x2, y1],
+          [x2, y1 + baseFlap],
+          [x1, y1 + baseFlap],
+          [x1, y1],
+          [x0, y1 - 4],
+        ];
+        addCut(pts, true);
+
+      // ----------------------------------------------------------------------
+      // I. RETAIL SHOPPING BAG (GUSSET BAG)
+      // Layout: front | gusset | back | gusset (+ top/bottom seals)
+      // L=bag width (front panel), W=gusset depth, H=bag height
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "bag") {
+        const topSeal = Math.min(H * 0.08, 20);  // top fold-over seal
+        const botGusset = Math.min(W, H * 0.12); // bottom gusset triangle
+        const handleHole = { w: Math.min(L * 0.4, 60), h: Math.min(topSeal * 0.55, 10) };
+        const handleOffY = topSeal * 0.3;
+
+        // X layout: front | left-gusset | back | right-gusset
+        const x0 = 0, x1 = L, x2 = L + W, x3 = 2*L + W, x4 = 2*L + 2*W;
+        const y0 = 0, y1 = H;
+
+        addPanel(x0, y0, L, H, "FRONT");
+        addPanel(x1, y0, W, H, "GUSSET L", true);
+        addPanel(x2, y0, L, H, "BACK");
+        addPanel(x3, y0, W, H, "GUSSET R", true);
+        addCrease(x4, y0, x4, y1);  // glue tab fold crease
+
+        // Vertical fold creases
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+
+        // Gusset fold creases (vertical center of each gusset)
+        addCrease(x1 + W/2, y0, x1 + W/2, y1);  // left gusset center fold
+        addCrease(x3 + W/2, y0, x3 + W/2, y1);  // right gusset center fold
+
+        // Top seal crease
+        addCrease(x0, y0 + topSeal, x4, y0 + topSeal);
+        // Bottom gusset crease
+        addCrease(x0, y1 - botGusset, x4, y1 - botGusset);
+
+        // Handle holes in top seal area
+        const hx1 = x0 + (L - handleHole.w) / 2;
+        const hx2 = hx1 + handleHole.w;
+        const hy  = y0 + handleOffY;
+        addCut([[hx1, hy], [hx2, hy], [hx2, hy + handleHole.h], [hx1, hy + handleHole.h]], true, true);
+        const hx3 = x2 + (L - handleHole.w) / 2;
+        const hx4 = hx3 + handleHole.w;
+        addCut([[hx3, hy], [hx4, hy], [hx4, hy + handleHole.h], [hx3, hy + handleHole.h]], true, true);
+
+        // Glue tab on right edge
+        addCut([
+          [x0, y0], [x4, y0], [x4 + g, y0 + 3], [x4 + g, y1 - 3],
+          [x4, y1], [x0, y1]
+        ], true);
+
+      // ----------------------------------------------------------------------
+      // J. COUNTER DISPLAY BOX / PDQ (Retail SRP)
+      // Open-front tray with back header panel
+      // L=width, W=depth, H=body height + header height
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "pdq") {
+        const headerH = Math.min(H * 0.35, 80);  // header above tray opening
+        const bodyH   = H - headerH;
+        const wallH   = W;  // depth = wall height on sides
+        // Cross-shaped: center is base L×bodyH, sides fold up, header folds back
+        const wallBev = Math.min(8, wallH * 0.2);
+
+        // Base (bottom of tray)
+        addPanel(wallH, 0, L, bodyH, "TRAY BASE");
+        // Side walls
+        addPanel(0, 0, wallH, bodyH, "WALL L");
+        addPanel(wallH + L, 0, wallH, bodyH, "WALL R");
+        // Back wall
+        addPanel(wallH, -wallH, L, wallH, "BACK WALL");
+        // Header panel
+        addPanel(wallH, -wallH - headerH, L, headerH, "HEADER");
+
+        addKeylineBox(wallH, 0, L, bodyH);
+        addKeylineBox(wallH, -wallH, L, wallH);
+        addKeylineBox(wallH, -wallH - headerH, L, headerH);
+
+        // Crease lines (only on actual fold lines, never on cut edges)
+        addCrease(wallH, 0, wallH + L, 0);           // base top edge (back wall fold)
+        addCrease(wallH, 0, wallH, bodyH);           // base left (left wall fold)
+        addCrease(wallH + L, 0, wallH + L, bodyH);   // base right (right wall fold)
+        addCrease(wallH, -wallH, wallH + L, -wallH); // back wall / header fold
+
+        const pts = [
+          // Header top (with euro-slot)
+          [wallH, -wallH - headerH],
+          [wallH + L/2 - 10, -wallH - headerH - 15],
+          [wallH + L/2 + 10, -wallH - headerH - 15],
+          [wallH + L, -wallH - headerH],
+          // Header right, back wall right, base right edge, side wall right open
+          [wallH + L, -wallH],
+          [wallH + L + wallH - wallBev, -wallBev],
+          [wallH + L + wallH, 0],
+          [wallH + L + wallH, bodyH],
+          [wallH + L + wallH - wallBev, bodyH + wallBev],
+          // Base bottom right corner
+          [wallH + L, bodyH],
+          // Base bottom left
+          [wallH, bodyH],
+          [wallH - wallBev, bodyH + wallBev],
+          // Side wall left open
+          [0, bodyH],
+          [0, 0],
+          [wallBev, -wallBev],
+          [wallH, -wallH],
+          [wallH, -wallH - headerH],
+        ];
+        addCut(pts, true);
+
+      // ----------------------------------------------------------------------
+      // K. BOTTLE NECK HANGER / COLLAR (DIE TAG)
+      // L=width, W=neck circle diameter, H=total tag height
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "necktag") {
+        const neckR    = Math.min(W / 2, L * 0.4);  // neck hole radius
+        const neckSlotW= neckR * 0.6;  // slot cut from center to top to drop over bottle
+        const tagW = L, tagH = H;
+        const cx = tagW / 2, cy = neckR + 6;  // center of neck hole
+
+        addPanel(0, 0, tagW, tagH, "NECK TAG");
+        addKeylineBox(0, 0, tagW, tagH);
+
+        // Neck hole cut-out (circle)
+        const neckPts = [];
+        for (let a = 0; a <= 360; a += 10) {
+          const rad = (a * Math.PI) / 180;
+          neckPts.push([cx + neckR * Math.cos(rad), cy + neckR * Math.sin(rad)]);
+        }
+        addCut(neckPts, true, true);  // isHole = true
+
+        // Slot cut from top edge down to neck hole (to drop over bottle)
+        addCut([[cx - neckSlotW/2, 0], [cx + neckSlotW/2, 0],
+                [cx + neckSlotW/2, cy - neckR], [cx - neckSlotW/2, cy - neckR]], true, true);
+
+        // Crease line across tag just below neck hole (fold-up collar)
+        addCrease(0, cy + neckR + 4, tagW, cy + neckR + 4);
+
+        // Outer cut (rounded rectangle tag shape)
+        const r = Math.min(6, tagW * 0.1);
+        const tagPts = [];
+        addArcPoints(tagPts, tagW - r, r, r, r, -90, 0, 6);
+        addArcPoints(tagPts, tagW - r, tagH - r, r, r, 0, 90, 6);
+        addArcPoints(tagPts, r, tagH - r, r, r, 90, 180, 6);
+        addArcPoints(tagPts, r, r, r, r, 180, 270, 6);
+        addCut(tagPts, true);
+
+        // Euro-slot hang hole at top
+        addCut([[cx - 7, 2], [cx + 7, 2], [cx + 7, 7], [cx - 7, 7]], true, true);
+
+      // ----------------------------------------------------------------------
+      // L. COMMERCIAL WALLET ENVELOPE (DL/C5 STYLE)
+      // L=width, W=spine/depth (unused, treated as 0), H=height
+      // Classic diamond/wallet back-flap envelope dieline
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "envelope") {
+        const flapH = Math.min(H * 0.38, L * 0.5);  // pointed back flap height
+        const sealH = Math.min(H * 0.08, 10);        // bottom seal flap
+        const sideV = Math.min(H * 0.44, L * 0.44);  // side bevel
+        const sideFlapW = Math.max(10, Math.min(g, L * 0.12));
+
+        addPanel(0, sealH, L, H - sealH - flapH, "ENVELOPE BODY");
+        // Fold creases
+        addCrease(0, sealH, L, sealH);              // bottom seal fold
+        addCrease(0, H - flapH, L, H - flapH);     // back flap fold
+        addCrease(0, sealH, 0, H - flapH);         // left side glue flap fold
+        addCrease(L, sealH, L, H - flapH);         // right side glue flap fold
+
+        // Cut outline with side glue flaps
+        const midX = L / 2;
+        const ePts = [
+          [sideV, 0], [L - sideV, 0],
+          [L, sealH],
+          [L + sideFlapW, sealH + 4], [L + sideFlapW, H - flapH - 4],
+          [L, H - flapH],
+          [midX + sideV * 0.3, H - flapH * 0.4],
+          [midX, H],
+          [midX - sideV * 0.3, H - flapH * 0.4],
+          [0, H - flapH],
+          [-sideFlapW, H - flapH - 4], [-sideFlapW, sealH + 4],
+          [0, sealH],
+        ];
+        addCut(ePts, true);
+
+      // ----------------------------------------------------------------------
+      // M. FRENCH FRIES / SCOOP CARTON (tapered sleeve that folds into open-top cup)
+      // L=front face width (narrower at base), W=depth, H=height
+      // The dieline is a trapezoidal net: wider at top (open end), narrower at base.
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "fries") {
+        const topW  = L;              // top (open) face width
+        const botW  = L * 0.65;      // base face width (narrower)
+        const taper = (topW - botW) / 2;  // taper per side
+        const bodyH = H;
+        // Layout: left taper | front face | right taper | back face
+        // All as a flat net with crease at each vertical fold
+
+        const x0 = 0, x1 = taper, x2 = taper + topW, x3 = taper + topW + taper, x4 = taper + topW + taper + topW;
+        const y0 = 0, y1 = bodyH;
+
+        addPanel(x1, y0, topW, bodyH, "FRONT");
+        addPanel(x3, y0, topW, bodyH, "BACK");
+        addPanel(x0, y0, taper, bodyH, "TAPER L", true);
+        addPanel(x2, y0, taper, bodyH, "TAPER R", true);
+        addKeylineBox(x1, y0, topW, bodyH);
+        addKeylineBox(x3, y0, topW, bodyH);
+
+        // Vertical crease lines (fold lines between panels)
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+
+        // Horizontal crease at top edge (fold for open-top lip)
+        const lipH = Math.min(bodyH * 0.08, 10);
+        addCrease(x0, y0 + lipH, x4, y0 + lipH);
+
+        // Bottom base crease (the tapered bottom closes as a lock)
+        const baseLock = Math.min(W * 0.5, 15);
+        addCrease(x1, y1, x2, y1);
+
+        // Cut outline: tapered trapezoid net
+        const fpts = [
+          [x0, y0],           // top-left
+          [x4, y0],           // top-right
+          [x4 - taper, y1],   // bottom-right of back panel
+          [x3, y1],
+          [x2, y1],
+          [x2 - 2, y1 + baseLock],  // base lock tab on FRONT panel
+          [x1 + 2, y1 + baseLock],
+          [x1, y1],
+          [x0 + taper, y1],   // bottom-left
+        ];
+        addCut(fpts, true);
+
+      // ----------------------------------------------------------------------
+      // N. TAKEOUT FOOD PAIL / NOODLE BOX (OYSTER PAIL)
+      // L=front/back width, W=side width, H=height
+      // 4-panel tapered body + hinged lid flap + wire bail wire slot line
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "pail") {
+        // Pail body layout: left-side | front | right-side | back
+        // All panels taper (wider at top): modeled as rectangles for flat dieline.
+        const lidH  = Math.min(H * 0.18, 30);   // lid flap height
+        const tuck  = Math.min(W * 0.5, 15);    // bottom tuck/lock depth
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2*W + L, x5 = g + 2*W + 2*L;
+        const y0 = 0, y1 = H;
+
+        addPanel(x0, y0, g, H, "GLUE", true);
+        addPanel(x1, y0, W, H, "SIDE");
+        addPanel(x2, y0, L, H, "FRONT");
+        addPanel(x3, y0, W, H, "SIDE");
+        addPanel(x4, y0, L, H, "BACK");
+
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+
+        // Top lid fold crease (at y0 = 0) and bottom tuck fold crease (at y1 = H)
+        addCrease(x1, y0, x5, y0);
+        addCrease(x1, y1, x5, y1);
+
+        // Bail wire slot (punched line near top)
+        const wireY = y0 + lidH * 0.5;
+        addCut([[x2 + L * 0.1, wireY - 1], [x2 + L * 0.9, wireY - 1],
+                [x2 + L * 0.9, wireY + 1], [x2 + L * 0.1, wireY + 1]], true, true);
+        addCut([[x4 + L * 0.1, wireY - 1], [x4 + L * 0.9, wireY - 1],
+                [x4 + L * 0.9, wireY + 1], [x4 + L * 0.1, wireY + 1]], true, true);
+
+        // Cut outline
+        const ppts = [
+          [x0, y0 + 4], [x1, y0],
+          [x1, y0 - lidH], [x2, y0 - lidH],  // lid flap
+          [x2, y0],
+          [x2, y0 - lidH * 0.5], [x3, y0 - lidH * 0.5], // side lid indentation
+          [x3, y0],
+          [x3, y0 - lidH], [x4, y0 - lidH],
+          [x4, y0],
+          [x4, y0 - lidH * 0.5], [x5, y0 - lidH * 0.5],
+          [x5, y0],
+          [x5, y1 - tuck],
+          [x5 + 3, y1], [x4, y1 + tuck * 0.8],  // bottom lock tuck
+          [x4, y1 - tuck], [x3, y1 - tuck],
+          [x3, y1 + tuck * 0.8], [x2, y1 + tuck * 0.8],
+          [x2, y1 - tuck], [x1, y1 - tuck],
+          [x1, y1 + tuck * 0.8], [x0 + 3, y1],
+          [x0, y1 - 4]
+        ];
+        addCut(ppts, true);
+
+      // ----------------------------------------------------------------------
+      // O. BOX PARTITION / GRID DIVIDER (FEFCO 0933)
+      // A set of interlocking slotted cardboard strips forming a grid.
+      // L=box length, W=box width, H=cell height; Cal=strip thickness
+      // Renders: one full-length strip + one full-width strip, with half-height slots
+      // ----------------------------------------------------------------------
+      } else if (cfg.id === "divider") {
+        // Number of cells along L and W
+        const cellsL = Math.max(2, Math.round(L / Math.max(30, W * 0.5)));
+        const cellsW = Math.max(2, Math.round(W / Math.max(30, W * 0.5)));
+        const cellW  = L / cellsL;
+        const cellD  = W / cellsW;
+        const slotH  = H / 2;
+        const slotW  = cal;
+        const stripGap = 20;  // gap between the two strips shown
+
+        // Strip A: runs the full length L, has (cellsL - 1) slots from top (half height)
+        const ax0 = 0, ax1 = L, ay0 = 0, ay1 = H;
+        addPanel(ax0, ay0, L, H, "DIVIDER A");
+
+        const ptsA = [[ax0, ay0]];
+        for (let i = 1; i < cellsL; i++) {
+          const sx = ax0 + cellW * i - slotW / 2;
+          ptsA.push([sx, ay0]);
+          ptsA.push([sx, ay0 + slotH]);
+          ptsA.push([sx + slotW, ay0 + slotH]);
+          ptsA.push([sx + slotW, ay0]);
+        }
+        ptsA.push([ax1, ay0]);
+        ptsA.push([ax1, ay1]);
+        ptsA.push([ax0, ay1]);
+        addCut(ptsA, true);
+
+        for (let i = 1; i < cellsL; i++) {
+          addCrease(ax0 + cellW * i, ay0 + slotH, ax0 + cellW * i, ay1);
+        }
+
+        // Strip B: runs the full width W, has (cellsW - 1) slots from bottom (half height)
+        const bx0 = 0, bx1 = W;
+        const by0 = ay1 + stripGap, by1 = ay1 + stripGap + H;
+        addPanel(bx0, by0, W, H, "DIVIDER B");
+
+        const ptsB = [[bx0, by1]];
+        for (let i = 1; i < cellsW; i++) {
+          const sx = bx0 + cellD * i - slotW / 2;
+          ptsB.push([sx, by1]);
+          ptsB.push([sx, by1 - slotH]);
+          ptsB.push([sx + slotW, by1 - slotH]);
+          ptsB.push([sx + slotW, by1]);
+        }
+        ptsB.push([bx1, by1]);
+        ptsB.push([bx1, by0]);
+        ptsB.push([bx0, by0]);
+        addCut(ptsB, true);
+
+        for (let i = 1; i < cellsW; i++) {
+          addCrease(bx0 + cellD * i, by0, bx0 + cellD * i, by1 - slotH);
+        }
+
+      // ----------------------------------------------------------------------
+      // DEFAULT FALLBACK — Generic 4-panel box with top/bottom flaps
+      // ----------------------------------------------------------------------
+      // P. MCDONALD'S PACKAGING TEMPLATES (8 PRODUCTS)
+      // ----------------------------------------------------------------------
+
+      // P1. Burger Clamshell Box (Big Mac / Quarter Pounder) — Hinged Clamshell
+      } else if (cfg.id === "mcd_burger_clamshell") {
+        const wallH = Math.max(20, H * 0.5);
+        const hingeW = Math.max(12, H * 0.25);
+        const lockH = Math.max(12, t);
+        const ear = Math.min(W * 0.35, wallH * 0.8);
+
+        // Base tray (top half) + Hinge + Lid (bottom half)
+        const x0 = 0, x1 = wallH, x2 = wallH + L, x3 = 2 * wallH + L;
+        const y0 = 0, y1 = wallH, y2 = wallH + W;           // Base
+        const y3 = y2 + hingeW;                              // Hinge spine
+        const y4 = y3 + W, y5 = y4 + wallH;                  // Lid
+
+        addPanel(x1, y1, L, W, "BASE TRAY");
+        addPanel(x1, y2, L, hingeW, "HINGE", true);
+        addPanel(x1, y3, L, W, "TOP LID");
+        addKeylineBox(x1, y0, L, wallH);
+        addKeylineBox(x0, y1, wallH, W);
+        addKeylineBox(x2, y1, wallH, W);
+        addKeylineBox(x0, y3, wallH, W);
+        addKeylineBox(x2, y3, wallH, W);
+        addKeylineBox(x1, y4, L, wallH);
+        applyFrontWindow(x1, y3, L, W);
+
+        // Creases (strictly internal folds)
+        addCrease(x1, y1, x2, y1);
+        addCrease(x1, y2, x2, y2);
+        addCrease(x1, y3, x2, y3);
+        addCrease(x1, y4, x2, y4);
+        addCrease(x1, y1, x1, y2);
+        addCrease(x2, y1, x2, y2);
+        addCrease(x1, y3, x1, y4);
+        addCrease(x2, y3, x2, y4);
+
+        // Front locking tab crease
+        const tabW = Math.min(L * 0.42, 42);
+        const midX = (x1 + x2) / 2;
+        addCrease(midX - tabW / 2, y5, midX + tabW / 2, y5);
+
+        // Build clean non-self-intersecting clamshell perimeter
+        const clamPts = [
+          [x1 + 4, y0], [x2 - 4, y0], [x2, y1],
+          [x3, y1 + 4], [x3, y2 - 4], [x2, y2],
+          [x2 + ear, y2 + 2], [x2 + ear, y3 - 2], [x2, y3],
+          [x3 - 3, y3 + 4], [x3 - 3, y4 - 4], [x2, y4],
+          [x2 - 4, y5],
+          [midX + tabW / 2, y5],
+          [midX + tabW / 2 - 4, y5 + lockH],
+          [midX - tabW / 2 + 4, y5 + lockH],
+          [midX - tabW / 2, y5],
+          [x1 + 4, y5], [x1, y4],
+          [x0 + 3, y4 - 4], [x0 + 3, y3 + 4], [x1, y3],
+          [x1 - ear, y3 - 2], [x1 - ear, y2 + 2], [x1, y2],
+          [x0, y2 - 4], [x0, y1 + 4], [x1, y1]
+        ];
+        addCut(clamPts, true);
+
+      // P2. McDonald's French Fries Carton (Iconic Curved Scoop + Arch Back)
+      } else if (cfg.id === "mcd_fries") {
+        const botW = L * 0.72;
+        const taper = (L - botW) / 2;
+        const sideW = W;
+        const archH = Math.min(26, H * 0.24);
+        const scoopD = Math.min(18, H * 0.16);
+        const botArc = Math.min(14, W * 0.45);
+
+        const x0 = 0, x1 = g, x2 = g + sideW, x3 = g + sideW + L, x4 = g + 2 * sideW + L, x5 = g + 2 * sideW + 2 * L;
+        const y0 = 0, y1 = H;
+
+        addPanel(x0, y0, g, H, "GLUE", true);
+        addPanel(x1, y0, sideW, H, "SIDE L");
+        addPanel(x2, y0, L, H, "FRONT SCOOP");
+        addPanel(x3, y0, sideW, H, "SIDE R");
+        addPanel(x4, y0, L, H, "BACK ARCH");
+
+        // Vertical tapered creases
+        addCrease(x1, y0, x1 + taper * 0.3, y1);
+        addCrease(x2, y0, x2 + taper, y1);
+        addCrease(x3, y0, x3 - taper, y1);
+        addCrease(x4, y0, x4 + taper, y1);
+
+        // Bottom curved pinch-fold creases
+        const botCrease = [];
+        addArcPoints(botCrease, (x2 + x3) / 2, y1, (L - 2 * taper) / 2, -botArc, 0, 180, 12);
+        addCreasePath(botCrease, false);
+        const botCreaseBack = [];
+        addArcPoints(botCreaseBack, (x4 + x5) / 2, y1, (L - 2 * taper) / 2, -botArc, 0, 180, 12);
+        addCreasePath(botCreaseBack, false);
+
+        // Build cut outline with front scoop dip and tall back arch
+        const fpts = [[x0, y0 + 5], [x1, y0], [x2, y0]];
+        // Front concave scoop
+        addArcPoints(fpts, (x2 + x3) / 2, y0, L / 2, scoopD, 180, 0, 14);
+        fpts.push([x3, y0], [x4, y0]);
+        // Back convex tall arch
+        addArcPoints(fpts, (x4 + x5) / 2, y0, L / 2, -archH, 180, 0, 14);
+        fpts.push([x5, y0], [x5 - taper, y1]);
+        // Bottom flap on back
+        addArcPoints(fpts, (x4 + x5) / 2, y1, (L - 2 * taper) / 2, botArc, 0, 180, 12);
+        fpts.push([x4 + taper, y1], [x3 - taper, y1], [x2 + taper, y1], [x1 + taper * 0.3, y1], [x0, y1 - 5]);
+        addCut(fpts, true);
+
+      // P3. McNuggets Hinged Box (6 / 9 / 20 pc)
+      } else if (cfg.id === "mcd_nuggets") {
+        const wallH = H;
+        const tuck = Math.min(18, wallH * 0.5);
+        const x0 = 0, x1 = wallH, x2 = wallH + L, x3 = 2 * wallH + L;
+        const y0 = 0, y1 = wallH, y2 = wallH + W, y3 = 2 * wallH + W, y4 = 2 * wallH + 2 * W;
+
+        addPanel(x1, y1, L, W, "BASE");
+        addPanel(x1, y3, L, W, "TOP LID");
+        addKeylineBox(x1, y0, L, wallH);
+        addKeylineBox(x0, y1, wallH, W);
+        addKeylineBox(x2, y1, wallH, W);
+        addKeylineBox(x1, y2, L, wallH);
+
+        addCrease(x1, y1, x2, y1);
+        addCrease(x1, y2, x2, y2);
+        addCrease(x1, y3, x2, y3);
+        addCrease(x1, y4, x2, y4);
+        addCrease(x1, y1, x1, y2);
+        addCrease(x2, y1, x2, y2);
+
+        const ear = Math.min(W * 0.4, wallH * 0.85);
+        const npts = [
+          [x1, y0], [x2, y0], [x2, y1],
+          [x3, y1 + 3], [x3, y2 - 3], [x2, y2],
+          [x2 + ear, y2 + 3], [x2 + ear, y3 - 3], [x2, y3],
+          [x2, y4], [x2 - 4, y4 + tuck], [x1 + 4, y4 + tuck], [x1, y4],
+          [x1, y3], [x1 - ear, y3 - 3], [x1 - ear, y2 + 3], [x1, y2],
+          [x0, y2 - 3], [x0, y1 + 3], [x1, y1]
+        ];
+        addCut(npts, true);
+
+      // P4. Happy Meal Gable Carry Box
+      } else if (cfg.id === "mcd_happymeal") {
+        const roofH = Math.min(H * 0.34, W * 0.65, 58);
+        const handleW = Math.min(L * 0.48, 72);
+        const handleH = Math.min(roofH * 0.45, 22);
+        const baseFlap = Math.min(W * 0.65, L * 0.45);
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
+        const y0 = 0, y1 = H;
+
+        addPanel(x0, y0, g, H, "GLUE", true);
+        addPanel(x1, y0, W, H, "SIDE L");
+        addPanel(x2, y0, L, H, "FRONT");
+        addPanel(x3, y0, W, H, "SIDE R");
+        addPanel(x4, y0, L, H, "BACK");
+        addKeylineBox(x1, y1, W, baseFlap * 0.75);
+        addKeylineBox(x2, y1, L, baseFlap);
+        addKeylineBox(x3, y1, W, baseFlap * 0.75);
+        addKeylineBox(x4, y1, L, baseFlap);
+
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+        addCrease(x1, y0, x5, y0);
+        addCrease(x1, y1, x5, y1);
+
+        // Gable roof pitch creases
+        addCrease(x2, y0, x2 + L / 2, y0 - roofH);
+        addCrease(x3, y0, x2 + L / 2, y0 - roofH);
+        addCrease(x4, y0, x4 + L / 2, y0 - roofH);
+        addCrease(x5, y0, x4 + L / 2, y0 - roofH);
+
+        // Handle slot cutouts on front and back gables
+        const fCx = x2 + L / 2, bCx = x4 + L / 2, hY = y0 - roofH + handleH * 0.45;
+        addCut([[fCx - handleW * 0.35, hY - 3], [fCx + handleW * 0.35, hY - 3], [fCx + handleW * 0.35, hY + 4], [fCx - handleW * 0.35, hY + 4]], true, true);
+        addCut([[bCx - handleW * 0.35, hY - 3], [bCx + handleW * 0.35, hY - 3], [bCx + handleW * 0.35, hY + 4], [bCx - handleW * 0.35, hY + 4]], true, true);
+
+        const hpts = [
+          [x0, y0 + 4], [x1, y0],
+          [x1 + W * 0.15, y0 - roofH * 0.45], [x2 - W * 0.15, y0 - roofH * 0.45], [x2, y0],
+          [fCx - handleW / 2, y0 - roofH + handleH], [fCx - handleW / 2, y0 - roofH],
+          [fCx + handleW / 2, y0 - roofH], [fCx + handleW / 2, y0 - roofH + handleH], [x3, y0],
+          [x3 + W * 0.15, y0 - roofH * 0.45], [x4 - W * 0.15, y0 - roofH * 0.45], [x4, y0],
+          [bCx - handleW / 2, y0 - roofH + handleH], [bCx - handleW / 2, y0 - roofH],
+          [bCx + handleW / 2, y0 - roofH], [bCx + handleW / 2, y0 - roofH + handleH], [x5, y0],
+          [x5, y1],
+          [x5, y1 + baseFlap], [x4, y1 + baseFlap], [x4, y1],
+          [x4, y1 + baseFlap * 0.75], [x3, y1 + baseFlap * 0.75], [x3, y1],
+          [x3, y1 + baseFlap], [x2, y1 + baseFlap], [x2, y1],
+          [x2, y1 + baseFlap * 0.75], [x1, y1 + baseFlap * 0.75], [x1, y1],
+          [x0, y1 - 4]
+        ];
+        addCut(hpts, true);
+
+      // P5. Baked Apple Pie Tuck Carton (Slim Sleeve with Thumb Notch & Vent)
+      } else if (cfg.id === "mcd_pie") {
+        const x0 = 0, x1 = g, x2 = g + H, x3 = g + H + W, x4 = g + 2 * H + W, x5 = g + 2 * H + 2 * W;
+        const y0 = 0, y1 = L;
+        const flapD = Math.min(H, W * 0.45);
+        const tuckR = Math.min(4, t * 0.35);
+
+        addPanel(x0, y0, g, L, "GLUE", true);
+        addPanel(x1, y0, H, L, "SIDE L");
+        addPanel(x2, y0, W, L, "TOP");
+        addPanel(x3, y0, H, L, "SIDE R");
+        addPanel(x4, y0, W, L, "BOTTOM");
+        addKeylineBox(x2, y0 - flapD, W, flapD);
+        addKeylineBox(x4, y1, W, flapD);
+        applyFrontWindow(x2, y0, W, L);
+
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+        addCrease(x1, y0, x4, y0);
+        addCrease(x1, y1, x2, y1);
+        addCrease(x3, y1, x5, y1);
+        addCrease(x2, y0 - flapD, x3, y0 - flapD);
+        addCrease(x4, y1 + flapD, x5, y1 + flapD);
+
+        const ppts = [
+          [x0, y0 + 3], [x1, y0],
+          [x1, y0 - flapD * 0.7], [x2, y0 - flapD * 0.7], [x2, y0],
+          [x2, y0 - flapD],
+        ];
+        addArcPoints(ppts, x2 + tuckR, y0 - flapD - t * 0.6 + tuckR, tuckR, tuckR, 180, 270, 4);
+        addArcPoints(ppts, x3 - tuckR, y0 - flapD - t * 0.6 + tuckR, tuckR, tuckR, 270, 360, 4);
+        ppts.push(
+          [x3, y0 - flapD], [x3, y0],
+          [x3, y0 - flapD * 0.7], [x4, y0 - flapD * 0.7], [x4, y0],
+          [x5, y0], [x5, y1],
+          [x5, y1 + flapD]
+        );
+        addArcPoints(ppts, x5 - tuckR, y1 + flapD + t * 0.6 - tuckR, tuckR, tuckR, 0, 90, 4);
+        addArcPoints(ppts, x4 + tuckR, y1 + flapD + t * 0.6 - tuckR, tuckR, tuckR, 90, 180, 4);
+        ppts.push(
+          [x4, y1 + flapD], [x4, y1],
+          [x4, y1 + flapD * 0.7], [x3, y1 + flapD * 0.7], [x3, y1],
+          [x2, y1],
+          [x2, y1 + flapD * 0.7], [x1, y1 + flapD * 0.7], [x1, y1],
+          [x0, y1 - 3]
+        );
+        addCut(ppts, true);
+
+      // P6. McDonald's Takeout SOS Paper Bag
+      } else if (cfg.id === "mcd_takeout_bag") {
+        const topLip = Math.min(18, H * 0.08);
+        const botFold = Math.min(W * 0.55, H * 0.25);
+        const x0 = 0, x1 = L, x2 = L + W, x3 = 2 * L + W, x4 = 2 * L + 2 * W;
+        const y0 = 0, y1 = H;
+
+        addPanel(x0, y0, L, H, "FRONT");
+        addPanel(x1, y0, W, H, "GUSSET L", true);
+        addPanel(x2, y0, L, H, "BACK");
+        addPanel(x3, y0, W, H, "GUSSET R", true);
+        addPanel(x4, y0, g, H, "GLUE", true);
+
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+        // Gusset center folds
+        addCrease(x1 + W / 2, y0, x1 + W / 2, y1);
+        addCrease(x3 + W / 2, y0, x3 + W / 2, y1);
+        // Top fold-over lip and SOS bottom fold
+        addCrease(x0, y0 + topLip, x4, y0 + topLip);
+        addCrease(x0, y1 - botFold, x4, y1 - botFold);
+        // SOS diagonal V-folds at bottom of gussets
+        addCrease(x1, y1 - botFold, x1 + W / 2, y1);
+        addCrease(x2, y1 - botFold, x1 + W / 2, y1);
+        addCrease(x3, y1 - botFold, x3 + W / 2, y1);
+        addCrease(x4, y1 - botFold, x3 + W / 2, y1);
+
+        addCut([[x0, y0], [x4, y0], [x4 + g, y0 + 4], [x4 + g, y1 - 4], [x4, y1], [x0, y1]], true);
+
+      // P7. 4-Cup Drink Carrier Tray
+      } else if (cfg.id === "mcd_drink_carrier") {
+        const wallH = H;
+        const cupR = Math.min(L, W) * 0.17;
+        addPanel(wallH, wallH, L, W, "CARRIER BASE");
+        addKeylineBox(wallH, 0, L, wallH);
+        addKeylineBox(wallH, wallH + W, L, wallH);
+        addKeylineBox(0, wallH, wallH, W);
+        addKeylineBox(wallH + L, wallH, wallH, W);
+
+        addCrease(wallH, wallH, wallH + L, wallH);
+        addCrease(wallH, wallH + W, wallH + L, wallH + W);
+        addCrease(wallH, wallH, wallH, wallH + W);
+        addCrease(wallH + L, wallH, wallH + L, wallH + W);
+        // Center divider fold crease
+        addCrease(wallH + L / 2, wallH, wallH + L / 2, wallH + W);
+
+        // 4 circular cup-well cutouts
+        const centers = [
+          [wallH + L * 0.27, wallH + W * 0.27],
+          [wallH + L * 0.73, wallH + W * 0.27],
+          [wallH + L * 0.27, wallH + W * 0.73],
+          [wallH + L * 0.73, wallH + W * 0.73],
+        ];
+        for (const [cx, cy] of centers) {
+          const cpts = [];
+          addArcPoints(cpts, cx, cy, cupR, cupR, 0, 360, 20);
+          addCut(cpts, true, true);
+        }
+
+        addCut([
+          [wallH + 6, 0], [wallH + L - 6, 0], [wallH + L, wallH],
+          [2 * wallH + L, wallH + 6], [2 * wallH + L, wallH + W - 6], [wallH + L, wallH + W],
+          [wallH + L - 6, 2 * wallH + W], [wallH + 6, 2 * wallH + W], [wallH, wallH + W],
+          [0, wallH + W - 6], [0, wallH + 6], [wallH, wallH]
+        ], true);
+
+      // P8. McWrap / Burrito Tear-Strip Sleeve
+      } else if (cfg.id === "mcd_wrap_sleeve") {
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
+        const y0 = 0, y1 = H;
+        const botFlap = Math.min(W * 0.68, L * 0.45);
+        const tearY = H * 0.42;
+
+        addPanel(x0, y0, g, H, "GLUE", true);
+        addPanel(x1, y0, W, H, "SIDE L");
+        addPanel(x2, y0, L, H, "FRONT");
+        addPanel(x3, y0, W, H, "SIDE R");
+        addPanel(x4, y0, L, H, "BACK");
+        addKeylineBox(x2, y1, L, botFlap);
+        addKeylineBox(x4, y1, L, botFlap);
+
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+        addCrease(x1, y1, x5, y1);
+        // Tear-strip horizontal score across all 4 panels
+        addCrease(x1, tearY, x5, tearY);
+
+        addCut([
+          [x0, y0 + 4], [x1, y0], [x5, y0], [x5, y1],
+          [x5 - 2, y1 + botFlap], [x4 + 2, y1 + botFlap], [x4, y1],
+          [x4, y1 + botFlap * 0.7], [x3, y1 + botFlap * 0.7], [x3, y1],
+          [x3 - 2, y1 + botFlap], [x2 + 2, y1 + botFlap], [x2, y1],
+          [x2, y1 + botFlap * 0.7], [x1, y1 + botFlap * 0.7], [x1, y1],
+          [x0, y1 - 4]
+        ], true);
+
+      // ----------------------------------------------------------------------
+      // DEFAULT FALLBACK — Generic 4-panel box with top/bottom flaps
+      // ----------------------------------------------------------------------
       } else {
-        const cols = 4;
-        let cx = g;
-        const topFlapH = W * 0.5;
-        const botFlapH = W * 0.5;
-        addPanel(0, 0, g, H, "GLUE", true);
-        const pts = [[0, 4], [g, 0]];
-        for (let p = 0; p < cols; p++) {
-          const pw = (p % 2 === 0) ? L : W;
-          addPanel(cx, 0, pw, H, "PANEL " + (p + 1));
-          addKeylineBox(cx, -topFlapH, pw, topFlapH);
-          addKeylineBox(cx, H, pw, botFlapH);
-          addCrease(cx, 0, cx, H);
-          addCrease(cx, 0, cx + pw, 0);
-          pts.push([cx, -topFlapH]);
-          pts.push([cx + pw, -topFlapH]);
-          cx += pw;
-        }
-        for (let p = cols - 1; p >= 0; p--) {
-          const pw = (p % 2 === 0) ? L : W;
-          addCrease(cx - pw, H, cx, H);
-          pts.push([cx, H + botFlapH]);
-          pts.push([cx - pw, H + botFlapH]);
-          cx -= pw;
-        }
-        pts.push([g, H]);
-        pts.push([0, H - 4]);
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2*W + L, x5 = g + 2*W + 2*L;
+        const topFlapH = Math.min(W * 0.5, L * 0.48);
+        const botFlapH = topFlapH;
+        addPanel(x0, 0, g, H, "GLUE", true);
+        addPanel(x1, 0, W, H, "SIDE 1");
+        addPanel(x2, 0, L, H, "FRONT");
+        addPanel(x3, 0, W, H, "SIDE 2");
+        addPanel(x4, 0, L, H, "BACK");
+        addKeylineBox(x2, 0, L, H);
+        addKeylineBox(x4, 0, L, H);
+        addCrease(x1, 0, x1, H);
+        addCrease(x2, 0, x2, H);
+        addCrease(x3, 0, x3, H);
+        addCrease(x4, 0, x4, H);
+        addCrease(x1, 0, x5, 0);
+        addCrease(x1, H, x5, H);
+        const pts = [
+          [x0, 4], [x1, 0],
+          [x1, -topFlapH], [x2, -topFlapH], [x2, 0],
+          [x2, -topFlapH * 0.72], [x3, -topFlapH * 0.72], [x3, 0],
+          [x3, -topFlapH], [x4, -topFlapH], [x4, 0],
+          [x4, -topFlapH * 0.72], [x5, -topFlapH * 0.72],
+          [x5, 0], [x5, H],
+          [x5, H + botFlapH * 0.72], [x4, H + botFlapH * 0.72], [x4, H],
+          [x4, H + botFlapH], [x3, H + botFlapH], [x3, H],
+          [x3, H + botFlapH * 0.72], [x2, H + botFlapH * 0.72], [x2, H],
+          [x2, H + botFlapH], [x1, H + botFlapH], [x1, H],
+          [x0, H - 4]
+        ];
         addCut(pts, true);
       }
-      }
+      // End of all template branches
+      // (Safety net below ensures crease lines exist)
+
+
 
       // Safety: ensure every structural template has production fold lines.
       if (creases.length === 0 && panels.length > 1) {
