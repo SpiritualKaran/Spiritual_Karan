@@ -1769,34 +1769,99 @@
           addCrease(L - seal, seal, L - seal, H - seal);
           addCrease(0, H - W / 2, L, H - W / 2);
           addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-        } else {
-          const cols = (cfg.id === "prism") ? 3 : 4;
-          let cx = g;
-          const topFlapH = W * 0.5;
-          const botFlapH = W * 0.5;
-          addPanel(0, 0, g, H, "GLUE", true);
-          const pts = [[0, 4], [g, 0]];
-          for (let p = 0; p < cols; p++) {
-            const pw = (p % 2 === 0 || cfg.id === "prism") ? L : W;
-            addPanel(cx, 0, pw, H, "PANEL " + (p + 1));
-            addKeylineBox(cx, -topFlapH, pw, topFlapH);
-            addKeylineBox(cx, H, pw, botFlapH);
-            addCrease(cx, 0, cx, H);
-            addCrease(cx, 0, cx + pw, 0);
-            pts.push([cx, -topFlapH]);
-            pts.push([cx + pw, -topFlapH]);
-            cx += pw;
+        } else if (cfg.id === "prism") {
+        // Real triangular prism / Toblerone-style structural dieline.
+        // L = triangular side length, H = prism length.
+        const side = Math.max(20, L);
+        const prismLength = Math.max(20, H);
+        const triH = side * Math.sqrt(3) / 2;
+
+        const x0 = 0;
+        const x1 = g;
+        const x2 = g + side;
+        const x3 = g + 2 * side;
+        const x4 = g + 3 * side;
+        const y0 = 0;
+        const y1 = prismLength;
+
+        addPanel(x0, y0, g, prismLength, "GLUE", true);
+        addPanel(x1, y0, side, prismLength, "SIDE 1");
+        addPanel(x2, y0, side, prismLength, "BASE");
+        addPanel(x3, y0, side, prismLength, "SIDE 2");
+
+        addKeylineBox(x1, y0, side, prismLength);
+        addKeylineBox(x2, y0, side, prismLength);
+        addKeylineBox(x3, y0, side, prismLength);
+        addKeylineBox(x2, -triH, side, triH);
+        addKeylineBox(x2, y1, side, triH);
+
+        const cutPts = [
+          [x0, 4],
+          [x1, 0],
+          [x2, 0],
+          [x2 + side / 2, -triH],
+          [x3, 0],
+          [x4, 0],
+          [x4, y1],
+          [x3, y1],
+          [x3 - side / 2, y1 + triH],
+          [x2, y1],
+          [x1, y1],
+          [x0, y1 - 4]
+        ];
+
+        addCut(cutPts, true);
+
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x2, y0, x3, y0);
+        addCrease(x2, y1, x3, y1);
+      } else {
+        const cols = 4;
+        let cx = g;
+        const topFlapH = W * 0.5;
+        const botFlapH = W * 0.5;
+        addPanel(0, 0, g, H, "GLUE", true);
+        const pts = [[0, 4], [g, 0]];
+        for (let p = 0; p < cols; p++) {
+          const pw = (p % 2 === 0) ? L : W;
+          addPanel(cx, 0, pw, H, "PANEL " + (p + 1));
+          addKeylineBox(cx, -topFlapH, pw, topFlapH);
+          addKeylineBox(cx, H, pw, botFlapH);
+          addCrease(cx, 0, cx, H);
+          addCrease(cx, 0, cx + pw, 0);
+          pts.push([cx, -topFlapH]);
+          pts.push([cx + pw, -topFlapH]);
+          cx += pw;
+        }
+        for (let p = cols - 1; p >= 0; p--) {
+          const pw = (p % 2 === 0) ? L : W;
+          addCrease(cx - pw, H, cx, H);
+          pts.push([cx, H + botFlapH]);
+          pts.push([cx - pw, H + botFlapH]);
+          cx -= pw;
+        }
+        pts.push([g, H]);
+        pts.push([0, H - 4]);
+        addCut(pts, true);
+      }
+      }
+
+      // Safety: ensure every structural template has production fold lines.
+      if (creases.length === 0 && panels.length > 1) {
+        for (let i = 1; i < panels.length; i++) {
+          const a = panels[i - 1];
+          const b = panels[i];
+
+          if (Math.abs(a.x + a.w - b.x) < 0.05) {
+            addCrease(
+              b.x,
+              Math.max(a.y, b.y),
+              b.x,
+              Math.min(a.y + a.h, b.y + b.h)
+            );
           }
-          for (let p = cols - 1; p >= 0; p--) {
-            const pw = (p % 2 === 0 || cfg.id === "prism") ? L : W;
-            addCrease(cx - pw, H, cx, H);
-            pts.push([cx, H + botFlapH]);
-            pts.push([cx - pw, H + botFlapH]);
-            cx -= pw;
-          }
-          pts.push([g, H]);
-          pts.push([0, H - 4]);
-          addCut(pts, true);
         }
       }
 
