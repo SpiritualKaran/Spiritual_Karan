@@ -382,7 +382,7 @@
               <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
               </svg>
-              Dieline Layers (6)
+              Dieline Layers (8)
             </h2>
             <span class="text-[10px] text-slate-400">Visibility &amp; Swatch</span>
           </div>
@@ -463,6 +463,40 @@
             <div class="flex items-center gap-2">
               <span class="w-5 border-t-2 border-dotted" id="swatchGuides" style="border-color:#000000"></span>
               <input id="colorGuides" type="color" value="#000000" title="Guides color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Outer Wrap Paper (Turn-In) -->
+          <div class="flex items-center justify-between bg-slate-900/75 hover:bg-slate-900 border border-pink-500/30 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkOuterWrap" type="checkbox" checked class="w-4 h-4 rounded accent-pink-500 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">
+                  Outer Wrap Paper <span id="turnInBadge" class="font-mono text-[10px] text-pink-400 ml-1">15.0mm</span>
+                </div>
+                <div class="text-[10px] text-slate-400">Rigid board wrap &amp; mitered turn-in</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 border-t-2 border-dashed" id="swatchOuterWrap" style="border-color:#DB2777"></span>
+              <input id="colorOuterWrap" type="color" value="#DB2777" title="Outer Wrap Paper color" class="w-6 h-6 rounded" />
+            </div>
+          </div>
+
+          <!-- Inner Lining Sheet -->
+          <div class="flex items-center justify-between bg-slate-900/75 hover:bg-slate-900 border border-teal-500/30 rounded-lg px-2.5 py-1.5 transition">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input id="chkInnerLining" type="checkbox" checked class="w-4 h-4 rounded accent-teal-500 cursor-pointer" />
+              <div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">
+                  Inner Lining Sheet <span id="liningSetbackBadge" class="font-mono text-[10px] text-teal-400 ml-1">-2.0mm</span>
+                </div>
+                <div class="text-[10px] text-slate-400">Interior pasted lining sheet setback</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="w-5 border-t-2 border-dotted" id="swatchInnerLining" style="border-color:#0D9488"></span>
+              <input id="colorInnerLining" type="color" value="#0D9488" title="Inner Lining color" class="w-6 h-6 rounded" />
             </div>
           </div>
 
@@ -578,6 +612,26 @@
                   <input id="chkGridRulers" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-500 cursor-pointer" />
                   <span class="text-xs text-slate-300">Grid &amp; Rulers</span>
                 </label>
+              </div>
+            </div>
+
+            <!-- Rigid Wrap Turn-In & Inner Lining Setback -->
+            <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-slate-700/40">
+              <div>
+                <label for="inputWrapTurnIn" class="block text-[11px] font-medium text-pink-300 mb-1">Wrap Turn-In</label>
+                <div class="relative">
+                  <input id="inputWrapTurnIn" type="number" min="5" max="45" step="0.5" value="15.0"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-pink-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
+              </div>
+              <div>
+                <label for="inputLiningSetback" class="block text-[11px] font-medium text-teal-300 mb-1">Lining Setback</label>
+                <div class="relative">
+                  <input id="inputLiningSetback" type="number" min="0.5" max="15" step="0.5" value="2.0"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
+                </div>
               </div>
             </div>
 
@@ -846,11 +900,15 @@
       dustRatio: 0.65,
       safeMM: 4.0,
       dashMM: 3.0,
+      wrapTurnIn: 15.0,
+      liningSetback: 2.0,
       layers: {
         cut: true,
         crease: true,
         bleed: true,
         keyline: true,
+        outerWrap: true,
+        innerLining: true,
         guides: true,
         dimension: true,
       },
@@ -859,6 +917,8 @@
         crease: "#2563EB",
         bleed: "#059669",
         keyline: "#7C3AED",
+        outerWrap: "#DB2777",
+        innerLining: "#0D9488",
         guides: "#000000",
         dimension: "#D97706",
       },
@@ -907,6 +967,8 @@
       chkCrease: document.getElementById('chkCrease'),
       chkBleed: document.getElementById('chkBleed'),
       chkKeyline: document.getElementById('chkKeyline'),
+      chkOuterWrap: document.getElementById('chkOuterWrap'),
+      chkInnerLining: document.getElementById('chkInnerLining'),
       chkGuides: document.getElementById('chkGuides'),
       chkDimension: document.getElementById('chkDimension'),
 
@@ -914,6 +976,8 @@
       colorCrease: document.getElementById('colorCrease'),
       colorBleed: document.getElementById('colorBleed'),
       colorKeyline: document.getElementById('colorKeyline'),
+      colorOuterWrap: document.getElementById('colorOuterWrap'),
+      colorInnerLining: document.getElementById('colorInnerLining'),
       colorGuides: document.getElementById('colorGuides'),
       colorDimension: document.getElementById('colorDimension'),
 
@@ -921,10 +985,16 @@
       swatchCrease: document.getElementById('swatchCrease'),
       swatchBleed: document.getElementById('swatchBleed'),
       swatchKeyline: document.getElementById('swatchKeyline'),
+      swatchOuterWrap: document.getElementById('swatchOuterWrap'),
+      swatchInnerLining: document.getElementById('swatchInnerLining'),
       swatchGuides: document.getElementById('swatchGuides'),
       swatchDimension: document.getElementById('swatchDimension'),
       bleedBadge: document.getElementById('bleedBadge'),
       dashBadge: document.getElementById('dashBadge'),
+      turnInBadge: document.getElementById('turnInBadge'),
+      liningSetbackBadge: document.getElementById('liningSetbackBadge'),
+      inputWrapTurnIn: document.getElementById('inputWrapTurnIn'),
+      inputLiningSetback: document.getElementById('inputLiningSetback'),
 
       inputStroke: document.getElementById('inputStroke'),
       inputBleed: document.getElementById('inputBleed'),
@@ -3001,6 +3071,8 @@
 
       const B = Math.max(0, Number(cfg.bleedMM) || 0);
       const safeMM = Math.max(1.0, Number(cfg.safeMM) || 4.0);
+      const hasRigidWrap = (cfg.id === "rigid_briefcase" || cfg.id === "rigid2pc" || cfg.id === "magnetic") && cfg.layers.outerWrap;
+      const outerMargin = hasRigidWrap ? Math.max(B, Number(cfg.wrapTurnIn) || 15.0) : B;
       const cutWidth = maxX - minX;
       const cutHeight = maxY - minY;
       const bleedWidth = cutWidth + 2 * B;
@@ -3009,6 +3081,8 @@
       const layers = {
         bleed: [],
         keyline: [],
+        outerWrap: [],
+        innerLining: [],
         guides: [],
         crease: [],
         cut: [],
@@ -3065,6 +3139,146 @@
           points: cuts[0].pts,
           closed: true,
         });
+      }
+
+      // 2B. Outer Wrap Paper (Turn-In Allowance) & Inner Lining Sheet Layers
+      const turnIn = Math.max(5, Number(cfg.wrapTurnIn) || 15.0);
+      const setback = Math.max(0.5, Number(cfg.liningSetback) || 2.0);
+      if (cfg.id === "rigid_briefcase") {
+        const handleFlapW = Math.max(36, Math.min(55, H * 0.85));
+        const boardAllowance = cal * 2;
+        const spineW = H + boardAllowance;
+        const lidL = L + boardAllowance;
+
+        const x0 = 0;
+        const x1 = handleFlapW;
+        const x2 = x1 + lidL;
+        const x3 = x2 + spineW;
+        const x4 = x3 + L;
+        const x5 = x4 + H;
+        const y0 = 0;
+        const y1 = W;
+        const yTopWall = y0 - H;
+        const yBotWall = y1 + H;
+
+        // OUTER WRAP PAPER:
+        // Wraps the exterior board shell (Handle Flap + Front Lid + Spine + Base Tray + Right Wall + Top/Bottom Collapsible Walls)
+        // with outward turn-in allowance (+turnIn) and 45-degree mitered corner reliefs so wrap folds cleanly over greyboard edges.
+        const miter = Math.min(turnIn * 0.85, 12);
+        const outerWrapPts = [
+          [x0 - turnIn + miter, y0 - turnIn],
+          [x3 - turnIn, y0 - turnIn],
+          [x3 - turnIn, yTopWall - turnIn + miter],
+          [x3 - turnIn + miter, yTopWall - turnIn],
+          [x4 + turnIn - miter, yTopWall - turnIn],
+          [x4 + turnIn, yTopWall - turnIn + miter],
+          [x4 + turnIn, y0 - turnIn],
+          [x5 + turnIn - miter, y0 - turnIn],
+          [x5 + turnIn, y0 - turnIn + miter],
+          [x5 + turnIn, y1 + turnIn - miter],
+          [x5 + turnIn - miter, y1 + turnIn],
+          [x4 + turnIn, y1 + turnIn],
+          [x4 + turnIn, yBotWall + turnIn - miter],
+          [x4 + turnIn - miter, yBotWall + turnIn],
+          [x3 - turnIn + miter, yBotWall + turnIn],
+          [x3 - turnIn, yBotWall + turnIn - miter],
+          [x3 - turnIn, y1 + turnIn],
+          [x0 - turnIn + miter, y1 + turnIn],
+          [x0 - turnIn, y1 + turnIn - miter],
+          [x0 - turnIn, y0 - turnIn + miter]
+        ];
+        layers.outerWrap.push({
+          type: "polyline",
+          points: cleanPolygonPoints(outerWrapPts),
+          closed: true,
+        });
+
+        // Outer Wrap handle slot window (punched slightly wider by 1.5 mm per side so wrap turns cleanly through die-cut slot)
+        const slotW = Math.min(18, handleFlapW * 0.42) + 3.0;
+        const slotH = Math.min(W * 0.44, 85) + 3.0;
+        const slotCx = x0 + handleFlapW * 0.48;
+        const slotCy = (y0 + y1) / 2;
+        layers.outerWrap.push({
+          type: "polyline",
+          points: [
+            [slotCx - slotW / 2, slotCy - slotH / 2],
+            [slotCx + slotW / 2, slotCy - slotH / 2],
+            [slotCx + slotW / 2, slotCy + slotH / 2],
+            [slotCx - slotW / 2, slotCy + slotH / 2]
+          ],
+          closed: true,
+        });
+
+        // INNER LINING SHEET:
+        // Precision-trimmed interior pasted lining covering the inside cover (Handle Flap -> Front Lid -> Spine)
+        // and inside base tray floor + inner collapsible side walls, inset by `setback` (e.g. 2.0 mm) from board edges.
+        const coverLiningPts = [
+          [x0 + setback, y0 + setback],
+          [x3 - setback * 0.5, y0 + setback],
+          [x3 - setback * 0.5, y1 - setback],
+          [x0 + setback, y1 - setback]
+        ];
+        layers.innerLining.push({
+          type: "polyline",
+          points: coverLiningPts,
+          closed: true,
+        });
+
+        // Inner Handle Slot (trimmed +1.0 mm outward from board slot for clean lamination reveal)
+        const inSlotW = Math.min(18, handleFlapW * 0.42) + 2.0;
+        const inSlotH = Math.min(W * 0.44, 85) + 2.0;
+        layers.innerLining.push({
+          type: "polyline",
+          points: [
+            [slotCx - inSlotW / 2, slotCy - inSlotH / 2],
+            [slotCx + inSlotW / 2, slotCy - inSlotH / 2],
+            [slotCx + inSlotW / 2, slotCy + inSlotH / 2],
+            [slotCx - inSlotW / 2, slotCy + inSlotH / 2]
+          ],
+          closed: true,
+        });
+
+        // Interior Base Tray & Collapsible Side Wall Lining Sheet
+        const baseLiningPts = [
+          [x3 + setback, y0 + setback],
+          [x3 + setback, yTopWall + setback],
+          [x4 - setback, yTopWall + setback],
+          [x4 - setback, y0 + setback],
+          [x5 - setback, y0 + setback],
+          [x5 - setback, y1 - setback],
+          [x4 - setback, y1 - setback],
+          [x4 - setback, yBotWall - setback],
+          [x3 + setback, yBotWall - setback],
+          [x3 + setback, y1 - setback]
+        ];
+        layers.innerLining.push({
+          type: "polyline",
+          points: cleanPolygonPoints(baseLiningPts),
+          closed: true,
+        });
+      } else if (cfg.id === "rigid2pc" || cfg.id === "magnetic") {
+        // Also support Outer Wrap & Inner Lining on other Rigid Box templates
+        if (cuts.length > 0 && cuts[0].closed) {
+          layers.outerWrap.push({
+            type: "polyline",
+            points: offsetClosedPolygon(cuts[0].pts, turnIn),
+            closed: true,
+          });
+        }
+        for (const pnl of panels) {
+          if (!pnl.isAux && pnl.w > setback * 3 && pnl.h > setback * 3) {
+            layers.innerLining.push({
+              type: "polyline",
+              points: [
+                [pnl.x + setback, pnl.y + setback],
+                [pnl.x + pnl.w - setback, pnl.y + setback],
+                [pnl.x + pnl.w - setback, pnl.y + pnl.h - setback],
+                [pnl.x + setback, pnl.y + pnl.h - setback]
+              ],
+              closed: true,
+            });
+          }
+        }
       }
 
       // 3. Guides, Safe Margins, Panel Labels & Crop/Registration Marks
@@ -3208,28 +3422,28 @@
       const hasHBreakdown = hIntervals.length > 0 && !(hIntervals.length === 1 && Math.abs((hIntervals[0].b - hIntervals[0].a) - cutWidth) < 0.5);
       const hasVBreakdown = vIntervals.length > 0 && !(vIntervals.length === 1 && Math.abs((vIntervals[0].b - vIntervals[0].a) - cutHeight) < 0.5);
 
-      const botTier1Y = maxY + B + 16;
+      const botTier1Y = maxY + outerMargin + 16;
       const botTier2Y = hasHBreakdown ? botTier1Y + 12 : botTier1Y;
       if (hasHBreakdown) {
         for (const iv of hIntervals) {
-          pushHDim(iv.a, iv.b, maxY + B, botTier1Y, iv.label, dimFont * 0.88);
+          pushHDim(iv.a, iv.b, maxY + outerMargin, botTier1Y, iv.label, dimFont * 0.88);
         }
       }
-      pushHDim(minX, maxX, hasHBreakdown ? botTier1Y + 1.5 : maxY + B, botTier2Y, `TOTAL WIDTH: ${cutWidth.toFixed(1)} mm`, dimFont);
+      pushHDim(minX, maxX, hasHBreakdown ? botTier1Y + 1.5 : maxY + outerMargin, botTier2Y, `TOTAL WIDTH: ${cutWidth.toFixed(1)} mm`, dimFont);
 
-      const rightTier1X = maxX + B + 16;
+      const rightTier1X = maxX + outerMargin + 16;
       const rightTier2X = hasVBreakdown ? rightTier1X + 12 : rightTier1X;
       if (hasVBreakdown) {
         for (const iv of vIntervals) {
-          pushVDim(iv.a, iv.b, maxX + B, rightTier1X, iv.label, dimFont * 0.88);
+          pushVDim(iv.a, iv.b, maxX + outerMargin, rightTier1X, iv.label, dimFont * 0.88);
         }
       }
-      pushVDim(minY, maxY, hasVBreakdown ? rightTier1X + 1.5 : maxX + B, rightTier2X, `TOTAL HEIGHT: ${cutHeight.toFixed(1)} mm`, dimFont);
+      pushVDim(minY, maxY, hasVBreakdown ? rightTier1X + 1.5 : maxX + outerMargin, rightTier2X, `TOTAL HEIGHT: ${cutHeight.toFixed(1)} mm`, dimFont);
 
       // Crop & Registration Marks placed symmetrically 8 mm outside the bleed box on all 4 sides
       const regOffset = 8;
       if (cfg.options.showReg) {
-        const rx0 = minX - B, ry0 = minY - B, rx1 = maxX + B, ry1 = maxY + B;
+        const rx0 = minX - outerMargin, ry0 = minY - outerMargin, rx1 = maxX + outerMargin, ry1 = maxY + outerMargin;
         const mLen = 6, mGap = 2.5;
         const cropLines = [
           [[rx0 - mGap - mLen, ry0], [rx0 - mGap, ry0]], [[rx0, ry0 - mGap - mLen], [rx0, ry0 - mGap]],
@@ -3254,7 +3468,7 @@
       }
 
       // Top Specification Title placed cleanly above top registration mark
-      const headerY = minY - B - 16;
+      const headerY = minY - outerMargin - 16;
       layers.dimension.push({
         type: "text",
         x: (minX + maxX) / 2,
@@ -3266,7 +3480,7 @@
       });
 
       const pad = 14;
-      const viewMinX = minX - B - 12 - pad;
+      const viewMinX = minX - outerMargin - 12 - pad;
       const viewMaxX = rightTier2X + 12 + pad;
       const viewMinY = headerY - 6 - pad;
       const viewMaxY = botTier2Y + 12 + pad;
@@ -3292,6 +3506,8 @@
     function getDashArray(layerName) {
       const d = Math.max(0.5, Number(state.dashMM) || 3.0);
       if (layerName === 'crease') return `${fmt(d)}, ${fmt(d * 0.75)}`;
+      if (layerName === 'outerWrap') return '6, 3';
+      if (layerName === 'innerLining') return '2.2, 2.2';
       if (layerName === 'guides') return '4, 2, 0.8, 2';
       return null;
     }
@@ -3325,6 +3541,8 @@
       el.sideStrokeSize.textContent = `${Number(state.strokeMM).toFixed(2)} mm / ${Number(state.cal).toFixed(2)} mm`;
       el.bleedBadge.textContent = `${fmt(state.bleedMM)}mm`;
       el.dashBadge.textContent = `${fmt(state.dashMM)}mm`;
+      el.turnInBadge.textContent = `${fmt(state.wrapTurnIn)}mm`;
+      el.liningSetbackBadge.textContent = `-${fmt(state.liningSetback)}mm`;
       el.dustMmReadout.textContent = `${fmt(state.W * state.dustRatio)}mm`;
 
       // Sync color swatches
@@ -3332,6 +3550,8 @@
       el.swatchCrease.style.borderColor = state.colors.crease;
       el.swatchBleed.style.background = state.colors.bleed;
       el.swatchKeyline.style.background = state.colors.keyline;
+      el.swatchOuterWrap.style.borderColor = state.colors.outerWrap;
+      el.swatchInnerLining.style.borderColor = state.colors.innerLining;
       el.swatchGuides.style.borderColor = state.colors.guides;
       el.swatchDimension.style.background = state.colors.dimension;
 
@@ -3355,8 +3575,10 @@
       el.svg.appendChild(paperGroup);
 
       const order = [
+        { key: 'outerWrap', id: 'Outer_Wrap_Paper_TurnIn' },
         { key: 'bleed', id: 'Bleed' },
         { key: 'keyline', id: 'Keyline_Original_Box_Size' },
+        { key: 'innerLining', id: 'Inner_Lining_Sheet' },
         { key: 'guides', id: 'Guides' },
         { key: 'crease', id: 'Crease' },
         { key: 'cut', id: 'Cut' },
@@ -3428,6 +3650,8 @@
         { key: 'crease', label: 'Crease', style: 'dashed' },
         { key: 'bleed', label: `Bleed (${fmt(state.bleedMM)}mm)`, style: 'solid' },
         { key: 'keyline', label: 'Keyline (Box Size)', style: 'solid' },
+        { key: 'outerWrap', label: `Outer Wrap (+${fmt(state.wrapTurnIn)}mm)`, style: 'dashed' },
+        { key: 'innerLining', label: `Inner Lining (-${fmt(state.liningSetback)}mm)`, style: 'dotted' },
         { key: 'guides', label: 'Guides', style: 'dotted' },
         { key: 'dimension', label: 'Dimension', style: 'solid' },
       ];
@@ -3713,8 +3937,10 @@
       const sw = Math.max(0.05, Number(state.strokeMM) || 0.3);
 
       const order = [
+        { key: 'outerWrap', id: 'Outer_Wrap_Paper_TurnIn' },
         { key: 'bleed', id: 'Bleed' },
         { key: 'keyline', id: 'Keyline_Original_Box_Size' },
+        { key: 'innerLining', id: 'Inner_Lining_Sheet' },
         { key: 'guides', id: 'Guides' },
         { key: 'crease', id: 'Crease' },
         { key: 'cut', id: 'Cut' },
@@ -3768,7 +3994,7 @@
       const py = (y) => ((bounds.viewMaxY - y) * MM_TO_PT).toFixed(3);
       const escapePdf = (s) => String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 
-      const order = ['bleed', 'keyline', 'guides', 'crease', 'cut', 'dimension'];
+      const order = ['outerWrap', 'bleed', 'keyline', 'innerLining', 'guides', 'crease', 'cut', 'dimension'];
       let stream = `1 J 1 j\n`;
 
       for (const key of order) {
@@ -3778,6 +4004,8 @@
 
         stream += `q\n${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} RG\n${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} rg\n${layerSW.toFixed(3)} w\n`;
         if (key === 'crease') stream += `[${dashPt.toFixed(2)} ${(dashPt * 0.75).toFixed(2)}] 0 d\n`;
+        else if (key === 'outerWrap') stream += `[${(6 * MM_TO_PT).toFixed(2)} ${(3 * MM_TO_PT).toFixed(2)}] 0 d\n`;
+        else if (key === 'innerLining') stream += `[${(2.2 * MM_TO_PT).toFixed(2)} ${(2.2 * MM_TO_PT).toFixed(2)}] 0 d\n`;
         else if (key === 'guides') stream += `[${(4 * MM_TO_PT).toFixed(2)} ${(2 * MM_TO_PT).toFixed(2)} ${(0.8 * MM_TO_PT).toFixed(2)} ${(2 * MM_TO_PT).toFixed(2)}] 0 d\n`;
         else stream += `[] 0 d\n`;
 
@@ -3860,7 +4088,7 @@
       eps += `%%BoundingBox: 0 0 ${Math.ceil(pageW)} ${Math.ceil(pageH)}\n%%HiResBoundingBox: 0 0 ${pageW.toFixed(3)} ${pageH.toFixed(3)}\n%%EndComments\n`;
       eps += `1 setlinecap 1 setlinejoin\n`;
 
-      const order = ['bleed', 'keyline', 'guides', 'crease', 'cut', 'dimension'];
+      const order = ['outerWrap', 'bleed', 'keyline', 'innerLining', 'guides', 'crease', 'cut', 'dimension'];
       for (const key of order) {
         if (!state.layers[key]) continue;
         const [r, g, b] = hexToRgb01(state.colors[key]);
@@ -3868,6 +4096,8 @@
 
         eps += `gsave\n${r.toFixed(4)} ${g.toFixed(4)} ${b.toFixed(4)} setrgbcolor\n${layerSW.toFixed(3)} setlinewidth\n`;
         if (key === 'crease') eps += `[${dashPt.toFixed(2)} ${(dashPt * 0.75).toFixed(2)}] 0 setdash\n`;
+        else if (key === 'outerWrap') eps += `[${(6 * MM_TO_PT).toFixed(2)} ${(3 * MM_TO_PT).toFixed(2)}] 0 setdash\n`;
+        else if (key === 'innerLining') eps += `[${(2.2 * MM_TO_PT).toFixed(2)} ${(2.2 * MM_TO_PT).toFixed(2)}] 0 setdash\n`;
         else if (key === 'guides') eps += `[${(4 * MM_TO_PT).toFixed(2)} ${(2 * MM_TO_PT).toFixed(2)} ${(0.8 * MM_TO_PT).toFixed(2)} ${(2 * MM_TO_PT).toFixed(2)}] 0 setdash\n`;
         else eps += `[] 0 setdash\n`;
 
@@ -3913,6 +4143,8 @@
         { key: 'crease', name: 'CREASE', ltype: 'DASHED' },
         { key: 'bleed', name: 'BLEED', ltype: 'CONTINUOUS' },
         { key: 'keyline', name: 'KEYLINE_ORIGINAL_BOX_SIZE', ltype: 'CONTINUOUS' },
+        { key: 'outerWrap', name: 'OUTER_WRAP_PAPER_TURNIN', ltype: 'DASHED' },
+        { key: 'innerLining', name: 'INNER_LINING_SHEET', ltype: 'DASHED' },
         { key: 'guides', name: 'GUIDES', ltype: 'DASHDOT' },
         { key: 'dimension', name: 'DIMENSION', ltype: 'CONTINUOUS' },
       ];
@@ -4088,11 +4320,15 @@
       state.dustRatio = Math.max(0.3, Math.min(0.95, parseFloat(el.inputDustRatio.value) || 0.65));
       state.safeMM = Math.max(1.0, parseFloat(el.inputGuideMargin.value) || 4.0);
       state.dashMM = Math.max(0.5, parseFloat(el.inputCreaseDash.value) || 3.0);
+      state.wrapTurnIn = Math.max(5.0, parseFloat(el.inputWrapTurnIn.value) || 15.0);
+      state.liningSetback = Math.max(0.5, parseFloat(el.inputLiningSetback.value) || 2.0);
 
       state.layers.cut = el.chkCut.checked;
       state.layers.crease = el.chkCrease.checked;
       state.layers.bleed = el.chkBleed.checked;
       state.layers.keyline = el.chkKeyline.checked;
+      state.layers.outerWrap = el.chkOuterWrap.checked;
+      state.layers.innerLining = el.chkInnerLining.checked;
       state.layers.guides = el.chkGuides.checked;
       state.layers.dimension = el.chkDimension.checked;
 
@@ -4100,6 +4336,8 @@
       state.colors.crease = el.colorCrease.value;
       state.colors.bleed = el.colorBleed.value;
       state.colors.keyline = el.colorKeyline.value;
+      state.colors.outerWrap = el.colorOuterWrap.value;
+      state.colors.innerLining = el.colorInnerLining.value;
       state.colors.guides = el.colorGuides.value;
       state.colors.dimension = el.colorDimension.value;
 
@@ -4140,11 +4378,15 @@
       el.inputDustRatio.value = state.dustRatio;
       el.inputGuideMargin.value = state.safeMM;
       el.inputCreaseDash.value = state.dashMM;
+      el.inputWrapTurnIn.value = state.wrapTurnIn;
+      el.inputLiningSetback.value = state.liningSetback;
 
       el.chkCut.checked = true;
       el.chkCrease.checked = true;
       el.chkBleed.checked = true;
       el.chkKeyline.checked = true;
+      el.chkOuterWrap.checked = true;
+      el.chkInnerLining.checked = true;
       el.chkGuides.checked = true;
       el.chkDimension.checked = true;
 
@@ -4152,6 +4394,8 @@
       el.colorCrease.value = state.colors.crease;
       el.colorBleed.value = state.colors.bleed;
       el.colorKeyline.value = state.colors.keyline;
+      el.colorOuterWrap.value = state.colors.outerWrap;
+      el.colorInnerLining.value = state.colors.innerLining;
       el.colorGuides.value = state.colors.guides;
       el.colorDimension.value = state.colors.dimension;
 
@@ -4184,9 +4428,9 @@
     });
 
     [
-      el.chkCut, el.chkCrease, el.chkBleed, el.chkKeyline, el.chkGuides, el.chkDimension,
-      el.colorCut, el.colorCrease, el.colorBleed, el.colorKeyline, el.colorGuides, el.colorDimension,
-      el.inputStroke, el.inputBleed, el.inputGlue, el.inputTuck, el.inputDustRatio, el.inputGuideMargin, el.inputCreaseDash,
+      el.chkCut, el.chkCrease, el.chkBleed, el.chkKeyline, el.chkOuterWrap, el.chkInnerLining, el.chkGuides, el.chkDimension,
+      el.colorCut, el.colorCrease, el.colorBleed, el.colorKeyline, el.colorOuterWrap, el.colorInnerLining, el.colorGuides, el.colorDimension,
+      el.inputStroke, el.inputBleed, el.inputGlue, el.inputTuck, el.inputDustRatio, el.inputGuideMargin, el.inputCreaseDash, el.inputWrapTurnIn, el.inputLiningSetback,
       el.chkPanelLabels, el.chkLockSlits, el.chkRegMarks, el.chkGridRulers,
       el.chkWindow, el.inputWinW, el.inputWinH,
     ].forEach((node) => {
