@@ -94,7 +94,7 @@
     </div>
 
     <div id="accessGateCard" class="relative w-full max-w-md rounded-2xl bg-slate-900/90 border border-sky-400/25 shadow-[0_24px_70px_-12px_rgba(0,0,0,0.85)] p-6 sm:p-8 text-center space-y-6">
-      <!-- Top Accent Line -->
+      <!-- Top Gold Accent Line -->
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-36 h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-transparent"></div>
 
       <!-- Studio Emblem & Luxury Branding -->
@@ -109,8 +109,8 @@
 
         <div class="space-y-1">
           <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-400/90">Welcome to Myloggo Graphic Studio</p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Packaging &amp; Display Dieline Studio</h2>
-          <p class="text-xs text-slate-400">Precision 1:1 MM Structural CAD &amp; Large-Format Prepress Suite</p>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Packaging Dieline Studio Pro</h2>
+          <p class="text-xs text-slate-400">Precision 1:1 MM Structural CAD &amp; Prepress Suite</p>
         </div>
       </div>
 
@@ -198,7 +198,7 @@
         </div>
         <div class="truncate">
           <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight truncate">Dieline Studio Pro</h1>
-          <p id="headerSubtitle" class="text-[11px] text-slate-400 hidden sm:block leading-tight">Packaging, Flags, Exhibition &amp; Fabric CAD • 1:1 MM Vector</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block leading-tight">40 Commercial Templates • ECMA / FEFCO • 1:1 MM Vector CAD</p>
         </div>
       </div>
     </div>
@@ -219,7 +219,7 @@
       <div class="w-px h-4 bg-slate-700"></div>
       <div class="flex items-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-        <span class="text-slate-400">Media / Press:</span>
+        <span class="text-slate-400">Press Sheet:</span>
         <span id="topPressSheet" class="font-mono font-semibold text-violet-300">A3</span>
       </div>
     </div>
@@ -287,14 +287,14 @@
     >
       <div class="flex-1 overflow-y-auto custom-scroll p-3.5 space-y-4">
 
-        <!-- SECTION 1: TEMPLATE LIBRARY (PACKAGING + FLAGS + EXHIBITION + COUNTRY FLAGS) -->
+        <!-- SECTION 1: BOX TEMPLATE LIBRARY (40 TEMPLATES + SEARCH + 7 CATEGORY TABS) -->
         <section class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h2 id="templateLibraryTitle" class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
               <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
-              Templates Library
+              Box Templates (40)
             </h2>
             <span id="activeTemplateCode" class="text-[10px] font-mono bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded-md">ECMA A6020</span>
           </div>
@@ -307,26 +307,26 @@
             <input
               id="templateSearch"
               type="text"
-              placeholder="Search Box, Feather Flag, Gazebo, Arch Gate, Country..."
+              placeholder="Filter 40 templates (ECMA, FEFCO, McDonald's, Bag)..."
               class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
           <!-- Category Filter Pills -->
-          <div id="categoryTabs" class="flex flex-wrap gap-1 max-h-24 overflow-y-auto custom-scroll pr-0.5"></div>
+          <div id="categoryTabs" class="flex flex-wrap gap-1"></div>
 
           <!-- Scrollable Template Cards List -->
-          <div id="templateGrid" class="max-h-56 overflow-y-auto custom-scroll grid grid-cols-1 gap-1.5 pr-1"></div>
+          <div id="templateGrid" class="max-h-52 overflow-y-auto custom-scroll grid grid-cols-1 gap-1.5 pr-1"></div>
         </section>
 
-        <!-- SECTION 2: DIMENSIONS & MATERIAL CALIPER -->
+        <!-- SECTION 2: BOX DIMENSIONS & MATERIAL CALIPER -->
         <section class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
               <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
               </svg>
-              Structural Measurements
+              Box Measurements
             </h2>
             <span id="sidePressSheetBadge" class="text-[10px] font-mono bg-violet-950/80 text-violet-300 px-2 py-0.5 rounded-md border border-violet-700/60">Fit: A3</span>
           </div>
@@ -336,7 +336,7 @@
             <div>
               <label for="inputLength" class="block text-[11px] font-medium text-slate-300 mb-1">Length (L)</label>
               <div class="relative">
-                <input id="inputLength" type="number" min="10" max="25000" step="1" value="80"
+                <input id="inputLength" type="number" min="10" max="2000" step="1" value="80"
                   class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-6 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
               </div>
@@ -344,7 +344,7 @@
             <div>
               <label for="inputWidth" class="block text-[11px] font-medium text-slate-300 mb-1">Width (W)</label>
               <div class="relative">
-                <input id="inputWidth" type="number" min="10" max="25000" step="1" value="50"
+                <input id="inputWidth" type="number" min="10" max="2000" step="1" value="50"
                   class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-6 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
               </div>
@@ -352,7 +352,7 @@
             <div>
               <label for="inputHeight" class="block text-[11px] font-medium text-slate-300 mb-1">Height (H)</label>
               <div class="relative">
-                <input id="inputHeight" type="number" min="10" max="25000" step="1" value="140"
+                <input id="inputHeight" type="number" min="10" max="2000" step="1" value="140"
                   class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-6 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
               </div>
@@ -362,11 +362,11 @@
           <!-- Material Thickness / Caliper -->
           <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-700/50">
             <div>
-              <label for="inputCaliper" class="block text-[11px] font-medium text-slate-300">Material Caliper / Hem</label>
-              <span class="text-[10px] text-slate-400">Board thickness or pole pocket allowance</span>
+              <label for="inputCaliper" class="block text-[11px] font-medium text-slate-300">Material Caliper (Thickness)</label>
+              <span class="text-[10px] text-slate-400">Adjusts slot &amp; lid tolerances</span>
             </div>
             <div class="relative w-24 shrink-0">
-              <input id="inputCaliper" type="number" min="0.1" max="50" step="0.05" value="0.4"
+              <input id="inputCaliper" type="number" min="0.1" max="10" step="0.05" value="0.4"
                 class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
             </div>
@@ -392,8 +392,8 @@
             <label class="flex items-center gap-2.5 cursor-pointer flex-1">
               <input id="chkCut" type="checkbox" checked class="w-4 h-4 rounded accent-rose-600 cursor-pointer" />
               <div>
-                <div class="text-xs font-semibold text-slate-100 leading-tight">Cut (Die-Cut / Trim)</div>
-                <div class="text-[10px] text-slate-400">Solid outer trim, slots &amp; cutouts</div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">Cut (Die-Cut)</div>
+                <div class="text-[10px] text-slate-400">Solid perimeter, slots &amp; cutouts</div>
               </div>
             </label>
             <div class="flex items-center gap-2">
@@ -408,9 +408,9 @@
               <input id="chkCrease" type="checkbox" checked class="w-4 h-4 rounded accent-blue-600 cursor-pointer" />
               <div>
                 <div class="text-xs font-semibold text-slate-100 leading-tight">
-                  Crease / Stitch Line <span id="dashBadge" class="font-mono text-[10px] text-blue-400 ml-1">3.0mm</span>
+                  Crease (Fold) <span id="dashBadge" class="font-mono text-[10px] text-blue-400 ml-1">3.0mm</span>
                 </div>
-                <div class="text-[10px] text-slate-400">Fold, hem stitch &amp; graphic division lines</div>
+                <div class="text-[10px] text-slate-400">Dashed fold &amp; score lines</div>
               </div>
             </label>
             <div class="flex items-center gap-2">
@@ -436,12 +436,12 @@
             </div>
           </div>
 
-          <!-- Keyline (Original Box / Visual Size) -->
+          <!-- Keyline (Original Box Size) -->
           <div class="flex items-center justify-between bg-slate-900/75 hover:bg-slate-900 border border-violet-500/30 rounded-lg px-2.5 py-1.5 transition">
             <label class="flex items-center gap-2.5 cursor-pointer flex-1">
               <input id="chkKeyline" type="checkbox" checked class="w-4 h-4 rounded accent-violet-500 cursor-pointer" />
               <div>
-                <div class="text-xs font-semibold text-slate-100 leading-tight">Keyline (Finished Size)</div>
+                <div class="text-xs font-semibold text-slate-100 leading-tight">Keyline (Original Box Size)</div>
                 <div class="text-[10px] text-slate-400">Exact 1:1 panel artwork keylines</div>
               </div>
             </label>
@@ -507,7 +507,7 @@
               <div>
                 <label for="inputStroke" class="block text-[11px] font-medium text-slate-300 mb-1">Stroke Width</label>
                 <div class="relative">
-                  <input id="inputStroke" type="number" min="0.05" max="5.0" step="0.05" value="0.3"
+                  <input id="inputStroke" type="number" min="0.05" max="2.0" step="0.05" value="0.3"
                     class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
                 </div>
@@ -515,7 +515,7 @@
               <div>
                 <label for="inputBleed" class="block text-[11px] font-medium text-slate-300 mb-1">Bleed Offset</label>
                 <div class="relative">
-                  <input id="inputBleed" type="number" min="0" max="100" step="0.5" value="2.5"
+                  <input id="inputBleed" type="number" min="0" max="20" step="0.5" value="2.5"
                     class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                   <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
                 </div>
@@ -525,17 +525,17 @@
             <!-- Glue & Tuck -->
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="inputGlue" class="block text-[11px] font-medium text-slate-300 mb-1">Glue / Pocket W</label>
+                <label for="inputGlue" class="block text-[11px] font-medium text-slate-300 mb-1">Glue Flap Width</label>
                 <div class="relative">
-                  <input id="inputGlue" type="number" min="5" max="200" step="1" value="15"
+                  <input id="inputGlue" type="number" min="5" max="60" step="1" value="15"
                     class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
                 </div>
               </div>
               <div>
-                <label for="inputTuck" class="block text-[11px] font-medium text-slate-300 mb-1">Tuck / Valance H</label>
+                <label for="inputTuck" class="block text-[11px] font-medium text-slate-300 mb-1">Tuck Flap Height</label>
                 <div class="relative">
-                  <input id="inputTuck" type="number" min="6" max="500" step="1" value="16"
+                  <input id="inputTuck" type="number" min="6" max="60" step="1" value="16"
                     class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
                 </div>
@@ -556,7 +556,7 @@
               <div>
                 <label for="inputGuideMargin" class="block text-[11px] font-medium text-slate-300 mb-1">Safe Margin</label>
                 <div class="relative">
-                  <input id="inputGuideMargin" type="number" min="1" max="100" step="0.5" value="4.0"
+                  <input id="inputGuideMargin" type="number" min="1" max="15" step="0.5" value="4.0"
                     class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
                   <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
                 </div>
@@ -568,7 +568,7 @@
               <div>
                 <label for="inputCreaseDash" class="block text-[11px] font-medium text-slate-300 mb-1">Crease Dash</label>
                 <div class="relative">
-                  <input id="inputCreaseDash" type="number" min="0.5" max="50" step="0.5" value="3.0"
+                  <input id="inputCreaseDash" type="number" min="0.5" max="12" step="0.5" value="3.0"
                     class="w-full bg-slate-900 border border-slate-700 rounded-lg pl-2 pr-7 py-1.5 text-xs font-mono text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
                   <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-mono text-slate-500">mm</span>
                 </div>
@@ -585,11 +585,11 @@
             <div class="pt-2 space-y-2 border-t border-slate-700/50">
               <label class="flex items-center gap-2 cursor-pointer">
                 <input id="chkPanelLabels" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-500 cursor-pointer" />
-                <span class="text-xs text-slate-300">Panel Labels (Front, Back, Side, Roof, Flag)</span>
+                <span class="text-xs text-slate-300">Panel Labels (Front, Back, Side, Top Flap)</span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer">
                 <input id="chkLockSlits" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
-                <span class="text-xs text-slate-300">Lock Slits, Grommets &amp; Pole Pockets</span>
+                <span class="text-xs text-slate-300">Lock Slits &amp; Thumb Notch</span>
               </label>
               <label class="flex items-center gap-2 cursor-pointer">
                 <input id="chkRegMarks" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-cyan-500 cursor-pointer" />
@@ -600,7 +600,7 @@
               <div class="pt-1.5 border-t border-slate-700/40 space-y-2">
                 <label class="flex items-center gap-2 cursor-pointer">
                   <input id="chkWindow" type="checkbox" class="w-3.5 h-3.5 rounded accent-rose-500 cursor-pointer" />
-                  <span class="text-xs font-medium text-slate-200">Die-Cut Window / Arch Cutout</span>
+                  <span class="text-xs font-medium text-slate-200">Die-Cut Window</span>
                 </label>
                 <div id="windowControls" class="hidden grid grid-cols-2 gap-2 pl-5">
                   <div>
@@ -646,7 +646,7 @@
             <span id="sideBleedSize" class="font-mono text-emerald-400 font-medium">280.0 × 281.0 mm</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-400">Est. Media / Press:</span>
+            <span class="text-slate-400">Est. Press Sheet:</span>
             <span id="sidePressSheet" class="font-mono text-violet-300 font-medium">A3</span>
           </div>
           <div class="flex justify-between">
@@ -750,223 +750,20 @@
   <script>
     /**
      * =========================================================================
-     * DIELINE STUDIO PRO — COMMERCIAL PACKAGING, ADVERTISING FLAGS, EXHIBITION,
-     * FABRIC STANDS, GAZEBO, ARCH GATE & ALL COUNTRY FLAGS CAD ENGINE
+     * DIELINE Studio PRO — 40-TEMPLATE COMMERCIAL CAD ENGINE & EXPORTER
      * =========================================================================
+     * Ported & enhanced from Myloggo_Dline (Adobe Illustrator JSX):
+     *  - All 39 ECMA / FEFCO / Retail commercial templates across 7 categories
+     *  - Dedicated "Keyline (Original Box Size)" layer for 1:1 panel artwork
+     *  - Crop & Registration marks + safe margins + panel labels
+     *  - Automatic Press-Sheet Fit Estimator (A4, A3, 13x19", B2, B1)
+     *  - True 1:1 mm Vector SVG, PDF, EPS & AutoCAD DXF export with named layers
      */
 
     // =========================================================================
-    // 1. ALL COUNTRY FLAGS DATABASE (195 SOVEREIGN NATIONS + UN / EU)
+    // 1. COMMERCIAL PACKAGING TEMPLATE LIBRARY (40 TEMPLATES, 7 CATEGORIES)
     // =========================================================================
-    const COUNTRY_FLAGS_DATA = [
-      { code: "AF", name: "Afghanistan", ratio: 1.5, pattern: "vtri", extra: "Emblem" },
-      { code: "AL", name: "Albania", ratio: 1.4, pattern: "solid", extra: "Double-Headed Eagle" },
-      { code: "DZ", name: "Algeria", ratio: 1.5, pattern: "half_v", extra: "Crescent & Star" },
-      { code: "AD", name: "Andorra", ratio: 1.43, pattern: "vtri", extra: "Coat of Arms" },
-      { code: "AO", name: "Angola", ratio: 1.5, pattern: "half_h", extra: "Machete & Gear" },
-      { code: "AG", name: "Antigua and Barbuda", ratio: 1.5, pattern: "v_wedge", extra: "Rising Sun" },
-      { code: "AR", name: "Argentina", ratio: 1.6, pattern: "htri", extra: "Sun of May" },
-      { code: "AM", name: "Armenia", ratio: 2.0, pattern: "htri", extra: "" },
-      { code: "AU", name: "Australia", ratio: 2.0, pattern: "canton_stars", extra: "Union Jack + 6 Stars" },
-      { code: "AT", name: "Austria", ratio: 1.5, pattern: "htri", extra: "" },
-      { code: "AZ", name: "Azerbaijan", ratio: 2.0, pattern: "htri", extra: "Crescent & 8-Point Star" },
-      { code: "BS", name: "Bahamas", ratio: 2.0, pattern: "hoist_tri", extra: "Hoist Triangle + 3 Stripes" },
-      { code: "BH", name: "Bahrain", ratio: 1.67, pattern: "serrated", extra: "5-Point Serrated Hoist" },
-      { code: "BD", name: "Bangladesh", ratio: 1.67, pattern: "disc", extra: "Offset Red Disc" },
-      { code: "BB", name: "Barbados", ratio: 1.5, pattern: "vtri", extra: "Trident Head" },
-      { code: "BY", name: "Belarus", ratio: 2.0, pattern: "hoist_band", extra: "Ornamental Hoist Band" },
-      { code: "BE", name: "Belgium", ratio: 1.15, pattern: "vtri", extra: "13:15 Ratio" },
-      { code: "BZ", name: "Belize", ratio: 1.67, pattern: "border_h", extra: "Top/Bottom Red Stripes + Seal" },
-      { code: "BJ", name: "Benin", ratio: 1.5, pattern: "hoist_split", extra: "Hoist Band + 2 Horizontal" },
-      { code: "BT", name: "Bhutan", ratio: 1.5, pattern: "diag", extra: "Druk Thunder Dragon" },
-      { code: "BO", name: "Bolivia", ratio: 1.47, pattern: "htri", extra: "Coat of Arms" },
-      { code: "BA", name: "Bosnia and Herzegovina", ratio: 2.0, pattern: "diag_stars", extra: "Triangle + Diagonal Stars" },
-      { code: "BW", name: "Botswana", ratio: 1.5, pattern: "fimbriated_h", extra: "Center Fimbriated Band" },
-      { code: "BR", name: "Brazil", ratio: 1.43, pattern: "lozenge", extra: "Diamond Lozenge + Globe" },
-      { code: "BN", name: "Brunei", ratio: 2.0, pattern: "diag_band", extra: "Diagonal Bands + Crest" },
-      { code: "BG", name: "Bulgaria", ratio: 1.67, pattern: "htri", extra: "" },
-      { code: "BF", name: "Burkina Faso", ratio: 1.5, pattern: "half_h", extra: "Center 5-Point Star" },
-      { code: "BI", name: "Burundi", ratio: 1.67, pattern: "saltire", extra: "Saltire Cross + 3 Stars" },
-      { code: "CV", name: "Cabo Verde", ratio: 1.7, pattern: "stripes_ring", extra: "5 Stripes + 10 Stars Ring" },
-      { code: "KH", name: "Cambodia", ratio: 1.56, pattern: "spanish_fess", extra: "Angkor Wat Temple" },
-      { code: "CM", name: "Cameroon", ratio: 1.5, pattern: "vtri", extra: "Center Star" },
-      { code: "CA", name: "Canada", ratio: 2.0, pattern: "canadian_pale", extra: "1:2:1 Pale + Maple Leaf" },
-      { code: "CF", name: "Central African Republic", ratio: 1.5, pattern: "four_vpale", extra: "4 Stripes + Vertical Center" },
-      { code: "TD", name: "Chad", ratio: 1.5, pattern: "vtri", extra: "" },
-      { code: "CL", name: "Chile", ratio: 1.5, pattern: "canton_half", extra: "Square Canton + Lone Star" },
-      { code: "CN", name: "China", ratio: 1.5, pattern: "canton_stars", extra: "5 Canton Stars" },
-      { code: "CO", name: "Colombia", ratio: 1.5, pattern: "colombia_h", extra: "2:1:1 Horizontal" },
-      { code: "KM", name: "Comoros", ratio: 1.67, pattern: "hoist_tri4", extra: "Chevron + 4 Stripes" },
-      { code: "CG", name: "Congo (Republic)", ratio: 1.5, pattern: "diag_band", extra: "Diagonal Band" },
-      { code: "CD", name: "Congo (DRC)", ratio: 1.33, pattern: "diag_band", extra: "Canton Star + Diagonal" },
-      { code: "CR", name: "Costa Rica", ratio: 1.67, pattern: "five_h", extra: "1:1:2:1:1 Five Stripes" },
-      { code: "CI", name: "Côte d'Ivoire", ratio: 1.5, pattern: "vtri", extra: "" },
-      { code: "HR", name: "Croatia", ratio: 2.0, pattern: "htri", extra: "Chequy Shield + Crown" },
-      { code: "CU", name: "Cuba", ratio: 2.0, pattern: "hoist_tri5", extra: "5 Stripes + Hoist Triangle" },
-      { code: "CY", name: "Cyprus", ratio: 1.5, pattern: "solid", extra: "Island Silhouette + Olive Branches" },
-      { code: "CZ", name: "Czechia", ratio: 1.5, pattern: "hoist_tri2", extra: "Hoist Triangle + 2 Stripes" },
-      { code: "DK", name: "Denmark", ratio: 1.32, pattern: "nordic", extra: "Dannebrog Nordic Cross" },
-      { code: "DJ", name: "Djibouti", ratio: 1.5, pattern: "hoist_tri2", extra: "Hoist Triangle + Star" },
-      { code: "DM", name: "Dominica", ratio: 2.0, pattern: "cross_disc", extra: "Triple Cross + Sisserou Disc" },
-      { code: "DO", name: "Dominican Republic", ratio: 1.5, pattern: "quartered", extra: "White Cross + Quartered" },
-      { code: "EC", name: "Ecuador", ratio: 1.5, pattern: "colombia_h", extra: "2:1:1 + Coat of Arms" },
-      { code: "EG", name: "Egypt", ratio: 1.5, pattern: "htri", extra: "Eagle of Saladin" },
-      { code: "SV", name: "El Salvador", ratio: 1.77, pattern: "htri", extra: "Coat of Arms" },
-      { code: "GQ", name: "Equatorial Guinea", ratio: 1.5, pattern: "hoist_tri", extra: "Hoist Triangle + Silk Cotton Tree" },
-      { code: "ER", name: "Eritrea", ratio: 2.0, pattern: "wedge_full", extra: "Full-Length Isosceles Triangle" },
-      { code: "EE", name: "Estonia", ratio: 1.57, pattern: "htri", extra: "" },
-      { code: "SZ", name: "Eswatini", ratio: 1.5, pattern: "five_h", extra: "Nguni Shield & Spears" },
-      { code: "ET", name: "Ethiopia", ratio: 2.0, pattern: "htri", extra: "Pentagram Disc" },
-      { code: "FJ", name: "Fiji", ratio: 2.0, pattern: "canton_shield", extra: "Union Jack + Fijian Shield" },
-      { code: "FI", name: "Finland", ratio: 1.64, pattern: "nordic", extra: "Nordic Cross" },
-      { code: "FR", name: "France", ratio: 1.5, pattern: "vtri", extra: "Tricolore" },
-      { code: "GA", name: "Gabon", ratio: 1.33, pattern: "htri", extra: "" },
-      { code: "GM", name: "Gambia", ratio: 1.5, pattern: "fimbriated_h", extra: "Fimbriated Center Band" },
-      { code: "GE", name: "Georgia", ratio: 1.5, pattern: "five_cross", extra: "St. George Cross + 4 Bolnisi" },
-      { code: "DE", name: "Germany", ratio: 1.67, pattern: "htri", extra: "Bundesflagge" },
-      { code: "GH", name: "Ghana", ratio: 1.5, pattern: "htri", extra: "Black Star" },
-      { code: "GR", name: "Greece", ratio: 1.5, pattern: "canton_stripes", extra: "Cross Canton + 9 Stripes" },
-      { code: "GD", name: "Grenada", ratio: 1.67, pattern: "border_saltire", extra: "Bordered Saltire + 7 Stars" },
-      { code: "GT", name: "Guatemala", ratio: 1.6, pattern: "vtri", extra: "Quetzal Coat of Arms" },
-      { code: "GN", name: "Guinea", ratio: 1.5, pattern: "vtri", extra: "" },
-      { code: "GW", name: "Guinea-Bissau", ratio: 2.0, pattern: "hoist_split", extra: "Hoist Band + Black Star" },
-      { code: "GY", name: "Guyana", ratio: 1.67, pattern: "golden_arrow", extra: "Double Arrowhead" },
-      { code: "HT", name: "Haiti", ratio: 1.67, pattern: "half_h", extra: "Center Coat of Arms" },
-      { code: "HN", name: "Honduras", ratio: 2.0, pattern: "htri", extra: "5 Stars Quincunx" },
-      { code: "HU", name: "Hungary", ratio: 2.0, pattern: "htri", extra: "" },
-      { code: "IS", name: "Iceland", ratio: 1.39, pattern: "nordic_fimb", extra: "Fimbriated Nordic Cross" },
-      { code: "IN", name: "India", ratio: 1.5, pattern: "htri", extra: "24-Spoke Ashoka Chakra" },
-      { code: "ID", name: "Indonesia", ratio: 1.5, pattern: "half_h", extra: "Sang Saka Merah Putih" },
-      { code: "IR", name: "Iran", ratio: 1.75, pattern: "htri", extra: "Kufic Script + Emblem" },
-      { code: "IQ", name: "Iraq", ratio: 1.5, pattern: "htri", extra: "Takbir Script" },
-      { code: "IE", name: "Ireland", ratio: 2.0, pattern: "vtri", extra: "" },
-      { code: "IL", name: "Israel", ratio: 1.375, pattern: "tallit", extra: "2 Stripes + Star of David" },
-      { code: "IT", name: "Italy", ratio: 1.5, pattern: "vtri", extra: "Il Tricolore" },
-      { code: "JM", name: "Jamaica", ratio: 2.0, pattern: "saltire", extra: "Gold Saltire Cross" },
-      { code: "JP", name: "Japan", ratio: 1.5, pattern: "disc", extra: "Nisshōki Sun Disc" },
-      { code: "JO", name: "Jordan", ratio: 2.0, pattern: "hoist_tri", extra: "Chevron + 7-Point Star" },
-      { code: "KZ", name: "Kazakhstan", ratio: 2.0, pattern: "hoist_band", extra: "Ornament + Sun & Steppe Eagle" },
-      { code: "KE", name: "Kenya", ratio: 1.5, pattern: "fimbriated_h", extra: "Maasai Shield & Spears" },
-      { code: "KI", name: "Kiribati", ratio: 2.0, pattern: "wave_sun", extra: "Wavy Sea Stripes + Frigatebird" },
-      { code: "KP", name: "North Korea", ratio: 2.0, pattern: "five_h", extra: "Offset Disc & Star" },
-      { code: "KR", name: "South Korea", ratio: 1.5, pattern: "taegeuk", extra: "Taegeuk + 4 Trigrams" },
-      { code: "KW", name: "Kuwait", ratio: 2.0, pattern: "trapezoid", extra: "Hoist Trapezoid + 3 Stripes" },
-      { code: "KG", name: "Kyrgyzstan", ratio: 1.67, pattern: "disc", extra: "40-Ray Sun + Tunduk" },
-      { code: "LA", name: "Laos", ratio: 1.5, pattern: "spanish_fess", extra: "1:2:1 + Full Moon Disc" },
-      { code: "LV", name: "Latvia", ratio: 2.0, pattern: "latvian_fess", extra: "2:1:2 Crimson/White" },
-      { code: "LB", name: "Lebanon", ratio: 1.5, pattern: "spanish_fess", extra: "1:2:1 + Cedar Tree" },
-      { code: "LS", name: "Lesotho", ratio: 1.5, pattern: "htri", extra: "Mokorotlo Hat" },
-      { code: "LR", name: "Liberia", ratio: 1.9, pattern: "canton_stripes", extra: "Lone Star Canton + 11 Stripes" },
-      { code: "LY", name: "Libya", ratio: 2.0, pattern: "spanish_fess", extra: "1:2:1 + Crescent & Star" },
-      { code: "LI", name: "Liechtenstein", ratio: 1.67, pattern: "half_h", extra: "Princely Crown" },
-      { code: "LT", name: "Lithuania", ratio: 1.67, pattern: "htri", extra: "" },
-      { code: "LU", name: "Luxembourg", ratio: 1.67, pattern: "htri", extra: "" },
-      { code: "MG", name: "Madagascar", ratio: 1.5, pattern: "hoist_split", extra: "White Hoist + 2 Horizontal" },
-      { code: "MW", name: "Malawi", ratio: 1.5, pattern: "htri", extra: "Rising Red Sun" },
-      { code: "MY", name: "Malaysia", ratio: 2.0, pattern: "canton_stripes", extra: "Crescent & 14-Pt Star + 14 Stripes" },
-      { code: "MV", name: "Maldives", ratio: 1.5, pattern: "border_rect", extra: "Red Border + Green Panel + Crescent" },
-      { code: "ML", name: "Mali", ratio: 1.5, pattern: "vtri", extra: "" },
-      { code: "MT", name: "Malta", ratio: 1.5, pattern: "half_v", extra: "George Cross" },
-      { code: "MH", name: "Marshall Islands", ratio: 1.9, pattern: "diag_rays", extra: "24-Point Star + Expanding Rays" },
-      { code: "MR", name: "Mauritania", ratio: 1.5, pattern: "border_h", extra: "Top/Bottom Red Bands + Crescent" },
-      { code: "MU", name: "Mauritius", ratio: 1.5, pattern: "four_h", extra: "4 Equal Horizontal Bands" },
-      { code: "MX", name: "Mexico", ratio: 1.75, pattern: "vtri", extra: "Eagle & Serpent Coat of Arms" },
-      { code: "FM", name: "Micronesia", ratio: 1.9, pattern: "solid", extra: "4 Stars Diamond" },
-      { code: "MD", name: "Moldova", ratio: 2.0, pattern: "vtri", extra: "Coat of Arms" },
-      { code: "MC", name: "Monaco", ratio: 1.25, pattern: "half_h", extra: "4:5 Ratio" },
-      { code: "MN", name: "Mongolia", ratio: 2.0, pattern: "vtri", extra: "Soyombo Symbol" },
-      { code: "ME", name: "Montenegro", ratio: 2.0, pattern: "border_rect", extra: "Gold Border + Double Eagle" },
-      { code: "MA", name: "Morocco", ratio: 1.5, pattern: "solid", extra: "Green Pentagram" },
-      { code: "MZ", name: "Mozambique", ratio: 1.5, pattern: "hoist_tri", extra: "Star, Book & Hoe Emblem" },
-      { code: "MM", name: "Myanmar", ratio: 1.5, pattern: "htri", extra: "Large White 5-Point Star" },
-      { code: "NA", name: "Namibia", ratio: 1.5, pattern: "diag_band", extra: "12-Ray Sun + Diagonal Band" },
-      { code: "NR", name: "Nauru", ratio: 2.0, pattern: "fimbriated_h", extra: "Equator Line + 12-Point Star" },
-      { code: "NP", name: "Nepal", ratio: 0.82, pattern: "nepal_pennant", extra: "Double Stacked Pennant" },
-      { code: "NL", name: "Netherlands", ratio: 1.5, pattern: "htri", extra: "" },
-      { code: "NZ", name: "New Zealand", ratio: 2.0, pattern: "canton_stars", extra: "Union Jack + Southern Cross" },
-      { code: "NI", name: "Nicaragua", ratio: 1.67, pattern: "htri", extra: "Triangle Coat of Arms" },
-      { code: "NE", name: "Niger", ratio: 1.17, pattern: "htri", extra: "Orange Sun Disc (6:7 Ratio)" },
-      { code: "NG", name: "Nigeria", ratio: 2.0, pattern: "vtri", extra: "" },
-      { code: "MK", name: "North Macedonia", ratio: 2.0, pattern: "sunburst", extra: "8-Ray Rising Sun" },
-      { code: "NO", name: "Norway", ratio: 1.375, pattern: "nordic_fimb", extra: "Fimbriated Nordic Cross" },
-      { code: "OM", name: "Oman", ratio: 2.0, pattern: "hoist_split", extra: "National Emblem" },
-      { code: "PK", name: "Pakistan", ratio: 1.5, pattern: "hoist_band", extra: "1:3 White Hoist + Crescent & Star" },
-      { code: "PW", name: "Palau", ratio: 1.6, pattern: "disc", extra: "Offset Full Moon Disc" },
-      { code: "PS", name: "Palestine", ratio: 2.0, pattern: "hoist_tri", extra: "Hoist Triangle + 3 Stripes" },
-      { code: "PA", name: "Panama", ratio: 1.5, pattern: "quartered", extra: "4 Quarters + 2 Stars" },
-      { code: "PG", name: "Papua New Guinea", ratio: 1.33, pattern: "diag", extra: "Bird of Paradise + Southern Cross" },
-      { code: "PY", name: "Paraguay", ratio: 1.82, pattern: "htri", extra: "Obverse / Reverse Seal" },
-      { code: "PE", name: "Peru", ratio: 1.5, pattern: "vtri", extra: "" },
-      { code: "PH", name: "Philippines", ratio: 2.0, pattern: "hoist_tri2", extra: "8-Ray Sun + 3 Stars" },
-      { code: "PL", name: "Poland", ratio: 1.6, pattern: "half_h", extra: "5:8 Ratio" },
-      { code: "PT", name: "Portugal", ratio: 1.5, pattern: "hoist_band", extra: "2:3 Split + Armillary Sphere" },
-      { code: "QA", name: "Qatar", ratio: 2.55, pattern: "serrated", extra: "9-Point Serrated Hoist (11:28)" },
-      { code: "RO", name: "Romania", ratio: 1.5, pattern: "vtri", extra: "" },
-      { code: "RU", name: "Russia", ratio: 1.5, pattern: "htri", extra: "" },
-      { code: "RW", name: "Rwanda", ratio: 1.5, pattern: "colombia_h", extra: "2:1:1 + 24-Ray Sun" },
-      { code: "KN", name: "Saint Kitts and Nevis", ratio: 1.5, pattern: "diag_band", extra: "Diagonal Band + 2 Stars" },
-      { code: "LC", name: "Saint Lucia", ratio: 2.0, pattern: "solid", extra: "Pitons Double Triangle" },
-      { code: "VC", name: "Saint Vincent and the Grenadines", ratio: 1.5, pattern: "canadian_pale", extra: "1:2:1 Pale + 3 Diamonds" },
-      { code: "WS", name: "Samoa", ratio: 2.0, pattern: "canton_stars", extra: "Southern Cross Canton" },
-      { code: "SM", name: "San Marino", ratio: 1.33, pattern: "half_h", extra: "Three Towers Coat of Arms" },
-      { code: "ST", name: "São Tomé and Príncipe", ratio: 2.0, pattern: "hoist_tri", extra: "Spanish Fess + 2 Black Stars" },
-      { code: "SA", name: "Saudi Arabia", ratio: 1.5, pattern: "solid", extra: "Shahada Calligraphy & Sword" },
-      { code: "SN", name: "Senegal", ratio: 1.5, pattern: "vtri", extra: "Green Center Star" },
-      { code: "RS", name: "Serbia", ratio: 1.5, pattern: "htri", extra: "Offset Coat of Arms" },
-      { code: "SC", name: "Seychelles", ratio: 2.0, pattern: "sunburst", extra: "5 Radiating Oblique Bands" },
-      { code: "SL", name: "Sierra Leone", ratio: 1.5, pattern: "htri", extra: "" },
-      { code: "SG", name: "Singapore", ratio: 1.5, pattern: "half_h", extra: "Crescent & 5 Stars" },
-      { code: "SK", name: "Slovakia", ratio: 1.5, pattern: "htri", extra: "Offset Double Cross Shield" },
-      { code: "SI", name: "Slovenia", ratio: 2.0, pattern: "htri", extra: "Triglav Shield" },
-      { code: "SB", name: "Solomon Islands", ratio: 2.0, pattern: "diag_band", extra: "5 Canton Stars + Diagonal" },
-      { code: "SO", name: "Somalia", ratio: 1.5, pattern: "solid", extra: "White Star of Unity" },
-      { code: "ZA", name: "South Africa", ratio: 1.5, pattern: "pall", extra: "Y-Shaped Pall + 6 Colors" },
-      { code: "SS", name: "South Sudan", ratio: 2.0, pattern: "hoist_tri", extra: "Fimbriated Stripes + Star" },
-      { code: "ES", name: "Spain", ratio: 1.5, pattern: "spanish_fess", extra: "1:2:1 + Pillars of Hercules" },
-      { code: "LK", name: "Sri Lanka", ratio: 2.0, pattern: "border_rect", extra: "2 Hoist Stripes + Golden Lion" },
-      { code: "SD", name: "Sudan", ratio: 2.0, pattern: "hoist_tri", extra: "Hoist Triangle + 3 Stripes" },
-      { code: "SR", name: "Suriname", ratio: 1.5, pattern: "five_h", extra: "Center Gold Star" },
-      { code: "SE", name: "Sweden", ratio: 1.6, pattern: "nordic", extra: "Nordic Cross" },
-      { code: "CH", name: "Switzerland", ratio: 1.0, pattern: "swiss_cross", extra: "1:1 Square + Couped Cross" },
-      { code: "SY", name: "Syria", ratio: 1.5, pattern: "htri", extra: "2 Green Stars" },
-      { code: "TJ", name: "Tajikistan", ratio: 2.0, pattern: "spanish_fess", extra: "2:3:2 + Crown & 7 Stars" },
-      { code: "TZ", name: "Tanzania", ratio: 1.5, pattern: "diag_band", extra: "Fimbriated Diagonal Band" },
-      { code: "TH", name: "Thailand", ratio: 1.5, pattern: "five_h", extra: "1:1:2:1:1 Trairanga" },
-      { code: "TL", name: "Timor-Leste", ratio: 2.0, pattern: "hoist_tri_double", extra: "Double Hoist Triangles + Star" },
-      { code: "TG", name: "Togo", ratio: 1.618, pattern: "canton_stripes", extra: "Golden Ratio + 5 Stripes" },
-      { code: "TO", name: "Tonga", ratio: 2.0, pattern: "canton_shield", extra: "Couped Cross Canton" },
-      { code: "TT", name: "Trinidad and Tobago", ratio: 1.67, pattern: "diag_band", extra: "Fimbriated Diagonal Band" },
-      { code: "TN", name: "Tunisia", ratio: 1.5, pattern: "disc", extra: "Center Disc + Crescent & Star" },
-      { code: "TR", name: "Türkiye", ratio: 1.5, pattern: "solid", extra: "Ay Yıldız Crescent & Star" },
-      { code: "TM", name: "Turkmenistan", ratio: 1.5, pattern: "hoist_band", extra: "5 Carpet Guls + Crescent" },
-      { code: "TV", name: "Tuvalu", ratio: 2.0, pattern: "canton_stars", extra: "Union Jack + 9 Island Stars" },
-      { code: "UG", name: "Uganda", ratio: 1.5, pattern: "six_h", extra: "6 Stripes + Grey Crowned Crane" },
-      { code: "UA", name: "Ukraine", ratio: 1.5, pattern: "half_h", extra: "" },
-      { code: "AE", name: "United Arab Emirates", ratio: 2.0, pattern: "hoist_split", extra: "1:3 Vertical Hoist + 3 Horizontal" },
-      { code: "GB", name: "United Kingdom", ratio: 2.0, pattern: "union_jack", extra: "St. George, St. Andrew & St. Patrick" },
-      { code: "US", name: "United States", ratio: 1.9, pattern: "canton_stripes", extra: "50 Stars Canton + 13 Stripes" },
-      { code: "UY", name: "Uruguay", ratio: 1.5, pattern: "canton_stripes", extra: "Sun Canton + 9 Stripes" },
-      { code: "UZ", name: "Uzbekistan", ratio: 2.0, pattern: "fimbriated_h", extra: "Crescent & 12 Stars" },
-      { code: "VU", name: "Vanuatu", ratio: 1.67, pattern: "pall", extra: "Y-Pall + Boar's Tusk" },
-      { code: "VA", name: "Vatican City", ratio: 1.0, pattern: "half_v", extra: "1:1 Square + Keys of St. Peter" },
-      { code: "VE", name: "Venezuela", ratio: 1.5, pattern: "htri", extra: "8 Stars Arc" },
-      { code: "VN", name: "Vietnam", ratio: 1.5, pattern: "solid", extra: "Large Gold 5-Point Star" },
-      { code: "YE", name: "Yemen", ratio: 1.5, pattern: "htri", extra: "" },
-      { code: "ZM", name: "Zambia", ratio: 1.5, pattern: "canton_bottom_right", extra: "3 Vertical Bars + Fish Eagle" },
-      { code: "ZW", name: "Zimbabwe", ratio: 2.0, pattern: "hoist_tri", extra: "7 Stripes + Zimbabwe Bird" },
-      { code: "EU", name: "European Union", ratio: 1.5, pattern: "disc", extra: "Circle of 12 Stars" },
-      { code: "UN", name: "United Nations", ratio: 1.5, pattern: "disc", extra: "World Map & Olive Wreath" }
-    ];
-
-    // =========================================================================
-    // 2. COMPLETE COMMERCIAL TEMPLATE LIBRARY
-    //    - All 39 Original Packaging & McDonald's Templates (Untouched)
-    //    - Advertising Flags (All Types)
-    //    - Exhibition, Gazebo, Arch Gate, Event Table & Standee Displays
-    //    - School & Hall Hanging Flags
-    //    - All Country Flags (197 Official Proportions)
-    // =========================================================================
-    const BASE_TEMPLATES = [
+    const TEMPLATES = [
       // Folding Cartons (ECMA)
       { id: "rte", cat: "Folding Cartons", name: "Reverse Tuck End (RTE)", code: "ECMA A6020", L: 80, W: 50, H: 140, cal: 0.4 },
       { id: "ste", cat: "Folding Cartons", name: "Straight Tuck End (STE)", code: "ECMA A2020", L: 80, W: 50, H: 140, cal: 0.4 },
@@ -986,6 +783,7 @@
       // Rigid, Trays & Sleeves
       { id: "rigid2pc", cat: "Rigid & Trays", name: "Two-Piece Rigid / Telescope Box", code: "FEFCO 0301", L: 130, W: 95, H: 45, cal: 1.2 },
       { id: "magnetic", cat: "Rigid & Trays", name: "Book-Style Magnetic Rigid Box", code: "LUXURY RIGID", L: 150, W: 110, H: 45, cal: 2.0 },
+      { id: "rigid_briefcase", cat: "Rigid & Trays", name: "Collapsible Briefcase Rigid Box (Die-Cut Handle)", code: "RIGID HANDLE", L: 260, W: 190, H: 65, cal: 2.0 },
       { id: "drawer", cat: "Rigid & Trays", name: "Slide / Drawer Sleeve Box", code: "ECMA F2010", L: 110, W: 70, H: 30, cal: 0.45 },
       { id: "sleeve", cat: "Rigid & Trays", name: "Open-End Packaging Sleeve", code: "BELLY BAND", L: 120, W: 85, H: 35, cal: 0.4 },
       { id: "tray4", cat: "Rigid & Trays", name: "Self-Locking 4-Corner Tray", code: "ECMA C1010", L: 150, W: 110, H: 38, cal: 0.5 },
@@ -1018,62 +816,11 @@
       { id: "mcd_pie", cat: "McDonald's", name: "Baked Apple Pie Tuck Carton", code: "MCD-PIE-145", L: 145, W: 52, H: 24, cal: 0.35 },
       { id: "mcd_takeout_bag", cat: "McDonald's", name: "McDonald's Takeout SOS Paper Bag", code: "MCD-BAG-210", L: 210, W: 130, H: 280, cal: 0.25 },
       { id: "mcd_drink_carrier", cat: "McDonald's", name: "4-Cup Drink Carrier Tray", code: "MCD-CUP-185", L: 185, W: 185, H: 55, cal: 1.2 },
-      { id: "mcd_wrap_sleeve", cat: "McDonald's", name: "McWrap / Burrito Tear Sleeve", code: "MCD-WRAP-110", L: 110, W: 40, H: 145, cal: 0.35 },
-
-      // =====================================================================
-      // NEW CATEGORY: ADVERTISING FLAGS (ALL COMMERCIAL TYPES)
-      // =====================================================================
-      { id: "flag_feather", cat: "Advertising Flags", name: "Feather Flag (Convex / Quill Blade)", code: "FLAG-FTH-M", L: 750, W: 60, H: 2800, cal: 0.5 },
-      { id: "flag_teardrop", cat: "Advertising Flags", name: "Teardrop Flag (Flying Droplet)", code: "FLAG-TDR-M", L: 950, W: 60, H: 2400, cal: 0.5 },
-      { id: "flag_blade_concave", cat: "Advertising Flags", name: "Blade Flag (Concave Bottom Arc)", code: "FLAG-BLD-C", L: 750, W: 60, H: 2800, cal: 0.5 },
-      { id: "flag_blade_angled", cat: "Advertising Flags", name: "Blade Flag (Angled Slash Cut)", code: "FLAG-BLD-A", L: 750, W: 60, H: 2800, cal: 0.5 },
-      { id: "flag_l_shape", cat: "Advertising Flags", name: "L-Shape Rectangular Flag (Telescopic)", code: "FLAG-LSH-M", L: 850, W: 60, H: 2600, cal: 0.5 },
-      { id: "flag_sharkfin", cat: "Advertising Flags", name: "Shark Fin / Wing Banner Flag", code: "FLAG-SHK-M", L: 850, W: 60, H: 2500, cal: 0.5 },
-      { id: "flag_bowhead", cat: "Advertising Flags", name: "Bowhead / Sail Curve Flag", code: "FLAG-BOW-M", L: 800, W: 60, H: 2700, cal: 0.5 },
-      { id: "flag_block_rect", cat: "Advertising Flags", name: "Block / Pole-Arm Rectangular Flag", code: "FLAG-BLK-M", L: 850, W: 60, H: 2600, cal: 0.5 },
-      { id: "flag_lamp_post", cat: "Advertising Flags", name: "Street Lamp Post Avenue Banner", code: "FLAG-LMP-80", L: 750, W: 60, H: 1800, cal: 0.5 },
-      { id: "flag_backpack", cat: "Advertising Flags", name: "Backpack Walking Promo Flag", code: "FLAG-BPK-45", L: 450, W: 45, H: 1250, cal: 0.5 },
-      { id: "flag_table_mini", cat: "Advertising Flags", name: "Desktop / Counter Mini Advertising Flag", code: "FLAG-DSK-15", L: 150, W: 18, H: 320, cal: 0.3 },
-      { id: "flag_bunting_pennant", cat: "Advertising Flags", name: "Triangular Bunting Pennant String Flag", code: "FLAG-BNT-20", L: 200, W: 25, H: 300, cal: 0.3 },
-      { id: "flag_car_window", cat: "Advertising Flags", name: "Car Window Clip Promo Flag", code: "FLAG-CAR-30", L: 420, W: 30, H: 300, cal: 0.3 },
-      { id: "flag_swooper", cat: "Advertising Flags", name: "Swooper Windless Flutter Flag (12ft)", code: "FLAG-SWP-12", L: 760, W: 65, H: 3650, cal: 0.5 },
-      { id: "flag_school_house", cat: "Advertising Flags", name: "School House Flag (Swallowtail / Shield)", code: "SCH-FLAG-90", L: 900, W: 60, H: 1500, cal: 0.5 },
-      { id: "flag_hall_hanging", cat: "Advertising Flags", name: "Hall Hanging Drop-Down Banner", code: "HALL-DRP-12", L: 1200, W: 70, H: 3000, cal: 0.5 },
-
-      // =====================================================================
-      // NEW CATEGORY: EXHIBITION, GAZEBO & FABRIC DISPLAYS
-      // =====================================================================
-      { id: "exh_table_throw", cat: "Exhibition & Event", name: "Event Table with Fabric Branding (6ft Fitted Throw)", code: "TBL-FAB-6FT", L: 1830, W: 760, H: 740, cal: 0.5 },
-      { id: "exh_fabric_standy", cat: "Exhibition & Event", name: "Fabric Standy (Tension Tube Pillowcase Display)", code: "FAB-STD-3X7", L: 915, W: 50, H: 2280, cal: 0.5 },
-      { id: "exh_gazebo_10x10", cat: "Exhibition & Event", name: "10×10 Feet Gazebo Fabric Branding (Front, Back, Side, Top)", code: "GZB-10X10FT", L: 3048, W: 3048, H: 2130, cal: 0.6 },
-      { id: "exh_full_setup", cat: "Exhibition & Event", name: "Full Exhibition Setup (8×8 Drop-Down, 3×6 Standee, Table Top, L-Flag)", code: "EXH-SUITE-8X8", L: 2438, W: 760, H: 2438, cal: 0.5 },
-      { id: "exh_arch_gate_8x10", cat: "Exhibition & Event", name: "Arch Gate 8×10 Feet (Walkthrough Fabric Entry)", code: "ARCH-8X10FT", L: 3048, W: 450, H: 2438, cal: 0.6 },
-      { id: "exh_popup_3x6", cat: "Exhibition & Event", name: "Foldable Popup Banner 3×6 Feet (Spring A-Frame)", code: "POP-3X6FT", L: 1829, W: 40, H: 914, cal: 0.4 }
+      { id: "mcd_wrap_sleeve", cat: "McDonald's", name: "McWrap / Burrito Tear Sleeve", code: "MCD-WRAP-110", L: 110, W: 40, H: 145, cal: 0.35 }
     ];
 
-    const COUNTRY_TEMPLATES = COUNTRY_FLAGS_DATA.map((cf) => {
-      const H = 1000;
-      const L = Math.round(H * cf.ratio);
-      return {
-        id: `country_${cf.code.toLowerCase()}`,
-        cat: "Country Flags",
-        name: `${cf.name} National Flag (${cf.code})`,
-        code: `FLAG-${cf.code}`,
-        L,
-        W: 50,
-        H,
-        cal: 0.4,
-        flagMeta: cf
-      };
-    });
-
-    const TEMPLATES = BASE_TEMPLATES.concat(COUNTRY_TEMPLATES);
-
     const CATEGORIES = [
-      `All (${TEMPLATES.length})`,
-      "Advertising Flags",
-      "Exhibition & Event",
-      "Country Flags",
+      "All (40)",
       "Folding Cartons",
       "Corrugated & Mailers",
       "Rigid & Trays",
@@ -1084,7 +831,7 @@
     ];
 
     // =========================================================================
-    // 3. APPLICATION STATE & DEFAULTS
+    // 2. APPLICATION STATE & DEFAULTS
     // =========================================================================
     const DEFAULTS = {
       id: "rte",
@@ -1128,7 +875,7 @@
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULTS));
-    let activeCategory = CATEGORIES[0];
+    let activeCategory = "All (40)";
     let searchQuery = "";
     let currentModel = null;
 
@@ -1141,10 +888,9 @@
     };
 
     // =========================================================================
-    // 4. DOM REFERENCES
+    // 3. DOM REFERENCES
     // =========================================================================
     const el = {
-      templateLibraryTitle: document.getElementById('templateLibraryTitle'),
       templateSearch: document.getElementById('templateSearch'),
       categoryTabs: document.getElementById('categoryTabs'),
       templateGrid: document.getElementById('templateGrid'),
@@ -1247,7 +993,7 @@
     };
 
     // =========================================================================
-    // 5. GEOMETRY & POLYGON OFFSET ENGINE (PACKAGING + FLAGS + EXHIBITION)
+    // 4. GEOMETRY & POLYGON OFFSET ENGINE (ALL 40 TEMPLATES)
     // =========================================================================
 
     function fmt(n) {
@@ -1352,38 +1098,25 @@
       }
     }
 
-    function cubicBezierPts(p0, p1, p2, p3, steps) {
-      const pts = [];
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const mt = 1 - t;
-        const x = mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0];
-        const y = mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1];
-        pts.push([x, y]);
-      }
-      return pts;
-    }
-
     function estimatePressSheet(flatW, flatH) {
       const sheets = [
         { n: "A4", w: 210, h: 297 },
         { n: "A3", w: 297, h: 420 },
         { n: "13×19\"", w: 330, h: 483 },
         { n: "B2", w: 500, h: 707 },
-        { n: "B1", w: 707, h: 1000 },
-        { n: "60\" Roll", w: 1524, h: 10000 },
-        { n: "126\" Roll (3.2m)", w: 3200, h: 25000 }
+        { n: "B1", w: 707, h: 1000 }
       ];
       for (const s of sheets) {
         if ((flatW <= s.w && flatH <= s.h) || (flatW <= s.h && flatH <= s.w)) {
           return s.n;
         }
       }
-      return "Multi-Panel Sublimation";
+      return "Oversize (>B1)";
     }
 
     /**
-     * Complete Structural Dieline Geometry Engine
+     * Exact structural geometry studio ported from Myloggo_Dline (40 Templates)
+     * plus rich layer & annotation primitives for SVG / PDF / EPS / DXF.
      */
     function buildDielineGeometry(cfg) {
       const cuts = [], creases = [], guides = [], dims = [], panels = [];
@@ -1421,13 +1154,6 @@
         }
       }
 
-      function addGrommetHole(cx, cy, r = 6) {
-        if (!showLocks) return;
-        const pts = [];
-        addArcPoints(pts, cx, cy, r, r, 0, 360, 14);
-        addCut(pts, true, true);
-      }
-
       function applyFrontWindow(px, py, pw, ph) {
         if (!showWin) return;
         const ww = pw * winW, wh = ph * winH;
@@ -1439,6 +1165,121 @@
         addArcPoints(pts, wx + r, wy + wh - r, r, r, 90, 180, 6);
         addArcPoints(pts, wx + r, wy + r, r, r, 180, 270, 6);
         addCut(pts, true, true);
+      }
+
+      // ----------------------------------------------------------------------
+      // A1. COLLAPSIBLE BRIEFCASE RIGID BOX WITH DIE-CUT HANDLE (RIGID HANDLE)
+      // ----------------------------------------------------------------------
+      else if (cfg.id === "rigid_briefcase") {
+        // Horizontal layout left-to-right:
+        // [Handle Flap (handleFlapW x W)] - [Front Lid (L x W)] - [Spine (spineW x W)] - [Base Tray (L x W)] - [Right Wall (H x W)]
+        // Vertical extensions on Base Tray:
+        // Top Collapsible Side Wall (L x H) & Bottom Collapsible Side Wall (L x H) with 45-deg diagonal corner creases
+        const handleFlapW = Math.max(36, Math.min(55, H * 0.85));
+        const boardAllowance = cal * 2;
+        const spineW = H + boardAllowance;
+        const lidL = L + boardAllowance;
+        const lidW = W + boardAllowance;
+
+        const x0 = 0;                                // Left edge of Handle Flap
+        const x1 = handleFlapW;                      // Handle Flap / Front Lid crease
+        const x2 = x1 + lidL;                        // Front Lid / Spine crease
+        const x3 = x2 + spineW;                      // Spine / Base Tray crease
+        const x4 = x3 + L;                           // Base Tray / Right Wall crease
+        const x5 = x4 + H;                           // Right outer edge of Right Wall
+
+        const y0 = 0;                                // Top edge of Base Tray & Cover
+        const y1 = W;                                // Bottom edge of Base Tray & Cover
+        const yTopWall = y0 - H;                     // Outer top edge of Top Collapsible Side Wall
+        const yBotWall = y1 + H;                     // Outer bottom edge of Bottom Collapsible Side Wall
+
+        // Panel Labels & Keyline (Original Box Size)
+        addPanel(x0, y0, handleFlapW, W, "HANDLE FLAP", true);
+        addPanel(x1, y0, lidL, W, "FRONT LID");
+        addPanel(x2, y0, spineW, W, "SPINE", true);
+        addPanel(x3, y0, L, W, "BASE TRAY");
+        addPanel(x4, y0, H, W, "RIGHT WALL", true);
+
+        // Original Box Size Keyline boxes for Base Tray, Front Lid, and Collapsible Walls
+        addKeylineBox(x3, yTopWall, L, H);            // Top collapsible wall
+        addKeylineBox(x3, y1, L, H);                   // Bottom collapsible wall
+        addKeylineBox(x4, y0, H, W);                   // Right end wall
+        addKeylineBox(x2, y0, spineW, W);              // Spine
+        addKeylineBox(x0, y0, handleFlapW, W);         // Handle flap
+        applyFrontWindow(x1, y0, lidL, W);
+
+        // Vertical Spine & Cover Creases
+        addCrease(x1, y0, x1, y1);
+        addCrease(x2, y0, x2, y1);
+        addCrease(x3, y0, x3, y1);
+        addCrease(x4, y0, x4, y1);
+
+        // Horizontal Base Tray Top/Bottom Wall Creases
+        addCrease(x3, y0, x4, y0);
+        addCrease(x3, y1, x4, y1);
+
+        // 45-Degree Collapsible Diagonal Corner Scores on Top & Bottom Side Walls
+        const diagSpan = Math.min(H, L * 0.45);
+        // Top wall diagonal collapse creases (folding inward toward base center)
+        addCrease(x3, y0, x3 + diagSpan, yTopWall);
+        addCrease(x4, y0, x4 - diagSpan, yTopWall);
+        // Bottom wall diagonal collapse creases
+        addCrease(x3, y1, x3 + diagSpan, yBotWall);
+        addCrease(x4, y1, x4 - diagSpan, yBotWall);
+
+        // Die-Cut Rectangular Carry Handle Slot on Handle Flap
+        const slotW = Math.min(18, handleFlapW * 0.42);
+        const slotH = Math.min(W * 0.44, 85);
+        const slotCx = x0 + handleFlapW * 0.48;
+        const slotCy = (y0 + y1) / 2;
+        const slotR = Math.min(2.5, slotW * 0.15);
+        const handlePts = [];
+        addArcPoints(handlePts, slotCx + slotW / 2 - slotR, slotCy - slotH / 2 + slotR, slotR, slotR, -90, 0, 4);
+        addArcPoints(handlePts, slotCx + slotW / 2 - slotR, slotCy + slotH / 2 - slotR, slotR, slotR, 0, 90, 4);
+        addArcPoints(handlePts, slotCx - slotW / 2 + slotR, slotCy + slotH / 2 - slotR, slotR, slotR, 90, 180, 4);
+        addArcPoints(handlePts, slotCx - slotW / 2 + slotR, slotCy - slotH / 2 + slotR, slotR, slotR, 180, 270, 4);
+        addCut(handlePts, true, true);
+
+        // Two Hook / Elastic Latch Anchor Slots on Right Wall (matching physical structure)
+        if (showLocks && W >= 50) {
+          const latchW = Math.min(10, H * 0.22);
+          const latchH = Math.min(14, W * 0.11);
+          const latchCx = x4 + H * 0.52;
+          const latchY1 = y0 + W * 0.25;
+          const latchY2 = y0 + W * 0.75;
+          for (const ly of [latchY1, latchY2]) {
+            addCut([
+              [latchCx - latchW / 2, ly - latchH / 2],
+              [latchCx + latchW / 2, ly - latchH / 2],
+              [latchCx + latchW / 2, ly + latchH / 2],
+              [latchCx - latchW / 2, ly + latchH / 2]
+            ], true, true);
+          }
+        }
+
+        // Outer Die-Cut Perimeter (with slight corner bevels on collapsible walls & handle flap)
+        const cornerBev = Math.min(3, H * 0.06);
+        const cutPts = [
+          [x0 + 2, y0],
+          [x3, y0],
+          [x3, yTopWall + cornerBev],
+          [x3 + cornerBev, yTopWall],
+          [x4 - cornerBev, yTopWall],
+          [x4, yTopWall + cornerBev],
+          [x4, y0],
+          [x5, y0 + 2],
+          [x5, y1 - 2],
+          [x4, y1],
+          [x4, yBotWall - cornerBev],
+          [x4 - cornerBev, yBotWall],
+          [x3 + cornerBev, yBotWall],
+          [x3, yBotWall - cornerBev],
+          [x3, y1],
+          [x0 + 2, y1],
+          [x0, y1 - 2],
+          [x0, y0 + 2]
+        ];
+        addCut(cutPts, true);
       }
 
       // ----------------------------------------------------------------------
@@ -1470,6 +1311,7 @@
         topPts.push([x0, y0 + bevel]);
         topPts.push([x1, y0]);
 
+        // Left Dust Flap
         topPts.push([x1, y0 - dust + dustBev]);
         topPts.push([x1 + dustBev, y0 - dust]);
         topPts.push([x2 - dustBev, y0 - dust]);
@@ -1477,6 +1319,7 @@
         topPts.push([x2, y0]);
         addCrease(x1, y0, x2, y0);
 
+        // Front Top Edge with inward Thumb Notch
         if (showLocks && L >= 24) {
           const midFront = (x2 + x3) / 2;
           const notchR = Math.min(8, L * 0.1);
@@ -1485,6 +1328,7 @@
         }
         topPts.push([x3, y0]);
 
+        // Right Dust Flap
         topPts.push([x3, y0 - dust + dustBev]);
         topPts.push([x3 + dustBev, y0 - dust]);
         topPts.push([x4 - dustBev, y0 - dust]);
@@ -1492,6 +1336,7 @@
         topPts.push([x4, y0]);
         addCrease(x3, y0, x4, y0);
 
+        // Back Top Flap + Tuck
         topPts.push([x4, y0 - W]);
         addArcPoints(topPts, x4 + tuckR, y0 - W - t + tuckR, tuckR, tuckR, 180, 270, 5);
         addArcPoints(topPts, x5 - tuckR, y0 - W - t + tuckR, tuckR, tuckR, 270, 360, 5);
@@ -1508,6 +1353,7 @@
           addCrease(x4, y0 - W, x5, y0 - W);
         }
 
+        // Interlocking 1-2-3 Snap Bottom
         const botPts = [];
         const snapDrop = Math.min(W * 0.72, L * 0.55);
         const femaleDrop = snapDrop * 0.92;
@@ -1517,6 +1363,7 @@
         const shoulderY = y1 + snapDrop * 0.60;
         const tongueHalfW = L * 0.27;
 
+        // Back Female Flap
         botPts.push([x5, y1]);
         botPts.push([x5 - 3, y1 + femaleDrop * 0.55]);
         botPts.push([x5 - 10, y1 + femaleDrop]);
@@ -1524,12 +1371,14 @@
         botPts.push([x4 + 3, y1 + femaleDrop * 0.55]);
         botPts.push([x4, y1]);
 
+        // Right Side Interlocking Flap
         botPts.push([x4, angleStartY]);
         botPts.push([x3 + sideFlatW, y1 + snapDrop]);
         botPts.push([x3 + 3, y1 + snapDrop]);
         botPts.push([x3 + 3, stepInnerY]);
         botPts.push([x3, y1]);
 
+        // Front Male Snap-Lock Flap
         const midF = (x2 + x3) / 2;
         botPts.push([x3 - 2, shoulderY]);
         botPts.push([midF + tongueHalfW + 3, shoulderY]);
@@ -1539,6 +1388,7 @@
         botPts.push([x2 + 2, shoulderY]);
         botPts.push([x2, y1]);
 
+        // Left Side Interlocking Flap
         botPts.push([x2, stepInnerY]);
         botPts.push([x2 - 3, stepInnerY]);
         botPts.push([x2 - 3, y1 + snapDrop]);
@@ -1555,6 +1405,7 @@
 
       // ----------------------------------------------------------------------
       // A. STANDARD 4-PANEL FOLDING CARTONS
+      //    (RTE, STE, SNAP123, AUTOLOCK, SEALEND, HANGTAB)
       // ----------------------------------------------------------------------
       else if (cfg.id === "rte" || cfg.id === "ste" || cfg.id === "snap123" || cfg.id === "autolock" || cfg.id === "sealend" || cfg.id === "hangtab") {
         const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
@@ -1579,6 +1430,7 @@
         topPts.push([x0, y0 + bevel]);
         topPts.push([x1, y0]);
 
+        // Left Dust Flap
         topPts.push([x1, y0 - dust + dustBev]);
         topPts.push([x1 + dustBev, y0 - dust]);
         topPts.push([x2 - dustBev, y0 - dust]);
@@ -1586,6 +1438,7 @@
         topPts.push([x2, y0]);
         addCrease(x1, y0, x2, y0);
 
+        // Front Top Flap
         if (cfg.id === "hangtab") {
           const hh = Math.max(24, t + 10);
           topPts.push([x2, y0 - hh]);
@@ -1619,6 +1472,7 @@
         }
         addCrease(x2, y0, x3, y0);
 
+        // Right Dust Flap
         topPts.push([x3, y0 - dust + dustBev]);
         topPts.push([x3 + dustBev, y0 - dust]);
         topPts.push([x4 - dustBev, y0 - dust]);
@@ -1626,6 +1480,7 @@
         topPts.push([x4, y0]);
         addCrease(x3, y0, x4, y0);
 
+        // Back Top Edge
         if (cfg.id === "sealend") {
           const sh2 = W * 0.65;
           topPts.push([x4 + 2, y0 - sh2]);
@@ -1643,6 +1498,7 @@
           topPts.push([x5, y0]);
         }
 
+        // Bottom Perimeter
         const botPts = [];
         if (cfg.id === "ste") {
           botPts.push([x5, y1]);
@@ -1747,6 +1603,7 @@
           botPts.push([x1, y1]);
           addCrease(x1, y1, x5, y1);
         } else {
+          // Reverse Tuck End (RTE) & Hang Tab Bottom
           botPts.push([x5, y1]);
           botPts.push([x5, y1 + W]);
           addArcPoints(botPts, x5 - tuckR, y1 + W + t - tuckR, tuckR, tuckR, 0, 90, 5);
@@ -1839,67 +1696,105 @@
 
       // ----------------------------------------------------------------------
       // C. MAILERS & PIZZA BOXES (RETT / PIZZA / BOOKWRAP)
+      // Cross-shaped flat-unfolding dieline: H = side flap depth, L = length, W = width.
       // ----------------------------------------------------------------------
       else if (cfg.id === "rett" || cfg.id === "pizza" || cfg.id === "bookwrap") {
-        const D = H;
+        // For FEFCO-style cross mailer: depth (D) = H, length = L, width = W.
+        const D = H; // depth / side-flap height
         const x0 = 0, x1 = D, x2 = D + L, x3 = 2 * D + L;
         const y0 = 0, y1 = D, y2 = D + W, y3 = 2 * D + W, y4 = 2 * D + 2 * W;
+
+        // Tuck/closure flap height for RETT lid and front lid flap for Pizza
         const tk = cfg.id === "rett" ? Math.max(14, D * 0.45) : 0;
-        const y5 = y4 + D;
-        const y6 = y5 + tk;
+        const y5 = y4 + D;         // bottom of lid closure flap row
+        const y6 = y5 + tk;        // tip of tuck tab (RETT only)
+
+        // Side ear flaps — inset 3 mm at top/bottom to allow corner folding
         const ear = Math.min(W * 0.42, D * 0.9, L * 0.42);
 
+        // Panels (addPanel for non-aux automatically draws Keyline)
         addPanel(x1, y1, L, W, "BASE");
         addPanel(x1, y3, L, W, "TOP LID");
         addPanel(x0, y2, D, W, "SIDE LEFT");
         addPanel(x2, y2, D, W, "SIDE RIGHT");
 
-        addKeylineBox(x1, y0, L, D);
-        addKeylineBox(x1, y2, L, D);
+        // Keyline boxes for depth walls
+        addKeylineBox(x1, y0, L, D);     // front wall
+        addKeylineBox(x1, y2, L, D);     // back wall
         if (cfg.id === "rett" || cfg.id === "pizza") {
-          addKeylineBox(x1, y4, L, D);
+          addKeylineBox(x1, y4, L, D);   // lid front tuck wall
         }
 
         applyFrontWindow(x1, y3, L, W);
 
-        addCrease(x1, y1, x2, y1);
-        addCrease(x1, y2, x2, y2);
-        addCrease(x1, y3, x2, y3);
+        // Horizontal creases at every fold row (never on cut edges!)
+        addCrease(x1, y1, x2, y1);  // base top edge (front wall fold)
+        addCrease(x1, y2, x2, y2);  // base bottom / back wall top
+        addCrease(x1, y3, x2, y3);  // back wall bottom / lid top
         if (cfg.id === "rett" || cfg.id === "pizza") {
-          addCrease(x1, y4, x2, y4);
+          addCrease(x1, y4, x2, y4);  // lid bottom / front tuck fold
         }
         if (cfg.id === "rett") {
-          addCrease(x1, y5, x2, y5);
+          addCrease(x1, y5, x2, y5);  // roll-end tuck tab fold
         }
 
-        addCrease(x1, y1, x1, y2);
-        addCrease(x2, y1, x2, y2);
-        addCrease(x1, y2, x1, y3);
-        addCrease(x2, y2, x2, y3);
-        addCrease(x1, y3, x1, y4);
-        addCrease(x2, y3, x2, y4);
+        // Vertical creases at side-panel and ear folds
+        addCrease(x1, y1, x1, y2);  // left ear of base
+        addCrease(x2, y1, x2, y2);  // right ear of base
+        addCrease(x1, y2, x1, y3);  // left side wall fold
+        addCrease(x2, y2, x2, y3);  // right side wall fold
+        addCrease(x1, y3, x1, y4);  // left ear of lid
+        addCrease(x2, y3, x2, y4);  // right ear of lid
 
+        // Build the cross-shaped cut outline
         const pts = [];
-        pts.push([x1, y0], [x2, y0], [x2, y1]);
-        pts.push([x2 + ear, y1 + 3], [x2 + ear, y2 - 3], [x2, y2]);
-        pts.push([x3, y2], [x3, y3], [x2, y3]);
-        pts.push([x2 + ear, y3 + 3], [x2 + ear, y4 - 3], [x2, y4]);
+        pts.push([x1, y0]);
+        pts.push([x2, y0]);
+        pts.push([x2, y1]);
+        // right ear (base row)
+        pts.push([x2 + ear, y1 + 3]);
+        pts.push([x2 + ear, y2 - 3]);
+        pts.push([x2, y2]);
+        // right side wall
+        pts.push([x3, y2]);
+        pts.push([x3, y3]);
+        pts.push([x2, y3]);
+        // right ear (lid row)
+        pts.push([x2 + ear, y3 + 3]);
+        pts.push([x2 + ear, y4 - 3]);
+        pts.push([x2, y4]);
+        // bottom closure / tuck
         if (cfg.id === "rett") {
-          pts.push([x2, y5], [x2 - 5, y6], [x1 + 5, y6], [x1, y5]);
+          pts.push([x2, y5]);
+          pts.push([x2 - 5, y6]);
+          pts.push([x1 + 5, y6]);
+          pts.push([x1, y5]);
         } else if (cfg.id === "pizza") {
-          pts.push([x2 - 3, y5], [x1 + 3, y5]);
+          pts.push([x2 - 3, y5]);
+          pts.push([x1 + 3, y5]);
         } else {
+          // bookwrap ends at y4
           pts.push([x1, y4]);
         }
-        pts.push([x1, y4], [x1 - ear, y4 - 3], [x1 - ear, y3 + 3], [x1, y3]);
-        pts.push([x0, y3], [x0, y2], [x1, y2]);
-        pts.push([x1 - ear, y2 - 3], [x1 - ear, y1 + 3], [x1, y1]);
+        // left ear (lid row)
+        pts.push([x1, y4]);
+        pts.push([x1 - ear, y4 - 3]);
+        pts.push([x1 - ear, y3 + 3]);
+        pts.push([x1, y3]);
+        // left side wall
+        pts.push([x0, y3]);
+        pts.push([x0, y2]);
+        pts.push([x1, y2]);
+        // left ear (base row)
+        pts.push([x1 - ear, y2 - 3]);
+        pts.push([x1 - ear, y1 + 3]);
+        pts.push([x1, y1]);
 
         addCut(pts, true);
       }
 
       // ----------------------------------------------------------------------
-      // D. PILLOW BOX
+      // D. PILLOW BOX (CURVED ARCS)
       // ----------------------------------------------------------------------
       else if (cfg.id === "pillow") {
         const x0 = 0, x1 = g, x2 = g + L, x3 = g + 2 * L;
@@ -1935,80 +1830,184 @@
       }
 
       // ----------------------------------------------------------------------
-      // E. HEXAGONAL BOX
+      // E. HEXAGONAL BOX (6-SIDED) — Full structural dieline with correct closure flaps
+      // Layout: glue tab | side0 | side1 | side2 | side3 | side4 | side5
+      // Top/Bottom closure: 3 large triangular panels (every other side) + 3 small tuck tabs
       // ----------------------------------------------------------------------
       else if (cfg.id === "hex") {
+        // A regular hexagonal prism dieline.
+        // 'L' = length of one hexagonal side (panel width)
+        // 'H' = height of the prism (tube length)
+        // Top closure: alternating triangular gusset flaps on sides 0,2,4 (inward tuck panels)
+        //              and plain tuck tabs on sides 1,3,5
         const side = Math.max(15, L);
-        const ht = side * Math.sqrt(3) / 2;
-        const bigFlapH = ht;
-        const smallTabH = Math.min(ht * 0.55, side * 0.5);
-        const glueTabW = g;
+        const ht  = side * Math.sqrt(3) / 2;  // apothem = perpendicular distance center to side = height of equilateral triangle
 
+        // Closure flap heights
+        const bigFlapH  = ht;                              // full triangle depth (geometric closure)
+        const smallTabH = Math.min(ht * 0.55, side * 0.5); // tuck tab on alternate panels
+        const glueTabW  = g;
+
+        // X coordinates: glue | s0 | s1 | s2 | s3 | s4 | s5
         const xs = [glueTabW];
         for (let i = 0; i < 6; i++) xs.push(glueTabW + (i + 1) * side);
+        // xs[0] = left edge of side-0, xs[6] = right edge of side-5
 
+        // Panels (addPanel automatically adds Keyline for each side)
         addPanel(0, 0, glueTabW, H, "GLUE", true);
-        for (let s = 0; s < 6; s++) addPanel(xs[s], 0, side, H, "SIDE " + (s + 1));
-
-        addCrease(glueTabW, 0, glueTabW, H);
-        for (let s = 1; s < 6; s++) addCrease(xs[s], 0, xs[s], H);
         for (let s = 0; s < 6; s++) {
-          addCrease(xs[s], 0, xs[s + 1], 0);
-          addCrease(xs[s], H, xs[s + 1], H);
+          addPanel(xs[s], 0, side, H, "SIDE " + (s + 1));
         }
 
-        const cutPts = [[0, 4], [glueTabW, 0]];
+        // Vertical crease lines (between all panels including glue)
+        addCrease(glueTabW, 0, glueTabW, H);  // glue/side-0 boundary
+        for (let s = 1; s < 6; s++) {
+          addCrease(xs[s], 0, xs[s], H);
+        }
+
+        // Horizontal crease lines at top and bottom of body
         for (let s = 0; s < 6; s++) {
-          const sx0 = xs[s], sx1 = xs[s + 1], mid = (sx0 + sx1) / 2;
+          addCrease(xs[s], 0, xs[s + 1], 0);  // top fold lines
+          addCrease(xs[s], H, xs[s + 1], H);  // bottom fold lines
+        }
+
+        // ---- Build the cut perimeter ----
+        // We go: glue tab left edge -> top perimeter (right) -> body right edge ->
+        //         bottom perimeter (left) -> back to glue tab left edge.
+
+        const cutPts = [];
+
+        // Start: top-left corner of glue tab
+        cutPts.push([0, 4]);
+        cutPts.push([glueTabW, 0]);
+
+        // === TOP CLOSURE FLAPS ===
+        // Pattern (s=0..5): s%2===0 → big triangular flap; s%2===1 → small tuck tab
+        for (let s = 0; s < 6; s++) {
+          const sx0 = xs[s];
+          const sx1 = xs[s + 1];
+          const mid = (sx0 + sx1) / 2;
+
           if (s % 2 === 0) {
-            cutPts.push([sx0, 0], [mid, -bigFlapH], [sx1, 0]);
+            // Big triangular closure flap: flat bottom at y=0, apex at y = -bigFlapH
+            cutPts.push([sx0, 0]);
+            cutPts.push([mid, -bigFlapH]);
+            cutPts.push([sx1, 0]);
+            // Crease: the fold line is the base of the triangle (at y=0)
+            // (already added in creases above)
           } else {
+            // Small tuck tab: trapezoidal with bevelled corners
             const bev = Math.min(3, side * 0.08);
-            cutPts.push([sx0 + bev, -smallTabH], [sx1 - bev, -smallTabH], [sx1, 0]);
+            cutPts.push([sx0 + bev, -smallTabH]);
+            cutPts.push([sx1 - bev, -smallTabH]);
+            cutPts.push([sx1, 0]);
           }
         }
-        cutPts.push([xs[6], 0], [xs[6], H]);
+
+        // === RIGHT BODY EDGE (glue-flap bevel on the right, top→bottom) ===
+        cutPts.push([xs[6], 0]);
+        cutPts.push([xs[6], H]);
+
+        // === BOTTOM CLOSURE FLAPS (mirror of top, reversed) ===
         for (let s = 5; s >= 0; s--) {
-          const sx0 = xs[s], sx1 = xs[s + 1], mid = (sx0 + sx1) / 2;
+          const sx0 = xs[s];
+          const sx1 = xs[s + 1];
+          const mid = (sx0 + sx1) / 2;
+
           if (s % 2 === 0) {
-            cutPts.push([sx1, H], [mid, H + bigFlapH], [sx0, H]);
+            // Big triangular closure flap (pointing downward, y = H + bigFlapH)
+            cutPts.push([sx1, H]);
+            cutPts.push([mid, H + bigFlapH]);
+            cutPts.push([sx0, H]);
           } else {
+            // Small tuck tab
             const bev = Math.min(3, side * 0.08);
-            cutPts.push([sx1, H], [sx1 - bev, H + smallTabH], [sx0 + bev, H + smallTabH], [sx0, H]);
+            cutPts.push([sx1, H]);
+            cutPts.push([sx1 - bev, H + smallTabH]);
+            cutPts.push([sx0 + bev, H + smallTabH]);
+            cutPts.push([sx0, H]);
           }
         }
-        cutPts.push([glueTabW, H], [0, H - 4]);
+
+        // Close back to glue tab
+        cutPts.push([glueTabW, H]);
+        cutPts.push([0, H - 4]);
+
         addCut(cutPts, true);
       }
 
       // ----------------------------------------------------------------------
-      // F. PYRAMID BOX
+      // F. PYRAMID BOX — Proper 4-Triangle net with glue flap & base panel
+      // The net: a central square base with 4 isosceles triangular faces unfolded outward.
+      // L = base side length, H = pyramid height (used to compute slant height).
       // ----------------------------------------------------------------------
       else if (cfg.id === "pyramid") {
-        const base = L, half = base / 2;
+        const base  = L;
+        const half  = base / 2;
+        // Slant height of one triangular face
         const slant = Math.sqrt(H * H + half * half);
-        const bx = 0, by = 0;
+        // Triangle base = L, height (slant) = slant. 
+        // The 4 faces unfold from the 4 sides of a square base.
+        // Layout: central square at origin, faces fold outward.
 
+        const bx = 0, by = 0;   // square base top-left corner
+
+        // Central base square
         addPanel(bx, by, base, base, "BASE");
         addKeylineBox(bx, by, base, base);
 
-        const topApex = [bx + half, by - slant];
-        const rightApex = [bx + base + slant, by + half];
-        const botApex = [bx + half, by + base + slant];
-        const leftApex = [bx - slant, by + half];
+        // Triangle vertices when unfolded:
+        // Face TOP (unfolds upward from base top edge)
+        const topApex  = [bx + half,       by - slant];
+        // Face RIGHT (unfolds right from base right edge)
+        const rightApex= [bx + base + slant, by + half];
+        // Face BOTTOM (unfolds downward from base bottom edge)
+        const botApex  = [bx + half,       by + base + slant];
+        // Face LEFT (unfolds left from base left edge)
+        const leftApex = [bx - slant,      by + half];
 
+        // Glue flap on face RIGHT — small trapezoidal tab along the right slant edge
+        const glueFlapW = Math.min(g, slant * 0.35);
+        const glueFlapTopX   = bx + base + slant - glueFlapW * 0.6;
+        const glueFlapBotX   = bx + base + slant - glueFlapW * 0.6;
+        const glueFlapTopY   = by - glueFlapW * 0.4;
+        const glueFlapBotY   = by + base + glueFlapW * 0.4;
+
+        // Cut outline (5-part polygon): 
+        //   TOP triangle → RIGHT triangle (+glue flap) → BOTTOM triangle → LEFT triangle
+        const cutPts = [];
+
+        // Start: left corner of top-face base
+        cutPts.push([bx, by]);                     // TL of base = left corner of top-face base
+        cutPts.push(topApex);                      // apex of top face
+        cutPts.push([bx + base, by]);              // TR of base = right corner of top-face base
+        // Crease: top edge of base
         addCrease(bx, by, bx + base, by);
+
+        // RIGHT face
+        cutPts.push([bx + base, by]);
+        cutPts.push(rightApex);
+        cutPts.push([bx + base, by + base]);
+        // Crease: right edge of base
         addCrease(bx + base, by, bx + base, by + base);
+
+        // BOTTOM face
+        cutPts.push([bx + base, by + base]);
+        cutPts.push(botApex);
+        cutPts.push([bx, by + base]);
+        // Crease: bottom edge of base
         addCrease(bx, by + base, bx + base, by + base);
+
+        // LEFT face + glue flap along left face's right slant
+        cutPts.push([bx, by + base]);
+        cutPts.push(leftApex);
+        cutPts.push([bx, by]);
+        // Crease: left edge of base
         addCrease(bx, by, bx, by + base);
 
-        addCut([
-          [bx, by], topApex, [bx + base, by],
-          rightApex, [bx + base, by + base],
-          botApex, [bx, by + base],
-          leftApex
-        ], true);
+        addCut(cutPts, true);
 
+        // Panel labels for each triangular face
         addPanel(bx + half - 5, by - slant * 0.55, 10, slant * 0.3, "FACE T", true);
         addPanel(bx + base + slant * 0.4, by + half - 5, slant * 0.3, 10, "FACE R", true);
         addPanel(bx + half - 5, by + base + slant * 0.3, 10, slant * 0.3, "FACE B", true);
@@ -2016,7 +2015,7 @@
       }
 
       // ----------------------------------------------------------------------
-      // G. SLEEVES, RIGID TRAYS, FOLDERS, POUCHES, PRISM
+      // G. SLEEVES, RIGID TRAYS, FOLDERS, POUCHES
       // ----------------------------------------------------------------------
       else if (cfg.id === "sleeve" || cfg.id === "drawer") {
         const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
@@ -2033,19 +2032,21 @@
         addCut([[x0, 4], [x1, 0], [x5, 0], [x5, H], [x1, H], [x0, H - 4]], true);
 
       } else if (cfg.id === "rigid2pc" || cfg.id === "magnetic" || cfg.id === "tray4") {
+        // Cross-shaped tray dieline: H = wall height, L = length, W = width
         const wallH = H;
         addPanel(wallH, wallH, L, W, "BASE");
-        addKeylineBox(wallH, 0, L, wallH);
-        addKeylineBox(wallH, wallH + W, L, wallH);
-        addKeylineBox(0, wallH, wallH, W);
-        addKeylineBox(wallH + L, wallH, wallH, W);
+        addKeylineBox(wallH, 0, L, wallH);        // top wall
+        addKeylineBox(wallH, wallH + W, L, wallH); // bottom wall
+        addKeylineBox(0, wallH, wallH, W);         // left wall
+        addKeylineBox(wallH + L, wallH, wallH, W); // right wall
 
-        addCrease(wallH, wallH, wallH + L, wallH);
-        addCrease(wallH, wallH + W, wallH + L, wallH + W);
-        addCrease(wallH, wallH, wallH, wallH + W);
-        addCrease(wallH + L, wallH, wallH + L, wallH + W);
+        addCrease(wallH, wallH, wallH + L, wallH);           // top of base
+        addCrease(wallH, wallH + W, wallH + L, wallH + W);  // bottom of base
+        addCrease(wallH, wallH, wallH, wallH + W);           // left of base
+        addCrease(wallH + L, wallH, wallH + L, wallH + W);  // right of base
 
         if (cfg.id === "tray4") {
+          // 4-corner locking gussets with 45-deg diagonal creases inside the corner webs
           const web = wallH;
           addCrease(wallH, 0, wallH, wallH);
           addCrease(wallH + L, 0, wallH + L, wallH);
@@ -2055,16 +2056,23 @@
           addCrease(wallH + L, wallH, 2 * wallH + L, 0);
           addCrease(wallH, wallH + W, 0, 2 * wallH + W);
           addCrease(wallH + L, wallH + W, 2 * wallH + L, 2 * wallH + W);
-          addCut([[0, 0], [2 * web + L, 0], [2 * web + L, 2 * web + W], [0, 2 * web + W]], true);
+          addCut([
+            [0, 0], [2 * web + L, 0],
+            [2 * web + L, 2 * web + W], [0, 2 * web + W]
+          ], true);
         } else {
           addCut([
-            [wallH, 0], [wallH + L, 0], [wallH + L, wallH], [2 * wallH + L, wallH],
-            [2 * wallH + L, wallH + W], [wallH + L, wallH + W], [wallH + L, 2 * wallH + W],
-            [wallH, 2 * wallH + W], [wallH, wallH + W], [0, wallH + W], [0, wallH], [wallH, wallH]
+            [wallH, 0], [wallH + L, 0],
+            [wallH + L, wallH], [2 * wallH + L, wallH],
+            [2 * wallH + L, wallH + W], [wallH + L, wallH + W],
+            [wallH + L, 2 * wallH + W],
+            [wallH, 2 * wallH + W], [wallH, wallH + W],
+            [0, wallH + W], [0, wallH], [wallH, wallH]
           ], true);
         }
 
         if (cfg.id === "rigid2pc") {
+          // Lid — slightly larger than base
           const ox = 2 * wallH + L + 25;
           const lL = L + cal * 2.5, lW = W + cal * 2.5, lH = wallH * 0.75;
           addPanel(ox + lH, lH, lL, lW, "LID");
@@ -2077,9 +2085,12 @@
           addCrease(ox + lH, lH, ox + lH, lH + lW);
           addCrease(ox + lH + lL, lH, ox + lH + lL, lH + lW);
           addCut([
-            [ox + lH, 0], [ox + lH + lL, 0], [ox + lH + lL, lH], [ox + 2 * lH + lL, lH],
-            [ox + 2 * lH + lL, lH + lW], [ox + lH + lL, lH + lW], [ox + lH + lL, 2 * lH + lW],
-            [ox + lH, 2 * lH + lW], [ox + lH, lH + lW], [ox, lH + lW], [ox, lH], [ox + lH, lH]
+            [ox + lH, 0], [ox + lH + lL, 0],
+            [ox + lH + lL, lH], [ox + 2 * lH + lL, lH],
+            [ox + 2 * lH + lL, lH + lW], [ox + lH + lL, lH + lW],
+            [ox + lH + lL, 2 * lH + lW],
+            [ox + lH, 2 * lH + lW], [ox + lH, lH + lW],
+            [ox, lH + lW], [ox, lH], [ox + lH, lH]
           ], true);
         }
 
@@ -2107,10 +2118,11 @@
         addCrease(seal, H - seal, L - seal, H - seal);
         addCrease(seal, seal, seal, H - seal);
         addCrease(L - seal, seal, L - seal, H - seal);
-        addCrease(0, H - W / 2, L, H - W / 2);
+        addCrease(0, H - W / 2, L, H - W / 2);  // gusset fold
         addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
 
       } else if (cfg.id === "prism") {
+        // Triangular Prism / Toblerone — 3 rectangular sides + 2 triangular end caps
         const side = Math.max(20, L);
         const prismLength = Math.max(20, H);
         const triH = side * Math.sqrt(3) / 2;
@@ -2125,8 +2137,11 @@
         addKeylineBox(x2, y1, side, triH);
 
         addCut([
-          [x0, 4], [x1, 0], [x2, 0], [x2 + side / 2, -triH], [x3, 0], [x4, 0],
-          [x4, y1], [x3, y1], [x3 - side / 2, y1 + triH], [x2, y1], [x1, y1], [x0, y1 - 4]
+          [x0, 4], [x1, 0], [x2, 0],
+          [x2 + side / 2, -triH],
+          [x3, 0], [x4, 0], [x4, y1], [x3, y1],
+          [x3 - side / 2, y1 + triH],
+          [x2, y1], [x1, y1], [x0, y1 - 4]
         ], true);
 
         addCrease(x1, y0, x1, y1);
@@ -2136,14 +2151,20 @@
         addCrease(x1, y1, x4, y1);
 
       // ----------------------------------------------------------------------
-      // H-O. GABLE, BAG, PDQ, NECKTAG, ENVELOPE, FRIES, PAIL, DIVIDER
+      // H. GABLE TOP HANDLE BOX (ECMA G1020)
+      // 4 side panels + 2 gable-top panels forming a pitched roof + handle + base
       // ----------------------------------------------------------------------
       } else if (cfg.id === "gable") {
-        const roofH = Math.min(H * 0.28, W * 0.9, 50);
+        const roofH = Math.min(H * 0.28, W * 0.9, 50); // height of roof/gable above body
         const handleW = Math.min(L * 0.5, 40);
         const handleH = Math.min(roofH * 0.55, 20);
-        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
-        const y0 = 0, y1 = H;
+        const handleSlot = 5;
+        // Body layout: glue | W | L | W | L
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2*W + L, x5 = g + 2*W + 2*L;
+        const y0 = 0, y1 = H; // body top/bottom
+        // Roof ridge peaks at y0 - roofH (inward pitch from top of side panels)
+        const ridgeL = (x2 + x3) / 2;  // center of front panel
+        const ridgeR = (x4 + x5) / 2;  // center of back panel (but back panel is x4..x5)
 
         addPanel(x0, y0, g, H, "GLUE", true);
         addPanel(x1, y0, W, H, "SIDE");
@@ -2152,117 +2173,209 @@
         addPanel(x4, y0, L, H, "BACK");
         applyFrontWindow(x2, y0, L, H);
 
+        // Base flaps (bottom)
         const baseFlap = Math.min(W * 0.72, L * 0.45);
         addKeylineBox(x1, y1, W, baseFlap);
         addKeylineBox(x2, y1, L, baseFlap * 0.72);
         addKeylineBox(x3, y1, W, baseFlap);
         addKeylineBox(x4, y1, L, baseFlap);
 
+        // Vertical body creases
         addCrease(x1, y0, x1, y1);
         addCrease(x2, y0, x2, y1);
         addCrease(x3, y0, x3, y1);
         addCrease(x4, y0, x4, y1);
+
+        // Top gable crease lines (body top → ridge)
         addCrease(x1, y0, x5, y0);
-        addCrease(x2, y0, x2 + L / 2, y0 - roofH);
-        addCrease(x3, y0, x2 + L / 2, y0 - roofH);
-        addCrease(x4, y0, x4 + L / 2, y0 - roofH);
-        addCrease(x5, y0, x4 + L / 2, y0 - roofH);
+        addCrease(x2, y0, x2 + L/2, y0 - roofH);  // front left pitch
+        addCrease(x3, y0, x2 + L/2, y0 - roofH);  // front right pitch
+        addCrease(x4, y0, x4 + L/2, y0 - roofH);  // back left pitch
+        addCrease(x5, y0, x4 + L/2, y0 - roofH);  // back right pitch
+
+        // Bottom crease
         addCrease(x1, y1, x5, y1);
 
+        // Cut outline
         const pts = [
-          [x0, y0 + 4], [x1, y0],
-          [x1 + W * 0.15, y0 - roofH * 0.5], [x2 - W * 0.15, y0 - roofH * 0.5], [x2, y0],
-          [x2 + L / 2 - handleW / 2, y0 - roofH + handleH], [x2 + L / 2 - handleW / 2, y0 - roofH],
-          [x2 + L / 2 + handleW / 2, y0 - roofH], [x2 + L / 2 + handleW / 2, y0 - roofH + handleH],
+          [x0, y0 + 4],
+          [x1, y0],
+          // Left gable panel (side)
+          [x1 + W * 0.15, y0 - roofH * 0.5],
+          [x2 - W * 0.15, y0 - roofH * 0.5],
+          [x2, y0],
+          // Front gable pitch → ridge → handle
+          [x2 + L/2 - handleW/2, y0 - roofH + handleH],
+          [x2 + L/2 - handleW/2, y0 - roofH],
+          [x2 + L/2 + handleW/2, y0 - roofH],
+          [x2 + L/2 + handleW/2, y0 - roofH + handleH],
           [x3, y0],
-          [x3 + W * 0.15, y0 - roofH * 0.5], [x4 - W * 0.15, y0 - roofH * 0.5], [x4, y0],
-          [x4 + L / 2 - handleW / 2, y0 - roofH + handleH], [x4 + L / 2 - handleW / 2, y0 - roofH],
-          [x4 + L / 2 + handleW / 2, y0 - roofH], [x4 + L / 2 + handleW / 2, y0 - roofH + handleH],
-          [x5, y0], [x5, y1],
-          [x5, y1 + baseFlap], [x4, y1 + baseFlap], [x4, y1],
-          [x4, y1 + baseFlap], [x3, y1 + baseFlap], [x3, y1],
-          [x3, y1 + baseFlap * 0.72], [x2, y1 + baseFlap * 0.72], [x2, y1],
-          [x2, y1 + baseFlap], [x1, y1 + baseFlap], [x1, y1], [x0, y1 - 4],
+          // Right gable panel (side)
+          [x3 + W * 0.15, y0 - roofH * 0.5],
+          [x4 - W * 0.15, y0 - roofH * 0.5],
+          [x4, y0],
+          // Back gable pitch → ridge → handle
+          [x4 + L/2 - handleW/2, y0 - roofH + handleH],
+          [x4 + L/2 - handleW/2, y0 - roofH],
+          [x4 + L/2 + handleW/2, y0 - roofH],
+          [x4 + L/2 + handleW/2, y0 - roofH + handleH],
+          [x5, y0],
+          // Right edge down
+          [x5, y1],
+          // Bottom flaps
+          [x5, y1 + baseFlap],
+          [x4, y1 + baseFlap],
+          [x4, y1],
+          [x4, y1 + baseFlap],
+          [x3, y1 + baseFlap],
+          [x3, y1],
+          [x3, y1 + baseFlap * 0.72],
+          [x2, y1 + baseFlap * 0.72],
+          [x2, y1],
+          [x2, y1 + baseFlap],
+          [x1, y1 + baseFlap],
+          [x1, y1],
+          [x0, y1 - 4],
         ];
         addCut(pts, true);
 
+      // ----------------------------------------------------------------------
+      // I. RETAIL SHOPPING BAG (GUSSET BAG)
+      // Layout: front | gusset | back | gusset (+ top/bottom seals)
+      // L=bag width (front panel), W=gusset depth, H=bag height
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "bag") {
-        const topSeal = Math.min(H * 0.08, 20);
-        const botGusset = Math.min(W, H * 0.12);
+        const topSeal = Math.min(H * 0.08, 20);  // top fold-over seal
+        const botGusset = Math.min(W, H * 0.12); // bottom gusset triangle
         const handleHole = { w: Math.min(L * 0.4, 60), h: Math.min(topSeal * 0.55, 10) };
         const handleOffY = topSeal * 0.3;
-        const x0 = 0, x1 = L, x2 = L + W, x3 = 2 * L + W, x4 = 2 * L + 2 * W;
+
+        // X layout: front | left-gusset | back | right-gusset
+        const x0 = 0, x1 = L, x2 = L + W, x3 = 2*L + W, x4 = 2*L + 2*W;
         const y0 = 0, y1 = H;
 
         addPanel(x0, y0, L, H, "FRONT");
         addPanel(x1, y0, W, H, "GUSSET L", true);
         addPanel(x2, y0, L, H, "BACK");
         addPanel(x3, y0, W, H, "GUSSET R", true);
-        addCrease(x4, y0, x4, y1);
+        addCrease(x4, y0, x4, y1);  // glue tab fold crease
+
+        // Vertical fold creases
         addCrease(x1, y0, x1, y1);
         addCrease(x2, y0, x2, y1);
         addCrease(x3, y0, x3, y1);
-        addCrease(x1 + W / 2, y0, x1 + W / 2, y1);
-        addCrease(x3 + W / 2, y0, x3 + W / 2, y1);
+
+        // Gusset fold creases (vertical center of each gusset)
+        addCrease(x1 + W/2, y0, x1 + W/2, y1);  // left gusset center fold
+        addCrease(x3 + W/2, y0, x3 + W/2, y1);  // right gusset center fold
+
+        // Top seal crease
         addCrease(x0, y0 + topSeal, x4, y0 + topSeal);
+        // Bottom gusset crease
         addCrease(x0, y1 - botGusset, x4, y1 - botGusset);
 
-        const hx1 = x0 + (L - handleHole.w) / 2, hx2 = hx1 + handleHole.w, hy = y0 + handleOffY;
+        // Handle holes in top seal area
+        const hx1 = x0 + (L - handleHole.w) / 2;
+        const hx2 = hx1 + handleHole.w;
+        const hy  = y0 + handleOffY;
         addCut([[hx1, hy], [hx2, hy], [hx2, hy + handleHole.h], [hx1, hy + handleHole.h]], true, true);
-        const hx3 = x2 + (L - handleHole.w) / 2, hx4 = hx3 + handleHole.w;
+        const hx3 = x2 + (L - handleHole.w) / 2;
+        const hx4 = hx3 + handleHole.w;
         addCut([[hx3, hy], [hx4, hy], [hx4, hy + handleHole.h], [hx3, hy + handleHole.h]], true, true);
 
-        addCut([[x0, y0], [x4, y0], [x4 + g, y0 + 3], [x4 + g, y1 - 3], [x4, y1], [x0, y1]], true);
+        // Glue tab on right edge
+        addCut([
+          [x0, y0], [x4, y0], [x4 + g, y0 + 3], [x4 + g, y1 - 3],
+          [x4, y1], [x0, y1]
+        ], true);
 
+      // ----------------------------------------------------------------------
+      // J. COUNTER DISPLAY BOX / PDQ (Retail SRP)
+      // Open-front tray with back header panel
+      // L=width, W=depth, H=body height + header height
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "pdq") {
-        const headerH = Math.min(H * 0.35, 80);
-        const bodyH = H - headerH;
-        const wallH = W;
+        const headerH = Math.min(H * 0.35, 80);  // header above tray opening
+        const bodyH   = H - headerH;
+        const wallH   = W;  // depth = wall height on sides
+        // Cross-shaped: center is base L×bodyH, sides fold up, header folds back
         const wallBev = Math.min(8, wallH * 0.2);
 
+        // Base (bottom of tray)
         addPanel(wallH, 0, L, bodyH, "TRAY BASE");
+        // Side walls
         addPanel(0, 0, wallH, bodyH, "WALL L");
         addPanel(wallH + L, 0, wallH, bodyH, "WALL R");
+        // Back wall
         addPanel(wallH, -wallH, L, wallH, "BACK WALL");
+        // Header panel
         addPanel(wallH, -wallH - headerH, L, headerH, "HEADER");
 
         addKeylineBox(wallH, 0, L, bodyH);
         addKeylineBox(wallH, -wallH, L, wallH);
         addKeylineBox(wallH, -wallH - headerH, L, headerH);
 
-        addCrease(wallH, 0, wallH + L, 0);
-        addCrease(wallH, 0, wallH, bodyH);
-        addCrease(wallH + L, 0, wallH + L, bodyH);
-        addCrease(wallH, -wallH, wallH + L, -wallH);
+        // Crease lines (only on actual fold lines, never on cut edges)
+        addCrease(wallH, 0, wallH + L, 0);           // base top edge (back wall fold)
+        addCrease(wallH, 0, wallH, bodyH);           // base left (left wall fold)
+        addCrease(wallH + L, 0, wallH + L, bodyH);   // base right (right wall fold)
+        addCrease(wallH, -wallH, wallH + L, -wallH); // back wall / header fold
 
-        addCut([
-          [wallH, -wallH - headerH], [wallH + L / 2 - 10, -wallH - headerH - 15],
-          [wallH + L / 2 + 10, -wallH - headerH - 15], [wallH + L, -wallH - headerH],
-          [wallH + L, -wallH], [wallH + L + wallH - wallBev, -wallBev],
-          [wallH + L + wallH, 0], [wallH + L + wallH, bodyH],
-          [wallH + L + wallH - wallBev, bodyH + wallBev], [wallH + L, bodyH],
-          [wallH, bodyH], [wallH - wallBev, bodyH + wallBev],
-          [0, bodyH], [0, 0], [wallBev, -wallBev], [wallH, -wallH]
-        ], true);
+        const pts = [
+          // Header top (with euro-slot)
+          [wallH, -wallH - headerH],
+          [wallH + L/2 - 10, -wallH - headerH - 15],
+          [wallH + L/2 + 10, -wallH - headerH - 15],
+          [wallH + L, -wallH - headerH],
+          // Header right, back wall right, base right edge, side wall right open
+          [wallH + L, -wallH],
+          [wallH + L + wallH - wallBev, -wallBev],
+          [wallH + L + wallH, 0],
+          [wallH + L + wallH, bodyH],
+          [wallH + L + wallH - wallBev, bodyH + wallBev],
+          // Base bottom right corner
+          [wallH + L, bodyH],
+          // Base bottom left
+          [wallH, bodyH],
+          [wallH - wallBev, bodyH + wallBev],
+          // Side wall left open
+          [0, bodyH],
+          [0, 0],
+          [wallBev, -wallBev],
+          [wallH, -wallH],
+          [wallH, -wallH - headerH],
+        ];
+        addCut(pts, true);
 
+      // ----------------------------------------------------------------------
+      // K. BOTTLE NECK HANGER / COLLAR (DIE TAG)
+      // L=width, W=neck circle diameter, H=total tag height
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "necktag") {
-        const neckR = Math.min(W / 2, L * 0.4);
-        const neckSlotW = neckR * 0.6;
+        const neckR    = Math.min(W / 2, L * 0.4);  // neck hole radius
+        const neckSlotW= neckR * 0.6;  // slot cut from center to top to drop over bottle
         const tagW = L, tagH = H;
-        const cx = tagW / 2, cy = neckR + 6;
+        const cx = tagW / 2, cy = neckR + 6;  // center of neck hole
 
         addPanel(0, 0, tagW, tagH, "NECK TAG");
         addKeylineBox(0, 0, tagW, tagH);
 
+        // Neck hole cut-out (circle)
         const neckPts = [];
         for (let a = 0; a <= 360; a += 10) {
           const rad = (a * Math.PI) / 180;
           neckPts.push([cx + neckR * Math.cos(rad), cy + neckR * Math.sin(rad)]);
         }
-        addCut(neckPts, true, true);
-        addCut([[cx - neckSlotW / 2, 0], [cx + neckSlotW / 2, 0], [cx + neckSlotW / 2, cy - neckR], [cx - neckSlotW / 2, cy - neckR]], true, true);
+        addCut(neckPts, true, true);  // isHole = true
+
+        // Slot cut from top edge down to neck hole (to drop over bottle)
+        addCut([[cx - neckSlotW/2, 0], [cx + neckSlotW/2, 0],
+                [cx + neckSlotW/2, cy - neckR], [cx - neckSlotW/2, cy - neckR]], true, true);
+
+        // Crease line across tag just below neck hole (fold-up collar)
         addCrease(0, cy + neckR + 4, tagW, cy + neckR + 4);
 
+        // Outer cut (rounded rectangle tag shape)
         const r = Math.min(6, tagW * 0.1);
         const tagPts = [];
         addArcPoints(tagPts, tagW - r, r, r, r, -90, 0, 6);
@@ -2270,30 +2383,57 @@
         addArcPoints(tagPts, r, tagH - r, r, r, 90, 180, 6);
         addArcPoints(tagPts, r, r, r, r, 180, 270, 6);
         addCut(tagPts, true);
+
+        // Euro-slot hang hole at top
         addCut([[cx - 7, 2], [cx + 7, 2], [cx + 7, 7], [cx - 7, 7]], true, true);
 
+      // ----------------------------------------------------------------------
+      // L. COMMERCIAL WALLET ENVELOPE (DL/C5 STYLE)
+      // L=width, W=spine/depth (unused, treated as 0), H=height
+      // Classic diamond/wallet back-flap envelope dieline
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "envelope") {
-        const flapH = Math.min(H * 0.38, L * 0.5);
-        const sealH = Math.min(H * 0.08, 10);
-        const sideV = Math.min(H * 0.44, L * 0.44);
+        const flapH = Math.min(H * 0.38, L * 0.5);  // pointed back flap height
+        const sealH = Math.min(H * 0.08, 10);        // bottom seal flap
+        const sideV = Math.min(H * 0.44, L * 0.44);  // side bevel
         const sideFlapW = Math.max(10, Math.min(g, L * 0.12));
 
         addPanel(0, sealH, L, H - sealH - flapH, "ENVELOPE BODY");
-        addCrease(0, sealH, L, sealH);
-        addCrease(0, H - flapH, L, H - flapH);
-        addCrease(0, sealH, 0, H - flapH);
-        addCrease(L, sealH, L, H - flapH);
+        // Fold creases
+        addCrease(0, sealH, L, sealH);              // bottom seal fold
+        addCrease(0, H - flapH, L, H - flapH);     // back flap fold
+        addCrease(0, sealH, 0, H - flapH);         // left side glue flap fold
+        addCrease(L, sealH, L, H - flapH);         // right side glue flap fold
 
+        // Cut outline with side glue flaps
         const midX = L / 2;
-        addCut([
-          [sideV, 0], [L - sideV, 0], [L, sealH],
-          [L + sideFlapW, sealH + 4], [L + sideFlapW, H - flapH - 4], [L, H - flapH],
-          [midX + sideV * 0.3, H - flapH * 0.4], [midX, H], [midX - sideV * 0.3, H - flapH * 0.4],
-          [0, H - flapH], [-sideFlapW, H - flapH - 4], [-sideFlapW, sealH + 4], [0, sealH]
-        ], true);
+        const ePts = [
+          [sideV, 0], [L - sideV, 0],
+          [L, sealH],
+          [L + sideFlapW, sealH + 4], [L + sideFlapW, H - flapH - 4],
+          [L, H - flapH],
+          [midX + sideV * 0.3, H - flapH * 0.4],
+          [midX, H],
+          [midX - sideV * 0.3, H - flapH * 0.4],
+          [0, H - flapH],
+          [-sideFlapW, H - flapH - 4], [-sideFlapW, sealH + 4],
+          [0, sealH],
+        ];
+        addCut(ePts, true);
 
+      // ----------------------------------------------------------------------
+      // M. FRENCH FRIES / SCOOP CARTON (tapered sleeve that folds into open-top cup)
+      // L=front face width (narrower at base), W=depth, H=height
+      // The dieline is a trapezoidal net: wider at top (open end), narrower at base.
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "fries") {
-        const topW = L, botW = L * 0.65, taper = (topW - botW) / 2, bodyH = H;
+        const topW  = L;              // top (open) face width
+        const botW  = L * 0.65;      // base face width (narrower)
+        const taper = (topW - botW) / 2;  // taper per side
+        const bodyH = H;
+        // Layout: left taper | front face | right taper | back face
+        // All as a flat net with crease at each vertical fold
+
         const x0 = 0, x1 = taper, x2 = taper + topW, x3 = taper + topW + taper, x4 = taper + topW + taper + topW;
         const y0 = 0, y1 = bodyH;
 
@@ -2304,23 +2444,44 @@
         addKeylineBox(x1, y0, topW, bodyH);
         addKeylineBox(x3, y0, topW, bodyH);
 
+        // Vertical crease lines (fold lines between panels)
         addCrease(x1, y0, x1, y1);
         addCrease(x2, y0, x2, y1);
         addCrease(x3, y0, x3, y1);
+
+        // Horizontal crease at top edge (fold for open-top lip)
         const lipH = Math.min(bodyH * 0.08, 10);
         addCrease(x0, y0 + lipH, x4, y0 + lipH);
+
+        // Bottom base crease (the tapered bottom closes as a lock)
         const baseLock = Math.min(W * 0.5, 15);
         addCrease(x1, y1, x2, y1);
 
-        addCut([
-          [x0, y0], [x4, y0], [x4 - taper, y1], [x3, y1], [x2, y1],
-          [x2 - 2, y1 + baseLock], [x1 + 2, y1 + baseLock], [x1, y1], [x0 + taper, y1]
-        ], true);
+        // Cut outline: tapered trapezoid net
+        const fpts = [
+          [x0, y0],           // top-left
+          [x4, y0],           // top-right
+          [x4 - taper, y1],   // bottom-right of back panel
+          [x3, y1],
+          [x2, y1],
+          [x2 - 2, y1 + baseLock],  // base lock tab on FRONT panel
+          [x1 + 2, y1 + baseLock],
+          [x1, y1],
+          [x0 + taper, y1],   // bottom-left
+        ];
+        addCut(fpts, true);
 
+      // ----------------------------------------------------------------------
+      // N. TAKEOUT FOOD PAIL / NOODLE BOX (OYSTER PAIL)
+      // L=front/back width, W=side width, H=height
+      // 4-panel tapered body + hinged lid flap + wire bail wire slot line
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "pail") {
-        const lidH = Math.min(H * 0.18, 30);
-        const tuck = Math.min(W * 0.5, 15);
-        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
+        // Pail body layout: left-side | front | right-side | back
+        // All panels taper (wider at top): modeled as rectangles for flat dieline.
+        const lidH  = Math.min(H * 0.18, 30);   // lid flap height
+        const tuck  = Math.min(W * 0.5, 15);    // bottom tuck/lock depth
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2*W + L, x5 = g + 2*W + 2*L;
         const y0 = 0, y1 = H;
 
         addPanel(x0, y0, g, H, "GLUE", true);
@@ -2333,62 +2494,116 @@
         addCrease(x2, y0, x2, y1);
         addCrease(x3, y0, x3, y1);
         addCrease(x4, y0, x4, y1);
+
+        // Top lid fold crease (at y0 = 0) and bottom tuck fold crease (at y1 = H)
         addCrease(x1, y0, x5, y0);
         addCrease(x1, y1, x5, y1);
 
+        // Bail wire slot (punched line near top)
         const wireY = y0 + lidH * 0.5;
-        addCut([[x2 + L * 0.1, wireY - 1], [x2 + L * 0.9, wireY - 1], [x2 + L * 0.9, wireY + 1], [x2 + L * 0.1, wireY + 1]], true, true);
-        addCut([[x4 + L * 0.1, wireY - 1], [x4 + L * 0.9, wireY - 1], [x4 + L * 0.9, wireY + 1], [x4 + L * 0.1, wireY + 1]], true, true);
+        addCut([[x2 + L * 0.1, wireY - 1], [x2 + L * 0.9, wireY - 1],
+                [x2 + L * 0.9, wireY + 1], [x2 + L * 0.1, wireY + 1]], true, true);
+        addCut([[x4 + L * 0.1, wireY - 1], [x4 + L * 0.9, wireY - 1],
+                [x4 + L * 0.9, wireY + 1], [x4 + L * 0.1, wireY + 1]], true, true);
 
-        addCut([
-          [x0, y0 + 4], [x1, y0], [x1, y0 - lidH], [x2, y0 - lidH], [x2, y0],
-          [x2, y0 - lidH * 0.5], [x3, y0 - lidH * 0.5], [x3, y0],
-          [x3, y0 - lidH], [x4, y0 - lidH], [x4, y0],
-          [x4, y0 - lidH * 0.5], [x5, y0 - lidH * 0.5], [x5, y0],
-          [x5, y1 - tuck], [x5 + 3, y1], [x4, y1 + tuck * 0.8],
-          [x4, y1 - tuck], [x3, y1 - tuck], [x3, y1 + tuck * 0.8],
-          [x2, y1 + tuck * 0.8], [x2, y1 - tuck], [x1, y1 - tuck],
-          [x1, y1 + tuck * 0.8], [x0 + 3, y1], [x0, y1 - 4]
-        ], true);
+        // Cut outline
+        const ppts = [
+          [x0, y0 + 4], [x1, y0],
+          [x1, y0 - lidH], [x2, y0 - lidH],  // lid flap
+          [x2, y0],
+          [x2, y0 - lidH * 0.5], [x3, y0 - lidH * 0.5], // side lid indentation
+          [x3, y0],
+          [x3, y0 - lidH], [x4, y0 - lidH],
+          [x4, y0],
+          [x4, y0 - lidH * 0.5], [x5, y0 - lidH * 0.5],
+          [x5, y0],
+          [x5, y1 - tuck],
+          [x5 + 3, y1], [x4, y1 + tuck * 0.8],  // bottom lock tuck
+          [x4, y1 - tuck], [x3, y1 - tuck],
+          [x3, y1 + tuck * 0.8], [x2, y1 + tuck * 0.8],
+          [x2, y1 - tuck], [x1, y1 - tuck],
+          [x1, y1 + tuck * 0.8], [x0 + 3, y1],
+          [x0, y1 - 4]
+        ];
+        addCut(ppts, true);
 
+      // ----------------------------------------------------------------------
+      // O. BOX PARTITION / GRID DIVIDER (FEFCO 0933)
+      // A set of interlocking slotted cardboard strips forming a grid.
+      // L=box length, W=box width, H=cell height; Cal=strip thickness
+      // Renders: one full-length strip + one full-width strip, with half-height slots
+      // ----------------------------------------------------------------------
       } else if (cfg.id === "divider") {
+        // Number of cells along L and W
         const cellsL = Math.max(2, Math.round(L / Math.max(30, W * 0.5)));
         const cellsW = Math.max(2, Math.round(W / Math.max(30, W * 0.5)));
-        const cellW = L / cellsL, cellD = W / cellsW;
-        const slotH = H / 2, slotW = cal, stripGap = 20;
+        const cellW  = L / cellsL;
+        const cellD  = W / cellsW;
+        const slotH  = H / 2;
+        const slotW  = cal;
+        const stripGap = 20;  // gap between the two strips shown
 
+        // Strip A: runs the full length L, has (cellsL - 1) slots from top (half height)
         const ax0 = 0, ax1 = L, ay0 = 0, ay1 = H;
         addPanel(ax0, ay0, L, H, "DIVIDER A");
+
         const ptsA = [[ax0, ay0]];
         for (let i = 1; i < cellsL; i++) {
           const sx = ax0 + cellW * i - slotW / 2;
-          ptsA.push([sx, ay0], [sx, ay0 + slotH], [sx + slotW, ay0 + slotH], [sx + slotW, ay0]);
+          ptsA.push([sx, ay0]);
+          ptsA.push([sx, ay0 + slotH]);
+          ptsA.push([sx + slotW, ay0 + slotH]);
+          ptsA.push([sx + slotW, ay0]);
         }
-        ptsA.push([ax1, ay0], [ax1, ay1], [ax0, ay1]);
+        ptsA.push([ax1, ay0]);
+        ptsA.push([ax1, ay1]);
+        ptsA.push([ax0, ay1]);
         addCut(ptsA, true);
-        for (let i = 1; i < cellsL; i++) addCrease(ax0 + cellW * i, ay0 + slotH, ax0 + cellW * i, ay1);
 
-        const bx0 = 0, bx1 = W, by0 = ay1 + stripGap, by1 = ay1 + stripGap + H;
+        for (let i = 1; i < cellsL; i++) {
+          addCrease(ax0 + cellW * i, ay0 + slotH, ax0 + cellW * i, ay1);
+        }
+
+        // Strip B: runs the full width W, has (cellsW - 1) slots from bottom (half height)
+        const bx0 = 0, bx1 = W;
+        const by0 = ay1 + stripGap, by1 = ay1 + stripGap + H;
         addPanel(bx0, by0, W, H, "DIVIDER B");
+
         const ptsB = [[bx0, by1]];
         for (let i = 1; i < cellsW; i++) {
           const sx = bx0 + cellD * i - slotW / 2;
-          ptsB.push([sx, by1], [sx, by1 - slotH], [sx + slotW, by1 - slotH], [sx + slotW, by1]);
+          ptsB.push([sx, by1]);
+          ptsB.push([sx, by1 - slotH]);
+          ptsB.push([sx + slotW, by1 - slotH]);
+          ptsB.push([sx + slotW, by1]);
         }
-        ptsB.push([bx1, by1], [bx1, by0], [bx0, by0]);
+        ptsB.push([bx1, by1]);
+        ptsB.push([bx1, by0]);
+        ptsB.push([bx0, by0]);
         addCut(ptsB, true);
-        for (let i = 1; i < cellsW; i++) addCrease(bx0 + cellD * i, by0, bx0 + cellD * i, by1 - slotH);
 
+        for (let i = 1; i < cellsW; i++) {
+          addCrease(bx0 + cellD * i, by0, bx0 + cellD * i, by1 - slotH);
+        }
+
+      // ----------------------------------------------------------------------
+      // DEFAULT FALLBACK — Generic 4-panel box with top/bottom flaps
       // ----------------------------------------------------------------------
       // P. MCDONALD'S PACKAGING TEMPLATES (8 PRODUCTS)
       // ----------------------------------------------------------------------
+
+      // P1. Burger Clamshell Box (Big Mac / Quarter Pounder) — Hinged Clamshell
       } else if (cfg.id === "mcd_burger_clamshell") {
         const wallH = Math.max(20, H * 0.5);
         const hingeW = Math.max(12, H * 0.25);
         const lockH = Math.max(12, t);
         const ear = Math.min(W * 0.35, wallH * 0.8);
+
+        // Base tray (top half) + Hinge + Lid (bottom half)
         const x0 = 0, x1 = wallH, x2 = wallH + L, x3 = 2 * wallH + L;
-        const y0 = 0, y1 = wallH, y2 = wallH + W, y3 = y2 + hingeW, y4 = y3 + W, y5 = y4 + wallH;
+        const y0 = 0, y1 = wallH, y2 = wallH + W;           // Base
+        const y3 = y2 + hingeW;                              // Hinge spine
+        const y4 = y3 + W, y5 = y4 + wallH;                  // Lid
 
         addPanel(x1, y1, L, W, "BASE TRAY");
         addPanel(x1, y2, L, hingeW, "HINGE", true);
@@ -2401,6 +2616,7 @@
         addKeylineBox(x1, y4, L, wallH);
         applyFrontWindow(x1, y3, L, W);
 
+        // Creases (strictly internal folds)
         addCrease(x1, y1, x2, y1);
         addCrease(x1, y2, x2, y2);
         addCrease(x1, y3, x2, y3);
@@ -2410,25 +2626,38 @@
         addCrease(x1, y3, x1, y4);
         addCrease(x2, y3, x2, y4);
 
+        // Front locking tab crease
         const tabW = Math.min(L * 0.42, 42);
         const midX = (x1 + x2) / 2;
         addCrease(midX - tabW / 2, y5, midX + tabW / 2, y5);
 
-        addCut([
+        // Build clean non-self-intersecting clamshell perimeter
+        const clamPts = [
           [x1 + 4, y0], [x2 - 4, y0], [x2, y1],
           [x3, y1 + 4], [x3, y2 - 4], [x2, y2],
           [x2 + ear, y2 + 2], [x2 + ear, y3 - 2], [x2, y3],
           [x3 - 3, y3 + 4], [x3 - 3, y4 - 4], [x2, y4],
-          [x2 - 4, y5], [midX + tabW / 2, y5], [midX + tabW / 2 - 4, y5 + lockH],
-          [midX - tabW / 2 + 4, y5 + lockH], [midX - tabW / 2, y5], [x1 + 4, y5], [x1, y4],
+          [x2 - 4, y5],
+          [midX + tabW / 2, y5],
+          [midX + tabW / 2 - 4, y5 + lockH],
+          [midX - tabW / 2 + 4, y5 + lockH],
+          [midX - tabW / 2, y5],
+          [x1 + 4, y5], [x1, y4],
           [x0 + 3, y4 - 4], [x0 + 3, y3 + 4], [x1, y3],
           [x1 - ear, y3 - 2], [x1 - ear, y2 + 2], [x1, y2],
           [x0, y2 - 4], [x0, y1 + 4], [x1, y1]
-        ], true);
+        ];
+        addCut(clamPts, true);
 
+      // P2. McDonald's French Fries Carton (Iconic Curved Scoop + Arch Back)
       } else if (cfg.id === "mcd_fries") {
-        const botW = L * 0.72, taper = (L - botW) / 2, sideW = W;
-        const archH = Math.min(26, H * 0.24), scoopD = Math.min(18, H * 0.16), botArc = Math.min(14, W * 0.45);
+        const botW = L * 0.72;
+        const taper = (L - botW) / 2;
+        const sideW = W;
+        const archH = Math.min(26, H * 0.24);
+        const scoopD = Math.min(18, H * 0.16);
+        const botArc = Math.min(14, W * 0.45);
+
         const x0 = 0, x1 = g, x2 = g + sideW, x3 = g + sideW + L, x4 = g + 2 * sideW + L, x5 = g + 2 * sideW + 2 * L;
         const y0 = 0, y1 = H;
 
@@ -2438,28 +2667,37 @@
         addPanel(x3, y0, sideW, H, "SIDE R");
         addPanel(x4, y0, L, H, "BACK ARCH");
 
+        // Vertical tapered creases
         addCrease(x1, y0, x1 + taper * 0.3, y1);
         addCrease(x2, y0, x2 + taper, y1);
         addCrease(x3, y0, x3 - taper, y1);
         addCrease(x4, y0, x4 + taper, y1);
 
-        const botCrease = [], botCreaseBack = [];
+        // Bottom curved pinch-fold creases
+        const botCrease = [];
         addArcPoints(botCrease, (x2 + x3) / 2, y1, (L - 2 * taper) / 2, -botArc, 0, 180, 12);
         addCreasePath(botCrease, false);
+        const botCreaseBack = [];
         addArcPoints(botCreaseBack, (x4 + x5) / 2, y1, (L - 2 * taper) / 2, -botArc, 0, 180, 12);
         addCreasePath(botCreaseBack, false);
 
+        // Build cut outline with front scoop dip and tall back arch
         const fpts = [[x0, y0 + 5], [x1, y0], [x2, y0]];
+        // Front concave scoop
         addArcPoints(fpts, (x2 + x3) / 2, y0, L / 2, scoopD, 180, 0, 14);
         fpts.push([x3, y0], [x4, y0]);
+        // Back convex tall arch
         addArcPoints(fpts, (x4 + x5) / 2, y0, L / 2, -archH, 180, 0, 14);
         fpts.push([x5, y0], [x5 - taper, y1]);
+        // Bottom flap on back
         addArcPoints(fpts, (x4 + x5) / 2, y1, (L - 2 * taper) / 2, botArc, 0, 180, 12);
         fpts.push([x4 + taper, y1], [x3 - taper, y1], [x2 + taper, y1], [x1 + taper * 0.3, y1], [x0, y1 - 5]);
         addCut(fpts, true);
 
+      // P3. McNuggets Hinged Box (6 / 9 / 20 pc)
       } else if (cfg.id === "mcd_nuggets") {
-        const wallH = H, tuck = Math.min(18, wallH * 0.5);
+        const wallH = H;
+        const tuck = Math.min(18, wallH * 0.5);
         const x0 = 0, x1 = wallH, x2 = wallH + L, x3 = 2 * wallH + L;
         const y0 = 0, y1 = wallH, y2 = wallH + W, y3 = 2 * wallH + W, y4 = 2 * wallH + 2 * W;
 
@@ -2478,14 +2716,17 @@
         addCrease(x2, y1, x2, y2);
 
         const ear = Math.min(W * 0.4, wallH * 0.85);
-        addCut([
-          [x1, y0], [x2, y0], [x2, y1], [x3, y1 + 3], [x3, y2 - 3], [x2, y2],
+        const npts = [
+          [x1, y0], [x2, y0], [x2, y1],
+          [x3, y1 + 3], [x3, y2 - 3], [x2, y2],
           [x2 + ear, y2 + 3], [x2 + ear, y3 - 3], [x2, y3],
           [x2, y4], [x2 - 4, y4 + tuck], [x1 + 4, y4 + tuck], [x1, y4],
           [x1, y3], [x1 - ear, y3 - 3], [x1 - ear, y2 + 3], [x1, y2],
           [x0, y2 - 3], [x0, y1 + 3], [x1, y1]
-        ], true);
+        ];
+        addCut(npts, true);
 
+      // P4. Happy Meal Gable Carry Box
       } else if (cfg.id === "mcd_happymeal") {
         const roofH = Math.min(H * 0.34, W * 0.65, 58);
         const handleW = Math.min(L * 0.48, 72);
@@ -2511,16 +2752,18 @@
         addCrease(x1, y0, x5, y0);
         addCrease(x1, y1, x5, y1);
 
+        // Gable roof pitch creases
         addCrease(x2, y0, x2 + L / 2, y0 - roofH);
         addCrease(x3, y0, x2 + L / 2, y0 - roofH);
         addCrease(x4, y0, x4 + L / 2, y0 - roofH);
         addCrease(x5, y0, x4 + L / 2, y0 - roofH);
 
+        // Handle slot cutouts on front and back gables
         const fCx = x2 + L / 2, bCx = x4 + L / 2, hY = y0 - roofH + handleH * 0.45;
         addCut([[fCx - handleW * 0.35, hY - 3], [fCx + handleW * 0.35, hY - 3], [fCx + handleW * 0.35, hY + 4], [fCx - handleW * 0.35, hY + 4]], true, true);
         addCut([[bCx - handleW * 0.35, hY - 3], [bCx + handleW * 0.35, hY - 3], [bCx + handleW * 0.35, hY + 4], [bCx - handleW * 0.35, hY + 4]], true, true);
 
-        addCut([
+        const hpts = [
           [x0, y0 + 4], [x1, y0],
           [x1 + W * 0.15, y0 - roofH * 0.45], [x2 - W * 0.15, y0 - roofH * 0.45], [x2, y0],
           [fCx - handleW / 2, y0 - roofH + handleH], [fCx - handleW / 2, y0 - roofH],
@@ -2528,12 +2771,16 @@
           [x3 + W * 0.15, y0 - roofH * 0.45], [x4 - W * 0.15, y0 - roofH * 0.45], [x4, y0],
           [bCx - handleW / 2, y0 - roofH + handleH], [bCx - handleW / 2, y0 - roofH],
           [bCx + handleW / 2, y0 - roofH], [bCx + handleW / 2, y0 - roofH + handleH], [x5, y0],
-          [x5, y1], [x5, y1 + baseFlap], [x4, y1 + baseFlap], [x4, y1],
+          [x5, y1],
+          [x5, y1 + baseFlap], [x4, y1 + baseFlap], [x4, y1],
           [x4, y1 + baseFlap * 0.75], [x3, y1 + baseFlap * 0.75], [x3, y1],
           [x3, y1 + baseFlap], [x2, y1 + baseFlap], [x2, y1],
-          [x2, y1 + baseFlap * 0.75], [x1, y1 + baseFlap * 0.75], [x1, y1], [x0, y1 - 4]
-        ], true);
+          [x2, y1 + baseFlap * 0.75], [x1, y1 + baseFlap * 0.75], [x1, y1],
+          [x0, y1 - 4]
+        ];
+        addCut(hpts, true);
 
+      // P5. Baked Apple Pie Tuck Carton (Slim Sleeve with Thumb Notch & Vent)
       } else if (cfg.id === "mcd_pie") {
         const x0 = 0, x1 = g, x2 = g + H, x3 = g + H + W, x4 = g + 2 * H + W, x5 = g + 2 * H + 2 * W;
         const y0 = 0, y1 = L;
@@ -2559,15 +2806,31 @@
         addCrease(x2, y0 - flapD, x3, y0 - flapD);
         addCrease(x4, y1 + flapD, x5, y1 + flapD);
 
-        const ppts = [[x0, y0 + 3], [x1, y0], [x1, y0 - flapD * 0.7], [x2, y0 - flapD * 0.7], [x2, y0], [x2, y0 - flapD]];
+        const ppts = [
+          [x0, y0 + 3], [x1, y0],
+          [x1, y0 - flapD * 0.7], [x2, y0 - flapD * 0.7], [x2, y0],
+          [x2, y0 - flapD],
+        ];
         addArcPoints(ppts, x2 + tuckR, y0 - flapD - t * 0.6 + tuckR, tuckR, tuckR, 180, 270, 4);
         addArcPoints(ppts, x3 - tuckR, y0 - flapD - t * 0.6 + tuckR, tuckR, tuckR, 270, 360, 4);
-        ppts.push([x3, y0 - flapD], [x3, y0], [x3, y0 - flapD * 0.7], [x4, y0 - flapD * 0.7], [x4, y0], [x5, y0], [x5, y1], [x5, y1 + flapD]);
+        ppts.push(
+          [x3, y0 - flapD], [x3, y0],
+          [x3, y0 - flapD * 0.7], [x4, y0 - flapD * 0.7], [x4, y0],
+          [x5, y0], [x5, y1],
+          [x5, y1 + flapD]
+        );
         addArcPoints(ppts, x5 - tuckR, y1 + flapD + t * 0.6 - tuckR, tuckR, tuckR, 0, 90, 4);
         addArcPoints(ppts, x4 + tuckR, y1 + flapD + t * 0.6 - tuckR, tuckR, tuckR, 90, 180, 4);
-        ppts.push([x4, y1 + flapD], [x4, y1], [x4, y1 + flapD * 0.7], [x3, y1 + flapD * 0.7], [x3, y1], [x2, y1], [x2, y1 + flapD * 0.7], [x1, y1 + flapD * 0.7], [x1, y1], [x0, y1 - 3]);
+        ppts.push(
+          [x4, y1 + flapD], [x4, y1],
+          [x4, y1 + flapD * 0.7], [x3, y1 + flapD * 0.7], [x3, y1],
+          [x2, y1],
+          [x2, y1 + flapD * 0.7], [x1, y1 + flapD * 0.7], [x1, y1],
+          [x0, y1 - 3]
+        );
         addCut(ppts, true);
 
+      // P6. McDonald's Takeout SOS Paper Bag
       } else if (cfg.id === "mcd_takeout_bag") {
         const topLip = Math.min(18, H * 0.08);
         const botFold = Math.min(W * 0.55, H * 0.25);
@@ -2584,10 +2847,13 @@
         addCrease(x2, y0, x2, y1);
         addCrease(x3, y0, x3, y1);
         addCrease(x4, y0, x4, y1);
+        // Gusset center folds
         addCrease(x1 + W / 2, y0, x1 + W / 2, y1);
         addCrease(x3 + W / 2, y0, x3 + W / 2, y1);
+        // Top fold-over lip and SOS bottom fold
         addCrease(x0, y0 + topLip, x4, y0 + topLip);
         addCrease(x0, y1 - botFold, x4, y1 - botFold);
+        // SOS diagonal V-folds at bottom of gussets
         addCrease(x1, y1 - botFold, x1 + W / 2, y1);
         addCrease(x2, y1 - botFold, x1 + W / 2, y1);
         addCrease(x3, y1 - botFold, x3 + W / 2, y1);
@@ -2595,6 +2861,7 @@
 
         addCut([[x0, y0], [x4, y0], [x4 + g, y0 + 4], [x4 + g, y1 - 4], [x4, y1], [x0, y1]], true);
 
+      // P7. 4-Cup Drink Carrier Tray
       } else if (cfg.id === "mcd_drink_carrier") {
         const wallH = H;
         const cupR = Math.min(L, W) * 0.17;
@@ -2608,8 +2875,10 @@
         addCrease(wallH, wallH + W, wallH + L, wallH + W);
         addCrease(wallH, wallH, wallH, wallH + W);
         addCrease(wallH + L, wallH, wallH + L, wallH + W);
+        // Center divider fold crease
         addCrease(wallH + L / 2, wallH, wallH + L / 2, wallH + W);
 
+        // 4 circular cup-well cutouts
         const centers = [
           [wallH + L * 0.27, wallH + W * 0.27],
           [wallH + L * 0.73, wallH + W * 0.27],
@@ -2629,6 +2898,7 @@
           [0, wallH + W - 6], [0, wallH + 6], [wallH, wallH]
         ], true);
 
+      // P8. McWrap / Burrito Tear-Strip Sleeve
       } else if (cfg.id === "mcd_wrap_sleeve") {
         const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
         const y0 = 0, y1 = H;
@@ -2648,6 +2918,7 @@
         addCrease(x3, y0, x3, y1);
         addCrease(x4, y0, x4, y1);
         addCrease(x1, y1, x5, y1);
+        // Tear-strip horizontal score across all 4 panels
         addCrease(x1, tearY, x5, tearY);
 
         addCut([
@@ -2659,629 +2930,11 @@
           [x0, y1 - 4]
         ], true);
 
-      // ======================================================================
-      // Q. ADVERTISING FLAGS (ALL TYPES)
-      //    L = Flag Width, W = Pole Sleeve / Pocket Width, H = Flag Height
-      // ======================================================================
-      } else if (cfg.id.startsWith("flag_")) {
-        const pocketW = Math.max(15, W);
-        const hem = Math.max(12, Math.min(25, L * 0.03));
-
-        // 1. Feather Flag (Convex Top Curve, Swept Fly Edge)
-        if (cfg.id === "flag_feather") {
-          const topArc = cubicBezierPts([0, H * 0.35], [0, -H * 0.04], [L * 0.78, -H * 0.05], [L, H * 0.14], 20);
-          const flyArc = cubicBezierPts([L, H * 0.14], [L * 1.05, H * 0.45], [L * 0.94, H * 0.78], [L * 0.86, H], 18);
-          const pts = [[0, H], [0, H * 0.35]].concat(topArc.slice(1)).concat(flyArc.slice(1)).concat([[pocketW, H * 0.92], [pocketW, H]]);
-          addCut(pts, true);
-
-          // Pole pocket stitch line & visual artwork safe box
-          const pocketCrease = cubicBezierPts([pocketW, H * 0.92], [pocketW * 1.1, H * 0.4], [pocketW * 1.3, 0.06 * H], [L * 0.85, H * 0.15], 18);
-          addCreasePath(pocketCrease, false);
-          addCrease(pocketW + hem, H * 0.92 - hem, L * 0.86 - hem, H - hem);
-
-          addPanel(pocketW + hem, H * 0.18, L * 0.82 - pocketW, H * 0.72, "FEATHER FLAG GRAPHIC");
-          addKeylineBox(pocketW + hem, H * 0.18, L * 0.82 - pocketW, H * 0.72);
-          addGrommetHole(pocketW * 0.5, H - 35, 7);
-
-        // 2. Teardrop Flag (Inverted Droplet with Curved Top Pole Sleeve)
-        } else if (cfg.id === "flag_teardrop") {
-          const leftSweep = cubicBezierPts([pocketW * 0.8, H], [-L * 0.18, H * 0.52], [-L * 0.06, -H * 0.05], [L * 0.54, 0], 22);
-          const rightSweep = cubicBezierPts([L * 0.54, 0], [L * 1.05, H * 0.06], [L * 1.04, H * 0.56], [L * 0.42, H * 0.93], 22);
-          const pts = [[0, H], [0, H * 0.85], [pocketW * 0.8, H]].concat(leftSweep.slice(1)).concat(rightSweep.slice(1)).concat([[pocketW * 1.4, H]]);
-          addCut(pts, true);
-
-          const sleeveCurve = cubicBezierPts([pocketW * 0.8, H], [pocketW * 0.4, H * 0.52], [pocketW * 0.6, H * 0.08], [L * 0.54, pocketW], 20);
-          addCreasePath(sleeveCurve, false);
-          addPanel(L * 0.14, H * 0.16, L * 0.72, H * 0.66, "TEARDROP GRAPHIC");
-          addKeylineBox(L * 0.14, H * 0.16, L * 0.72, H * 0.66);
-          addGrommetHole(pocketW * 0.5, H - 30, 7);
-
-        // 3. Blade Flag (Concave Bottom Arc)
-        } else if (cfg.id === "flag_blade_concave") {
-          const topArc = cubicBezierPts([0, H * 0.3], [0, -H * 0.03], [L * 0.75, -H * 0.03], [L, H * 0.12], 18);
-          const botArc = cubicBezierPts([L, H * 0.96], [L * 0.65, H * 0.86], [L * 0.35, H * 0.86], [pocketW, H], 14);
-          const pts = [[0, H], [0, H * 0.3]].concat(topArc.slice(1)).concat([[L, H * 0.96]]).concat(botArc.slice(1));
-          addCut(pts, true);
-
-          addCrease(pocketW, H, pocketW, H * 0.25);
-          addPanel(pocketW + hem, H * 0.15, L - pocketW - 2 * hem, H * 0.72, "BLADE CONCAVE");
-          addKeylineBox(pocketW + hem, H * 0.15, L - pocketW - 2 * hem, H * 0.72);
-          addGrommetHole(pocketW * 0.5, H - 30, 7);
-
-        // 4. Blade Flag (Angled Slash Cut)
-        } else if (cfg.id === "flag_blade_angled") {
-          const topArc = cubicBezierPts([0, H * 0.28], [0, -H * 0.03], [L * 0.78, -H * 0.03], [L, H * 0.1], 18);
-          const pts = [[0, H], [0, H * 0.28]].concat(topArc.slice(1)).concat([[L, H * 0.84], [pocketW, H]]);
-          addCut(pts, true);
-
-          addCrease(pocketW, H, pocketW, H * 0.22);
-          addPanel(pocketW + hem, H * 0.14, L - pocketW - 2 * hem, H * 0.7, "BLADE ANGLED");
-          addKeylineBox(pocketW + hem, H * 0.14, L - pocketW - 2 * hem, H * 0.7);
-          addGrommetHole(pocketW * 0.5, H - 30, 7);
-
-        // 5. L-Shape Rectangular Flag (Telescopic Top Arm + Pole Sleeve)
-        } else if (cfg.id === "flag_l_shape") {
-          const topArmH = Math.max(25, pocketW * 0.85);
-          addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-          addCrease(pocketW, 0, pocketW, H);
-          addCrease(pocketW, topArmH, L, topArmH);
-          addCrease(L - hem, topArmH, L - hem, H - hem);
-          addCrease(pocketW, H - hem, L, H - hem);
-
-          addPanel(0, 0, pocketW, H, "POLE POCKET", true);
-          addPanel(pocketW, topArmH, L - pocketW - hem, H - topArmH - hem, "L-SHAPE FLAG");
-          addKeylineBox(pocketW, topArmH, L - pocketW - hem, H - topArmH - hem);
-          addGrommetHole(pocketW * 0.5, H - 35, 7);
-
-        // 6. Shark Fin / Wing Banner Flag
-        } else if (cfg.id === "flag_sharkfin") {
-          const finCurve = cubicBezierPts([0, H], [-L * 0.05, H * 0.45], [L * 0.25, H * 0.02], [L, 0], 20);
-          const trailCurve = cubicBezierPts([L, 0], [L * 0.92, H * 0.42], [L * 0.96, H * 0.78], [L * 0.88, H * 0.94], 18);
-          const pts = finCurve.concat(trailCurve.slice(1)).concat([[pocketW, H]]);
-          addCut(pts, true);
-
-          addCrease(pocketW, H, pocketW + L * 0.12, H * 0.35);
-          addPanel(L * 0.2, H * 0.25, L * 0.68, H * 0.62, "SHARK FIN FLAG");
-          addKeylineBox(L * 0.2, H * 0.25, L * 0.68, H * 0.62);
-          addGrommetHole(pocketW * 0.5, H - 30, 7);
-
-        // 7. Bowhead / Sail Curve Flag
-        } else if (cfg.id === "flag_bowhead") {
-          const topArc = cubicBezierPts([0, H * 0.4], [0, -H * 0.06], [L * 0.85, -H * 0.06], [L, H * 0.25], 20);
-          const botCurve = cubicBezierPts([L, H * 0.25], [L * 1.04, H * 0.65], [L * 0.78, H * 0.95], [pocketW, H], 18);
-          const pts = [[0, H], [0, H * 0.4]].concat(topArc.slice(1)).concat(botCurve.slice(1));
-          addCut(pts, true);
-
-          addCrease(pocketW, H, pocketW, H * 0.35);
-          addPanel(pocketW + hem, H * 0.2, L * 0.8 - pocketW, H * 0.65, "BOWHEAD SAIL FLAG");
-          addKeylineBox(pocketW + hem, H * 0.2, L * 0.8 - pocketW, H * 0.65);
-          addGrommetHole(pocketW * 0.5, H - 30, 7);
-
-        // 8. Block / Pole-Arm Rectangular Flag
-        } else if (cfg.id === "flag_block_rect") {
-          addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-          addCrease(pocketW, 0, pocketW, H);
-          addCrease(L - hem, 0, L - hem, H);
-          addCrease(0, hem, L, hem);
-          addCrease(0, H - hem, L, H - hem);
-
-          addPanel(0, 0, pocketW, H, "HOIST SLEEVE", true);
-          addPanel(pocketW, hem, L - pocketW - hem, H - 2 * hem, "BLOCK FLAG");
-          addKeylineBox(pocketW, hem, L - pocketW - hem, H - 2 * hem);
-          addGrommetHole(pocketW * 0.5, hem + 25, 7);
-          addGrommetHole(pocketW * 0.5, H - hem - 25, 7);
-
-        // 9. Street Lamp Post Avenue Banner (Top & Bottom Pole Pockets)
-        } else if (cfg.id === "flag_lamp_post") {
-          const pH = Math.max(40, pocketW);
-          addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-          addCrease(0, pH, L, pH);
-          addCrease(0, H - pH, L, H - pH);
-          addCrease(hem, pH, hem, H - pH);
-          addCrease(L - hem, pH, L - hem, H - pH);
-
-          addPanel(0, 0, L, pH, "TOP POLE POCKET", true);
-          addPanel(hem, pH, L - 2 * hem, H - 2 * pH, "AVENUE POLE BANNER");
-          addPanel(0, H - pH, L, pH, "BOTTOM POLE POCKET", true);
-          addKeylineBox(hem, pH, L - 2 * hem, H - 2 * pH);
-          addGrommetHole(25, pH + 25, 6);
-          addGrommetHole(25, H - pH - 25, 6);
-
-        // 10. Backpack Walking Promo Flag
-        } else if (cfg.id === "flag_backpack") {
-          const topArc = cubicBezierPts([0, H * 0.32], [0, -H * 0.04], [L * 0.8, -H * 0.04], [L, H * 0.16], 16);
-          const pts = [[0, H], [0, H * 0.32]].concat(topArc.slice(1)).concat([[L * 0.92, H * 0.92], [pocketW, H]]);
-          addCut(pts, true);
-          addCrease(pocketW, H, pocketW, H * 0.25);
-          addPanel(pocketW + 10, H * 0.18, L * 0.82 - pocketW, H * 0.68, "BACKPACK FLAG");
-          addKeylineBox(pocketW + 10, H * 0.18, L * 0.82 - pocketW, H * 0.68);
-
-        // 11. Desktop / Counter Mini Advertising Flag
-        } else if (cfg.id === "flag_table_mini") {
-          addCut([[0, 0], [L, 0], [L, H * 0.52], [0, H * 0.52]], true);
-          addCrease(pocketW, 0, pocketW, H * 0.52);
-          addPanel(0, 0, pocketW, H * 0.52, "SLEEVE", true);
-          addPanel(pocketW, 0, L - pocketW, H * 0.52, "MINI TABLE FLAG");
-          addKeylineBox(pocketW, 0, L - pocketW, H * 0.52);
-
-        // 12. Triangular Bunting Pennant String Flag (4 Pennants on Header Tape)
-        } else if (cfg.id === "flag_bunting_pennant") {
-          const count = 4;
-          const gap = 25;
-          const tapeH = Math.max(18, pocketW);
-          const totalW = count * L + (count - 1) * gap;
-          const pts = [[0, 0], [totalW, 0], [totalW, tapeH]];
-          for (let i = count - 1; i >= 0; i--) {
-            const sx = i * (L + gap);
-            pts.push([sx + L, tapeH], [sx + L / 2, tapeH + H], [sx, tapeH]);
-            addPanel(sx + L * 0.2, tapeH + H * 0.1, L * 0.6, H * 0.4, `PENNANT ${i + 1}`, true);
-          }
-          pts.push([0, tapeH]);
-          addCut(pts, true);
-          addCrease(0, tapeH, totalW, tapeH);
-          addPanel(0, 0, totalW, tapeH, "HEADER TAPE", true);
-          addKeylineBox(0, tapeH, totalW, H);
-
-        // 13. Car Window Clip Promo Flag
-        } else if (cfg.id === "flag_car_window") {
-          addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-          addCrease(pocketW, 0, pocketW, H);
-          addCrease(L - 8, 0, L - 8, H);
-          addPanel(0, 0, pocketW, H, "CLIP SLEEVE", true);
-          addPanel(pocketW, 0, L - pocketW - 8, H, "CAR WINDOW FLAG");
-          addKeylineBox(pocketW, 0, L - pocketW - 8, H);
-
-        // 14. Swooper Windless Flutter Flag (12ft)
-        } else if (cfg.id === "flag_swooper") {
-          const topArc = cubicBezierPts([0, H * 0.22], [0, -H * 0.03], [L * 0.82, -H * 0.03], [L, H * 0.09], 18);
-          const pts = [[0, H], [0, H * 0.22]].concat(topArc.slice(1)).concat([
-            [L, H * 0.94], [L * 0.85, H * 0.88], [L * 0.68, H * 0.95], [L * 0.5, H * 0.89], [pocketW, H]
-          ]);
-          addCut(pts, true);
-          addCrease(pocketW, H, pocketW, H * 0.2);
-          addPanel(pocketW + hem, H * 0.12, L - pocketW - 2 * hem, H * 0.74, "SWOOPER 12FT FLAG");
-          addKeylineBox(pocketW + hem, H * 0.12, L - pocketW - 2 * hem, H * 0.74);
-          addGrommetHole(pocketW * 0.5, H - 35, 8);
-
-        // 15. School House Flag (Swallowtail / Shield Banner with Top Rod Pocket)
-        } else if (cfg.id === "flag_school_house") {
-          const pH = Math.max(45, pocketW);
-          const notchD = H * 0.16;
-          addCut([
-            [0, 0], [L, 0], [L, H],
-            [L / 2, H - notchD],
-            [0, H]
-          ], true);
-          addCrease(0, pH, L, pH);
-          addCrease(hem, pH, hem, H - hem);
-          addCrease(L - hem, pH, L - hem, H - hem);
-          addCrease(L / 2, pH + 30, L / 2, H - notchD);
-
-          addPanel(0, 0, L, pH, "CROSSBAR POLE POCKET", true);
-          addPanel(hem, pH, L - 2 * hem, H - pH - notchD, "SCHOOL HOUSE CREST & BANNER");
-          addKeylineBox(hem, pH, L - 2 * hem, H - pH - notchD);
-          addGrommetHole(30, pH * 0.5, 7);
-          addGrommetHole(L - 30, pH * 0.5, 7);
-
-        // 16. Hall Hanging Drop-Down Banner (Ceiling Rigging Top/Bottom Pockets)
-        } else if (cfg.id === "flag_hall_hanging") {
-          const pH = Math.max(55, pocketW);
-          addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-          addCrease(0, pH, L, pH);
-          addCrease(0, H - pH, L, H - pH);
-          addCrease(hem, pH, hem, H - pH);
-          addCrease(L - hem, pH, L - hem, H - pH);
-
-          addPanel(0, 0, L, pH, "TOP RIGGING POCKET", true);
-          addPanel(hem, pH, L - 2 * hem, H - 2 * pH, "HALL HANGING DROP-DOWN");
-          addPanel(0, H - pH, L, pH, "BOTTOM WEIGHT BAR POCKET", true);
-          addKeylineBox(hem, pH, L - 2 * hem, H - 2 * pH);
-
-          for (let gx = 60; gx <= L - 60; gx += Math.max(250, (L - 120) / 4)) {
-            addGrommetHole(gx, pH * 0.5, 8);
-          }
-        }
-
-      // ======================================================================
-      // R. EXHIBITION, GAZEBO, EVENT TABLE, STANDEE & ARCH GATE
-      // ======================================================================
-
-      // R1. Event Table with Fabric Branding (6ft Fitted Throw — Unfolded 5-Panel Cross)
-      } else if (cfg.id === "exh_table_throw") {
-        // L = Table Length (1830), W = Table Width/Depth (760), H = Table Drop Height (740)
-        const hem = 15;
-        const x0 = 0, x1 = H, x2 = H + L, x3 = 2 * H + L;
-        const y0 = 0, y1 = H, y2 = H + W, y3 = 2 * H + W;
-
-        addPanel(x1, y1, L, W, "TABLE TOP");
-        addPanel(x1, y2, L, H, "FRONT BRANDING DROP");
-        addPanel(x1, y0, L, H, "BACK DROP");
-        addPanel(x0, y1, H, W, "LEFT SIDE DROP");
-        addPanel(x2, y1, H, W, "RIGHT SIDE DROP");
-
-        addKeylineBox(x1, y1, L, W);
-        addKeylineBox(x1, y2, L, H);
-        addKeylineBox(x1, y0, L, H);
-        addKeylineBox(x0, y1, H, W);
-        addKeylineBox(x2, y1, H, W);
-
-        // Seam / fold lines
-        addCrease(x1, y1, x2, y1);
-        addCrease(x1, y2, x2, y2);
-        addCrease(x1, y1, x1, y2);
-        addCrease(x2, y1, x2, y2);
-
-        // Bottom hem stitch lines
-        addCrease(x1, y0 + hem, x2, y0 + hem);
-        addCrease(x1, y3 - hem, x2, y3 - hem);
-        addCrease(x0 + hem, y1, x0 + hem, y2);
-        addCrease(x3 - hem, y1, x3 - hem, y2);
-
-        addCut([
-          [x1, y0], [x2, y0], [x2, y1], [x3, y1],
-          [x3, y2], [x2, y2], [x2, y3], [x1, y3],
-          [x1, y2], [x0, y2], [x0, y1], [x1, y1]
-        ], true);
-
-      // R2. Fabric Standy (Tension Tube Pillowcase Display — Front + Back + Zipper Gusset)
-      } else if (cfg.id === "exh_fabric_standy") {
-        // L = Standy Width (915), W = Tube Gusset Depth (50), H = Standy Height (2280)
-        const r = Math.min(85, L * 0.12);
-        const gap = 80;
-
-        // Front Panel with Rounded Top Corners
-        const fPts = [];
-        addArcPoints(fPts, L - r, r, r, r, -90, 0, 8);
-        fPts.push([L, H], [0, H]);
-        addArcPoints(fPts, r, r, r, r, 180, 270, 8);
-        addCut(fPts, true);
-        addCrease(0, H - 45, L, H - 45); // Bottom zipper pocket seam
-        addPanel(0, 0, L, H - 45, "FABRIC STANDY FRONT");
-        addKeylineBox(0, 0, L, H - 45);
-
-        // Back Panel (Double-Sided Pillowcase)
-        const bx = L + gap;
-        const bPts = [];
-        addArcPoints(bPts, bx + L - r, r, r, r, -90, 0, 8);
-        bPts.push([bx + L, H], [bx, H]);
-        addArcPoints(bPts, bx + r, r, r, r, 180, 270, 8);
-        addCut(bPts, true);
-        addCrease(bx, H - 45, bx + L, H - 45);
-        addPanel(bx, 0, L, H - 45, "FABRIC STANDY BACK");
-        addKeylineBox(bx, 0, L, H - 45);
-
-      // R3. 10x10 Feet Gazebo Fabric Branding (Front, Back, Side, Top Pyramid Roof + Valance)
-      } else if (cfg.id === "exh_gazebo_10x10") {
-        // L = 3048 (10ft), W = 3048 (10ft), H = 2130 (7ft wall height)
-        const valH = Math.max(320, Number(cfg.tuckH) > 50 ? Number(cfg.tuckH) : 360);
-        const roofSlantH = Math.round(L * 0.62); // Pyramid canopy triangle height
-        const gap = 280;
-
-        // 1. TOP CANOPY (4 Triangular Roof Panels + 4 Valance Drop Flaps)
-        for (let i = 0; i < 4; i++) {
-          const rx = i * (L + 120);
-          const roofNames = ["TOP ROOF - FRONT", "TOP ROOF - RIGHT", "TOP ROOF - BACK", "TOP ROOF - LEFT"];
-          addCut([
-            [rx + L / 2, 0],
-            [rx + L, roofSlantH],
-            [rx + L, roofSlantH + valH],
-            [rx, roofSlantH + valH],
-            [rx, roofSlantH]
-          ], true);
-          addCrease(rx, roofSlantH, rx + L, roofSlantH);
-          addPanel(rx + L * 0.25, roofSlantH * 0.45, L * 0.5, roofSlantH * 0.45, roofNames[i], true);
-          addPanel(rx, roofSlantH, L, valH, "VALANCE");
-          addKeylineBox(rx, roofSlantH, L, valH);
-        }
-
-        // 2. WALLS ROW (BACK FULL WALL, LEFT HALF WALL, RIGHT HALF WALL, FRONT ZIPPER DOOR WALL)
-        const wy = roofSlantH + valH + gap;
-        const halfH = Math.round(H * 0.5);
-
-        // Back Full Wall
-        const xBack = 0;
-        addCut([[xBack, wy], [xBack + L, wy], [xBack + L, wy + H], [xBack, wy + H]], true);
-        addCrease(xBack, wy + 50, xBack + L, wy + 50); // Top velcro hem
-        addPanel(xBack, wy + 50, L, H - 50, "BACK WALL (FULL)");
-        addKeylineBox(xBack, wy + 50, L, H - 50);
-
-        // Left Side Half-Wall
-        const xSideL = L + 120;
-        addCut([[xSideL, wy], [xSideL + W, wy], [xSideL + W, wy + halfH], [xSideL, wy + halfH]], true);
-        addCrease(xSideL, wy + 45, xSideL + W, wy + 45);
-        addPanel(xSideL, wy + 45, W, halfH - 45, "SIDE LEFT (HALF WALL)");
-        addKeylineBox(xSideL, wy + 45, W, halfH - 45);
-
-        // Right Side Half-Wall
-        const xSideR = xSideL + W + 120;
-        addCut([[xSideR, wy], [xSideR + W, wy], [xSideR + W, wy + halfH], [xSideR, wy + halfH]], true);
-        addCrease(xSideR, wy + 45, xSideR + W, wy + 45);
-        addPanel(xSideR, wy + 45, W, halfH - 45, "SIDE RIGHT (HALF WALL)");
-        addKeylineBox(xSideR, wy + 45, W, halfH - 45);
-
-        // Front Entry Wall (With Center Roll-Up Zipper Door)
-        const xFront = xSideR + W + 120;
-        const doorW = L * 0.42;
-        const doorH = H * 0.86;
-        const dx1 = xFront + (L - doorW) / 2;
-        const dx2 = dx1 + doorW;
-        addCut([[xFront, wy], [xFront + L, wy], [xFront + L, wy + H], [xFront, wy + H]], true);
-        addCrease(xFront, wy + 50, xFront + L, wy + 50);
-        // Zipper Door Cutout Lines
-        addCut([[dx1, wy + H], [dx1, wy + H - doorH], [dx2, wy + H - doorH], [dx2, wy + H]], false);
-        addCrease((dx1 + dx2) / 2, wy + H - doorH, (dx1 + dx2) / 2, wy + H);
-        addPanel(xFront, wy + 50, L, H - 50, "FRONT WALL (ZIPPER DOOR)");
-        addKeylineBox(xFront, wy + 50, L, H - 50);
-
-      // R4. Full Exhibition Setup (8x8 Drop-Down, 3x6 Standee, Table Top, L-Shape Flag)
-      } else if (cfg.id === "exh_full_setup") {
-        // Main Backdrop: L = 2438 (8ft), H = 2438 (8ft), Table Depth W = 760
-        const gap = 260;
-
-        // 1. 8x8 Feet Drop-Down Backdrop Wall
-        addCut([[0, 0], [L, 0], [L, H], [0, H]], true);
-        addCrease(0, 75, L, 75);
-        addCrease(0, H - 75, L, H - 75);
-        addPanel(0, 75, L, H - 150, "8×8 FT DROP-DOWN BACKDROP");
-        addKeylineBox(0, 75, L, H - 150);
-
-        // 2. 3x6 Feet Roll-Up / Fabric Standee (914 x 1829 mm)
-        const sx = L + gap;
-        const sw = 914, sh = 1829;
-        addCut([[sx, H - sh], [sx + sw, H - sh], [sx + sw, H], [sx, H]], true);
-        addCrease(sx, H - 80, sx + sw, H - 80); // Bottom leader bleed
-        addPanel(sx, H - sh, sw, sh - 80, "3×6 FT STANDEE");
-        addKeylineBox(sx, H - sh, sw, sh - 80);
-
-        // 3. L-Shape Advertising Flag (850 x 2600 mm)
-        const fx = sx + sw + gap;
-        const fw = 850, fh = 2600, fPocket = 60;
-        addCut([[fx, H - fh], [fx + fw, H - fh], [fx + fw, H], [fx, H]], true);
-        addCrease(fx + fPocket, H - fh, fx + fPocket, H);
-        addCrease(fx + fPocket, H - fh + 50, fx + fw, H - fh + 50);
-        addPanel(fx + fPocket, H - fh + 50, fw - fPocket, fh - 50, "L-SHAPE FLAG");
-        addKeylineBox(fx + fPocket, H - fh + 50, fw - fPocket, fh - 50);
-
-        // 4. Event Table Top & Front Drop Branding (1830 x 760 Top + 740 Front Drop)
-        const ty = H + gap;
-        const tLen = 1830, tTop = W, tDrop = 740;
-        addCut([
-          [tDrop, ty], [tDrop + tLen, ty], [tDrop + tLen, ty + tTop],
-          [2 * tDrop + tLen, ty + tTop], [2 * tDrop + tLen, ty + tTop + tDrop],
-          [0, ty + tTop + tDrop], [0, ty + tTop], [tDrop, ty + tTop]
-        ], true);
-        addCrease(tDrop, ty + tTop, tDrop + tLen, ty + tTop);
-        addCrease(tDrop, ty + tTop, tDrop, ty + tTop + tDrop);
-        addCrease(tDrop + tLen, ty + tTop, tDrop + tLen, ty + tTop + tDrop);
-        addPanel(tDrop, ty, tLen, tTop, "TABLE TOP");
-        addPanel(tDrop, ty + tTop, tLen, tDrop, "TABLE FRONT DROP");
-        addKeylineBox(tDrop, ty, tLen, tTop);
-        addKeylineBox(tDrop, ty + tTop, tLen, tDrop);
-
-      // R5. Arch Gate 8x10 Feet (Walkthrough Fabric Entry Structure)
-      } else if (cfg.id === "exh_arch_gate_8x10") {
-        // L = Outer Width 3048 (10ft), H = Outer Height 2438 (8ft), W = Arch Depth/Thickness (450)
-        const legW = Math.max(450, W);
-        const headerH = Math.max(480, H * 0.22);
-        const innerW = L - 2 * legW;
-        const innerH = H - headerH;
-        const rOuter = 240;
-        const rInner = 160;
-        const gap = 220;
-
-        // Front Arch Skin
-        const fPts = [];
-        addArcPoints(fPts, L - rOuter, rOuter, rOuter, rOuter, -90, 0, 10);
-        fPts.push(
-          [L, H], [L - legW, H],
-          [L - legW, headerH + rInner]
-        );
-        addArcPoints(fPts, L - legW - rInner, headerH + rInner, rInner, rInner, 0, -90, 8);
-        addArcPoints(fPts, legW + rInner, headerH + rInner, rInner, rInner, -90, -180, 8);
-        fPts.push([legW, H], [0, H]);
-        addArcPoints(fPts, rOuter, rOuter, rOuter, rOuter, 180, 270, 10);
-        addCut(fPts, true);
-
-        addCrease(0, headerH, legW, headerH);
-        addCrease(L - legW, headerH, L, headerH);
-        addPanel(legW, 0, innerW, headerH, "ARCH GATE 8×10FT HEADER");
-        addPanel(0, headerH, legW, innerH, "LEFT PILLAR");
-        addPanel(L - legW, headerH, legW, innerH, "RIGHT PILLAR");
-        addKeylineBox(0, 0, L, headerH);
-        addKeylineBox(0, headerH, legW, innerH);
-        addKeylineBox(L - legW, headerH, legW, innerH);
-
-        // Side Depth Gusset Strip (450mm depth wrap)
-        const gy = H + gap;
-        addCut([[0, gy], [L, gy], [L, gy + legW], [0, gy + legW]], true);
-        addCrease(innerH, gy, innerH, gy + legW);
-        addCrease(innerH + innerW, gy, innerH + innerW, gy + legW);
-        addPanel(0, gy, L, legW, "ARCH GATE DEPTH GUSSET WRAP (FRONT TO BACK)");
-        addKeylineBox(0, gy, L, legW);
-
-      // R6. Foldable Popup Banner 3x6 Feet (Horizontal Spring A-Frame Oval/Stadium)
-      } else if (cfg.id === "exh_popup_3x6") {
-        // L = 1829 (6ft), H = 914 (3ft)
-        const r = H * 0.48;
-        const hem = 25;
-        const gap = 140;
-
-        // Side A
-        const pA = [];
-        addArcPoints(pA, L - r, r, r, r, -90, 90, 18);
-        addArcPoints(pA, r, r, r, r, 90, 270, 18);
-        addCut(pA, true);
-
-        const cA = [];
-        addArcPoints(cA, L - r, r, r - hem, r - hem, -90, 90, 16);
-        addArcPoints(cA, r, r, r - hem, r - hem, 90, 270, 16);
-        addCreasePath(cA, true);
-        addPanel(r * 0.4, hem, L - r * 0.8, H - 2 * hem, "POPUP BANNER 3×6FT (SIDE A)");
-        addKeylineBox(r * 0.4, hem, L - r * 0.8, H - 2 * hem);
-
-        // Side B (Double-Sided A-Frame)
-        const by = H + gap;
-        const pB = [];
-        addArcPoints(pB, L - r, by + r, r, r, -90, 90, 18);
-        addArcPoints(pB, r, by + r, r, r, 90, 270, 18);
-        addCut(pB, true);
-
-        const cB = [];
-        addArcPoints(cB, L - r, by + r, r - hem, r - hem, -90, 90, 16);
-        addArcPoints(cB, r, by + r, r - hem, r - hem, 90, 270, 16);
-        addCreasePath(cB, true);
-        addPanel(r * 0.4, by + hem, L - r * 0.8, H - 2 * hem, "POPUP BANNER 3×6FT (SIDE B)");
-        addKeylineBox(r * 0.4, by + hem, L - r * 0.8, H - 2 * hem);
-
-      // ======================================================================
-      // S. ALL COUNTRY FLAGS (197 SOVEREIGN FLAGS WITH OFFICIAL PROPORTIONS,
-      //    HOIST SLEEVE, GROMMETS & HERALDIC CONSTRUCTION DIVISION LINES)
-      // ======================================================================
-      } else if (cfg.id.startsWith("country_")) {
-        const tplObj = TEMPLATES.find((item) => item.id === cfg.id);
-        const meta = tplObj && tplObj.flagMeta ? tplObj.flagMeta : { code: "FLG", name: "National Flag", pattern: "htri", extra: "" };
-        const hoistW = Math.max(25, W);
-        const fx0 = hoistW;
-        const fw = L;
-        const fh = H;
-
-        addPanel(0, 0, hoistW, fh, "HOIST HEADING", true);
-        addPanel(fx0, 0, fw, fh, `${meta.name.toUpperCase()} (${meta.code})`);
-        addKeylineBox(fx0, 0, fw, fh);
-
-        // Hoist heading stitch line & grommets
-        addCrease(fx0, 0, fx0, fh);
-        addGrommetHole(hoistW * 0.5, 45, 8);
-        addGrommetHole(hoistW * 0.5, fh - 45, 8);
-
-        // Nepal special non-rectangular double-pennant cut
-        if (meta.pattern === "nepal_pennant") {
-          addCut([
-            [0, 0], [fx0 + fw, fh * 0.46], [fx0 + fw * 0.38, fh * 0.46],
-            [fx0 + fw, fh], [0, fh]
-          ], true);
-          // Sun & Moon construction circles
-          const moonPts = [], sunPts = [];
-          addArcPoints(moonPts, fx0 + fw * 0.28, fh * 0.72, fw * 0.14, fw * 0.14, 0, 360, 16);
-          addArcPoints(sunPts, fx0 + fw * 0.28, fh * 0.32, fw * 0.11, fw * 0.11, 0, 360, 16);
-          addCreasePath(moonPts, true);
-          addCreasePath(sunPts, true);
-        } else {
-          // Standard Rectangular National Flag Cut
-          addCut([[0, 0], [fx0 + fw, 0], [fx0 + fw, fh], [0, fh]], true);
-
-          // Heraldic Division Construction Creases
-          const pat = meta.pattern;
-          if (pat === "htri") {
-            addCrease(fx0, fh / 3, fx0 + fw, fh / 3);
-            addCrease(fx0, (2 * fh) / 3, fx0 + fw, (2 * fh) / 3);
-          } else if (pat === "vtri") {
-            addCrease(fx0 + fw / 3, 0, fx0 + fw / 3, fh);
-            addCrease(fx0 + (2 * fw) / 3, 0, fx0 + (2 * fw) / 3, fh);
-          } else if (pat === "half_h") {
-            addCrease(fx0, fh / 2, fx0 + fw, fh / 2);
-          } else if (pat === "half_v") {
-            addCrease(fx0 + fw / 2, 0, fx0 + fw / 2, fh);
-          } else if (pat === "nordic" || pat === "nordic_fimb") {
-            const cw = fh * 0.14;
-            const cx = fx0 + fw * 0.36;
-            const cy = fh * 0.5;
-            addCrease(cx - cw / 2, 0, cx - cw / 2, fh);
-            addCrease(cx + cw / 2, 0, cx + cw / 2, fh);
-            addCrease(fx0, cy - cw / 2, fx0 + fw, cy - cw / 2);
-            addCrease(fx0, cy + cw / 2, fx0 + fw, cy + cw / 2);
-          } else if (pat === "swiss_cross") {
-            const armW = fh * 0.18, armL = fh * 0.58;
-            const cx = fx0 + fw / 2, cy = fh / 2;
-            addCreasePath([
-              [cx - armW / 2, cy - armL / 2], [cx + armW / 2, cy - armL / 2],
-              [cx + armW / 2, cy - armW / 2], [cx + armL / 2, cy - armW / 2],
-              [cx + armL / 2, cy + armW / 2], [cx + armW / 2, cy + armW / 2],
-              [cx + armW / 2, cy + armL / 2], [cx - armW / 2, cy + armL / 2],
-              [cx - armW / 2, cy + armW / 2], [cx - armL / 2, cy + armW / 2],
-              [cx - armL / 2, cy - armW / 2], [cx - armW / 2, cy - armW / 2]
-            ], true);
-          } else if (pat === "saltire" || pat === "border_saltire") {
-            addCrease(fx0, 0, fx0 + fw, fh);
-            addCrease(fx0, fh, fx0 + fw, 0);
-          } else if (pat === "union_jack" || pat === "canton_stars" || pat === "canton_shield") {
-            const cw = fw * 0.5, ch = fh * 0.5;
-            addCrease(fx0 + cw, 0, fx0 + cw, ch);
-            addCrease(fx0, ch, fx0 + cw, ch);
-            addCrease(fx0, 0, fx0 + cw, ch);
-            addCrease(fx0, ch, fx0 + cw, 0);
-            addCrease(fx0 + cw / 2, 0, fx0 + cw / 2, ch);
-            addCrease(fx0, ch / 2, fx0 + cw, ch / 2);
-          } else if (pat === "canton_stripes" || pat === "canton_half") {
-            const cw = fw * 0.4, ch = fh * (7 / 13);
-            addCrease(fx0 + cw, 0, fx0 + cw, ch);
-            addCrease(fx0, ch, fx0 + cw, ch);
-            for (let s = 1; s < 7; s++) addCrease(fx0 + cw, (fh * s) / 13, fx0 + fw, (fh * s) / 13);
-            for (let s = 7; s < 13; s++) addCrease(fx0, (fh * s) / 13, fx0 + fw, (fh * s) / 13);
-          } else if (pat === "hoist_tri" || pat === "hoist_tri2" || pat === "hoist_tri4" || pat === "hoist_tri5" || pat === "hoist_tri_double") {
-            addCreasePath([[fx0, 0], [fx0 + fw * 0.45, fh / 2], [fx0, fh]], false);
-            addCrease(fx0 + fw * 0.3, fh / 3, fx0 + fw, fh / 3);
-            addCrease(fx0 + fw * 0.3, (2 * fh) / 3, fx0 + fw, (2 * fh) / 3);
-          } else if (pat === "lozenge") {
-            const m = fh * 0.1;
-            addCreasePath([
-              [fx0 + fw / 2, m], [fx0 + fw - m, fh / 2],
-              [fx0 + fw / 2, fh - m], [fx0 + m, fh / 2]
-            ], true);
-            const globe = [];
-            addArcPoints(globe, fx0 + fw / 2, fh / 2, fh * 0.24, fh * 0.24, 0, 360, 20);
-            addCreasePath(globe, true);
-          } else if (pat === "disc" || pat === "taegeuk") {
-            const cpts = [];
-            addArcPoints(cpts, fx0 + fw / 2, fh / 2, fh * 0.28, fh * 0.28, 0, 360, 20);
-            addCreasePath(cpts, true);
-          } else if (pat === "canadian_pale" || pat === "spanish_fess" || pat === "latvian_fess") {
-            if (pat === "canadian_pale") {
-              addCrease(fx0 + fw * 0.25, 0, fx0 + fw * 0.25, fh);
-              addCrease(fx0 + fw * 0.75, 0, fx0 + fw * 0.75, fh);
-            } else {
-              addCrease(fx0, fh * 0.25, fx0 + fw, fh * 0.25);
-              addCrease(fx0, fh * 0.75, fx0 + fw, fh * 0.75);
-            }
-          } else if (pat === "diag" || pat === "diag_band" || pat === "diag_rays" || pat === "diag_stars") {
-            addCrease(fx0, fh, fx0 + fw, 0);
-          } else if (pat === "pall") {
-            addCreasePath([[fx0, 0], [fx0 + fw * 0.45, fh * 0.5], [fx0, fh]], false);
-            addCrease(fx0 + fw * 0.45, fh * 0.5, fx0 + fw, fh * 0.5);
-          } else if (pat === "serrated") {
-            const zig = [[fx0 + fw * 0.25, 0]];
-            const teeth = 7;
-            for (let k = 0; k < teeth; k++) {
-              zig.push([fx0 + fw * 0.34, fh * ((k + 0.5) / teeth)]);
-              zig.push([fx0 + fw * 0.25, fh * ((k + 1) / teeth)]);
-            }
-            addCreasePath(zig, false);
-          } else if (pat === "hoist_band" || pat === "hoist_split") {
-            addCrease(fx0 + fw * 0.28, 0, fx0 + fw * 0.28, fh);
-            addCrease(fx0 + fw * 0.28, fh / 2, fx0 + fw, fh / 2);
-          } else if (pat === "colombia_h") {
-            addCrease(fx0, fh * 0.5, fx0 + fw, fh * 0.5);
-            addCrease(fx0, fh * 0.75, fx0 + fw, fh * 0.75);
-          } else if (pat === "five_h" || pat === "fimbriated_h" || pat === "tallit" || pat === "border_h") {
-            addCrease(fx0, fh * 0.18, fx0 + fw, fh * 0.18);
-            addCrease(fx0, fh * 0.82, fx0 + fw, fh * 0.82);
-          } else if (pat === "quartered" || pat === "five_cross" || pat === "cross_disc") {
-            addCrease(fx0 + fw / 2, 0, fx0 + fw / 2, fh);
-            addCrease(fx0, fh / 2, fx0 + fw, fh / 2);
-          } else if (pat === "border_rect") {
-            const b = fh * 0.12;
-            addCreasePath([[fx0 + b, b], [fx0 + fw - b, b], [fx0 + fw - b, fh - b], [fx0 + b, fh - b]], true);
-          } else {
-            addCrease(fx0, fh / 3, fx0 + fw, fh / 3);
-            addCrease(fx0, (2 * fh) / 3, fx0 + fw, (2 * fh) / 3);
-          }
-        }
-
       // ----------------------------------------------------------------------
-      // DEFAULT FALLBACK
+      // DEFAULT FALLBACK — Generic 4-panel box with top/bottom flaps
       // ----------------------------------------------------------------------
       } else {
-        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2 * W + L, x5 = g + 2 * W + 2 * L;
+        const x0 = 0, x1 = g, x2 = g + W, x3 = g + W + L, x4 = g + 2*W + L, x5 = g + 2*W + 2*L;
         const topFlapH = Math.min(W * 0.5, L * 0.48);
         const botFlapH = topFlapH;
         addPanel(x0, 0, g, H, "GLUE", true);
@@ -3297,25 +2950,39 @@
         addCrease(x4, 0, x4, H);
         addCrease(x1, 0, x5, 0);
         addCrease(x1, H, x5, H);
-        addCut([
-          [x0, 4], [x1, 0], [x1, -topFlapH], [x2, -topFlapH], [x2, 0],
+        const pts = [
+          [x0, 4], [x1, 0],
+          [x1, -topFlapH], [x2, -topFlapH], [x2, 0],
           [x2, -topFlapH * 0.72], [x3, -topFlapH * 0.72], [x3, 0],
           [x3, -topFlapH], [x4, -topFlapH], [x4, 0],
           [x4, -topFlapH * 0.72], [x5, -topFlapH * 0.72],
-          [x5, 0], [x5, H], [x5, H + botFlapH * 0.72], [x4, H + botFlapH * 0.72], [x4, H],
+          [x5, 0], [x5, H],
+          [x5, H + botFlapH * 0.72], [x4, H + botFlapH * 0.72], [x4, H],
           [x4, H + botFlapH], [x3, H + botFlapH], [x3, H],
           [x3, H + botFlapH * 0.72], [x2, H + botFlapH * 0.72], [x2, H],
-          [x2, H + botFlapH], [x1, H + botFlapH], [x1, H], [x0, H - 4]
-        ], true);
+          [x2, H + botFlapH], [x1, H + botFlapH], [x1, H],
+          [x0, H - 4]
+        ];
+        addCut(pts, true);
       }
+      // End of all template branches
+      // (Safety net below ensures crease lines exist)
 
-      // Safety net for fold lines
+
+
+      // Safety: ensure every structural template has production fold lines.
       if (creases.length === 0 && panels.length > 1) {
         for (let i = 1; i < panels.length; i++) {
           const a = panels[i - 1];
           const b = panels[i];
+
           if (Math.abs(a.x + a.w - b.x) < 0.05) {
-            addCrease(b.x, Math.max(a.y, b.y), b.x, Math.min(a.y + a.h, b.y + b.h));
+            addCrease(
+              b.x,
+              Math.max(a.y, b.y),
+              b.x,
+              Math.min(a.y + a.h, b.y + b.h)
+            );
           }
         }
       }
@@ -3332,14 +2999,10 @@
       }
       if (!isFinite(minX)) { minX = 0; minY = 0; maxX = 200; maxY = 200; }
 
+      const B = Math.max(0, Number(cfg.bleedMM) || 0);
+      const safeMM = Math.max(1.0, Number(cfg.safeMM) || 4.0);
       const cutWidth = maxX - minX;
       const cutHeight = maxY - minY;
-      const maxSpan = Math.max(cutWidth, cutHeight);
-      // Auto-scale large-format bleed/safe margins smoothly while respecting user input
-      const scaleMult = maxSpan > 1200 ? Math.max(1, maxSpan / 600) : 1;
-      const B = Math.max(0, Number(cfg.bleedMM) || 0) * (maxSpan > 1200 && Number(cfg.bleedMM) <= 5 ? 6 : 1);
-      const safeMM = Math.max(1.0, Number(cfg.safeMM) || 4.0) * (maxSpan > 1200 && Number(cfg.safeMM) <= 6 ? 5 : 1);
-
       const bleedWidth = cutWidth + 2 * B;
       const bleedHeight = cutHeight + 2 * B;
 
@@ -3365,7 +3028,7 @@
         }
       }
 
-      // 2. Keyline Layer
+      // 2. Keyline (Original Box Size) Layer — Exact 1:1 MM rectangles of original box faces & top/bottom flaps
       let drawnKeylineCount = 0;
       for (const pnl of panels) {
         if (pnl.isAux) continue;
@@ -3404,7 +3067,7 @@
         });
       }
 
-      // 3. Guides, Safe Margins, Panel Labels
+      // 3. Guides, Safe Margins, Panel Labels & Crop/Registration Marks
       for (const gd of guides) {
         layers.guides.push({ type: "polyline", points: gd.pts, closed: !!gd.closed });
       }
@@ -3422,8 +3085,8 @@
           });
         }
         if (cfg.options.showLabels && pnl.label) {
-          const rot = pnl.w < pnl.h * 0.28 && pnl.h > pnl.w * 2.5 ? -90 : 0;
-          const fontSize = Math.max(2.6, Math.min(Math.max(4.8, maxSpan * 0.015), Math.min(pnl.w, pnl.h) * 0.13));
+          const rot = pnl.w < 22 && pnl.h > 35 ? -90 : 0;
+          const fontSize = Math.max(2.6, Math.min(4.8, Math.min(pnl.w, pnl.h) * 0.13));
           layers.guides.push({
             type: "text",
             x: pnl.x + pnl.w / 2,
@@ -3446,11 +3109,9 @@
         layers.cut.push({ type: "polyline", points: ct.pts, closed: !!ct.closed });
       }
 
-      // 6. Dimension Layer — Proportional Outer CAD Tracks for Small Packaging & Large Format
+      // 6. Dimension Layer — Unified Zero-Overlap Outer CAD Tracks for All 40 Templates
       const tplObj = TEMPLATES.find((item) => item.id === cfg.id) || TEMPLATES[0];
-      const dimFont = Math.max(3.6, Math.min(48, maxSpan * 0.016));
-      const dimOffset1 = Math.max(16, dimFont * 3.8);
-      const dimStep2 = Math.max(12, dimFont * 3.0);
+      const dimFont = Math.max(3.5, Math.min(4.6, Math.max(cutWidth, cutHeight) * 0.014));
 
       function pushHDim(ax, bx, refY, dimY, label, fSize) {
         const span = Math.abs(bx - ax);
@@ -3474,7 +3135,7 @@
         layers.dimension.push({
           type: "text",
           x: (xLeft + xRight) / 2,
-          y: dimY - fSize * 0.65,
+          y: dimY + (dir < 0 ? -fSize * 0.65 : -fSize * 0.65),
           text: label,
           size: fSize,
           anchor: "middle",
@@ -3503,7 +3164,7 @@
         });
         layers.dimension.push({
           type: "text",
-          x: dimX - fSize * 0.68,
+          x: dimX + (dir < 0 ? -fSize * 0.72 : -fSize * 0.65),
           y: (yTop + yBot) / 2,
           text: label,
           size: fSize,
@@ -3512,6 +3173,7 @@
         });
       }
 
+      // Extract non-overlapping horizontal & vertical panel spans for Tier 1 breakdown
       const hIntervals = [];
       const sortedH = panels.filter((p) => p.w >= 4).slice().sort((a, b) => a.x - b.x);
       for (const p of sortedH) {
@@ -3546,8 +3208,8 @@
       const hasHBreakdown = hIntervals.length > 0 && !(hIntervals.length === 1 && Math.abs((hIntervals[0].b - hIntervals[0].a) - cutWidth) < 0.5);
       const hasVBreakdown = vIntervals.length > 0 && !(vIntervals.length === 1 && Math.abs((vIntervals[0].b - vIntervals[0].a) - cutHeight) < 0.5);
 
-      const botTier1Y = maxY + B + dimOffset1;
-      const botTier2Y = hasHBreakdown ? botTier1Y + dimStep2 : botTier1Y;
+      const botTier1Y = maxY + B + 16;
+      const botTier2Y = hasHBreakdown ? botTier1Y + 12 : botTier1Y;
       if (hasHBreakdown) {
         for (const iv of hIntervals) {
           pushHDim(iv.a, iv.b, maxY + B, botTier1Y, iv.label, dimFont * 0.88);
@@ -3555,8 +3217,8 @@
       }
       pushHDim(minX, maxX, hasHBreakdown ? botTier1Y + 1.5 : maxY + B, botTier2Y, `TOTAL WIDTH: ${cutWidth.toFixed(1)} mm`, dimFont);
 
-      const rightTier1X = maxX + B + dimOffset1;
-      const rightTier2X = hasVBreakdown ? rightTier1X + dimStep2 : rightTier1X;
+      const rightTier1X = maxX + B + 16;
+      const rightTier2X = hasVBreakdown ? rightTier1X + 12 : rightTier1X;
       if (hasVBreakdown) {
         for (const iv of vIntervals) {
           pushVDim(iv.a, iv.b, maxX + B, rightTier1X, iv.label, dimFont * 0.88);
@@ -3564,11 +3226,11 @@
       }
       pushVDim(minY, maxY, hasVBreakdown ? rightTier1X + 1.5 : maxX + B, rightTier2X, `TOTAL HEIGHT: ${cutHeight.toFixed(1)} mm`, dimFont);
 
-      // Crop & Registration Marks scaled proportionally
-      const regOffset = Math.max(8, dimFont * 2.1);
+      // Crop & Registration Marks placed symmetrically 8 mm outside the bleed box on all 4 sides
+      const regOffset = 8;
       if (cfg.options.showReg) {
         const rx0 = minX - B, ry0 = minY - B, rx1 = maxX + B, ry1 = maxY + B;
-        const mLen = Math.max(6, dimFont * 1.6), mGap = Math.max(2.5, dimFont * 0.65);
+        const mLen = 6, mGap = 2.5;
         const cropLines = [
           [[rx0 - mGap - mLen, ry0], [rx0 - mGap, ry0]], [[rx0, ry0 - mGap - mLen], [rx0, ry0 - mGap]],
           [[rx1 + mGap, ry0], [rx1 + mGap + mLen, ry0]], [[rx1, ry0 - mGap - mLen], [rx1, ry0 - mGap]],
@@ -3578,8 +3240,6 @@
         for (const cl of cropLines) {
           layers.guides.push({ type: "line", x1: cl[0][0], y1: cl[0][1], x2: cl[1][0], y2: cl[1][1], solid: true });
         }
-        const regR = Math.max(2.2, dimFont * 0.58);
-        const regCross = regR * 1.75;
         const regTargets = [
           [(rx0 + rx1) / 2, ry0 - regOffset],
           [(rx0 + rx1) / 2, ry1 + regOffset],
@@ -3587,29 +3247,29 @@
           [rx1 + regOffset, (ry0 + ry1) / 2]
         ];
         for (const rt of regTargets) {
-          layers.guides.push({ type: "circle", cx: rt[0], cy: rt[1], r: regR, solid: true });
-          layers.guides.push({ type: "line", x1: rt[0] - regCross, y1: rt[1], x2: rt[0] + regCross, y2: rt[1], solid: true });
-          layers.guides.push({ type: "line", x1: rt[0], y1: rt[1] - regCross, x2: rt[0], y2: rt[1] + regCross, solid: true });
+          layers.guides.push({ type: "circle", cx: rt[0], cy: rt[1], r: 2.2, solid: true });
+          layers.guides.push({ type: "line", x1: rt[0] - 3.8, y1: rt[1], x2: rt[0] + 3.8, y2: rt[1], solid: true });
+          layers.guides.push({ type: "line", x1: rt[0], y1: rt[1] - 3.8, x2: rt[0], y2: rt[1] + 3.8, solid: true });
         }
       }
 
-      // Top Specification Title
-      const headerY = minY - B - Math.max(16, dimFont * 4.2);
+      // Top Specification Title placed cleanly above top registration mark
+      const headerY = minY - B - 16;
       layers.dimension.push({
         type: "text",
         x: (minX + maxX) / 2,
         y: headerY,
-        text: `${tplObj.name.toUpperCase()}  |  SPEC: ${L} × ${W} × ${H} mm  |  CALIPER: ${cal} mm`,
+        text: `${tplObj.name.toUpperCase()}  |  INNER: ${L} × ${W} × ${H} mm  |  CALIPER: ${cal} mm`,
         size: dimFont * 1.04,
         anchor: "middle",
         rotate: 0,
       });
 
-      const pad = Math.max(14, dimFont * 3.5);
-      const viewMinX = minX - B - regOffset - pad;
-      const viewMaxX = rightTier2X + pad;
-      const viewMinY = headerY - dimFont - pad;
-      const viewMaxY = botTier2Y + pad;
+      const pad = 14;
+      const viewMinX = minX - B - 12 - pad;
+      const viewMaxX = rightTier2X + 12 + pad;
+      const viewMinY = headerY - 6 - pad;
+      const viewMaxY = botTier2Y + 12 + pad;
 
       return {
         layers,
@@ -3621,25 +3281,18 @@
           viewWidth: viewMaxX - viewMinX,
           viewHeight: viewMaxY - viewMinY,
         },
-        params: { L, W, H, B, cal, id: cfg.id, scaleMult },
+        params: { L, W, H, B, cal, id: cfg.id },
       };
     }
 
     // =========================================================================
-    // 6. INTERACTIVE SVG RENDERER & DYNAMIC MM RULERS
+    // 5. INTERACTIVE SVG RENDERER & DYNAMIC MM RULERS
     // =========================================================================
 
-    function getVisualStrokeScale() {
-      if (!currentModel) return 1;
-      const maxSpan = Math.max(currentModel.bounds.cutWidth, currentModel.bounds.cutHeight);
-      return maxSpan > 900 ? Math.max(1, maxSpan / 650) : 1;
-    }
-
     function getDashArray(layerName) {
-      const s = getVisualStrokeScale();
-      const d = Math.max(0.5, Number(state.dashMM) || 3.0) * s;
+      const d = Math.max(0.5, Number(state.dashMM) || 3.0);
       if (layerName === 'crease') return `${fmt(d)}, ${fmt(d * 0.75)}`;
-      if (layerName === 'guides') return `${fmt(4 * s)}, ${fmt(2 * s)}, ${fmt(0.8 * s)}, ${fmt(2 * s)}`;
+      if (layerName === 'guides') return '4, 2, 0.8, 2';
       return null;
     }
 
@@ -3652,7 +3305,6 @@
     function renderPreviewSvg() {
       currentModel = buildDielineGeometry(state);
       const { layers, bounds } = currentModel;
-      const sScale = getVisualStrokeScale();
 
       const tpl = TEMPLATES.find((t) => t.id === state.id) || TEMPLATES[0];
       el.activeTemplateCode.textContent = tpl.code;
@@ -3675,6 +3327,7 @@
       el.dashBadge.textContent = `${fmt(state.dashMM)}mm`;
       el.dustMmReadout.textContent = `${fmt(state.W * state.dustRatio)}mm`;
 
+      // Sync color swatches
       el.swatchCut.style.background = state.colors.cut;
       el.swatchCrease.style.borderColor = state.colors.crease;
       el.swatchBleed.style.background = state.colors.bleed;
@@ -3686,38 +3339,37 @@
 
       // Paper Sheet Backdrop
       const paperGroup = createSvgEl('g', { id: 'PaperBackdrop' });
-      const bPad = (bounds.bleedWidth - bounds.cutWidth) / 2 + 4 * sScale;
       paperGroup.appendChild(
         createSvgEl('rect', {
-          x: fmt(bounds.cutMinX - bPad),
-          y: fmt(bounds.cutMinY - bPad),
-          width: fmt(bounds.cutWidth + 2 * bPad),
-          height: fmt(bounds.cutHeight + 2 * bPad),
-          rx: fmt(2 * sScale),
+          x: fmt(bounds.cutMinX - state.bleedMM - 4),
+          y: fmt(bounds.cutMinY - state.bleedMM - 4),
+          width: fmt(bounds.bleedWidth + 8),
+          height: fmt(bounds.bleedHeight + 8),
+          rx: 2,
           fill: state.darkCanvas ? '#111c33' : '#ffffff',
           'fill-opacity': state.darkCanvas ? '0.84' : '0.92',
           stroke: state.darkCanvas ? '#1e3a5f' : '#cbd5e1',
-          'stroke-width': fmt(0.4 * sScale),
+          'stroke-width': 0.4,
         })
       );
       el.svg.appendChild(paperGroup);
 
       const order = [
         { key: 'bleed', id: 'Bleed' },
-        { key: 'keyline', id: 'Keyline_Finished_Size' },
+        { key: 'keyline', id: 'Keyline_Original_Box_Size' },
         { key: 'guides', id: 'Guides' },
         { key: 'crease', id: 'Crease' },
         { key: 'cut', id: 'Cut' },
         { key: 'dimension', id: 'Dimension' },
       ];
 
-      const sw = Math.max(0.05, Number(state.strokeMM) || 0.3) * sScale;
+      const sw = Math.max(0.05, Number(state.strokeMM) || 0.3);
 
       for (const item of order) {
         if (!state.layers[item.key]) continue;
         const color = state.colors[item.key];
         const dash = getDashArray(item.key);
-        const layerSW = item.key === 'guides' || item.key === 'dimension' ? Math.max(0.18 * sScale, sw * 0.75) : sw;
+        const layerSW = item.key === 'guides' || item.key === 'dimension' ? Math.max(0.18, sw * 0.75) : sw;
 
         const g = createSvgEl('g', {
           id: item.id,
@@ -3773,9 +3425,9 @@
     function updateLegend() {
       const items = [
         { key: 'cut', label: 'Cut', style: 'solid' },
-        { key: 'crease', label: 'Crease / Seam', style: 'dashed' },
+        { key: 'crease', label: 'Crease', style: 'dashed' },
         { key: 'bleed', label: `Bleed (${fmt(state.bleedMM)}mm)`, style: 'solid' },
-        { key: 'keyline', label: 'Keyline (Finished Size)', style: 'solid' },
+        { key: 'keyline', label: 'Keyline (Box Size)', style: 'solid' },
         { key: 'guides', label: 'Guides', style: 'dotted' },
         { key: 'dimension', label: 'Dimension', style: 'solid' },
       ];
@@ -3807,6 +3459,7 @@
       el.legendItems.appendChild(strokeInfo);
     }
 
+    /** Renders dynamic millimeter rulers synced to the SVG camera */
     function renderRulers() {
       const show = state.options.gridRulers;
       el.rulerTop.style.display = show ? 'block' : 'none';
@@ -3829,8 +3482,8 @@
 
       const pxPerMm = rect.width / camera.width;
       const rawStep = 70 / pxPerMm;
-      const steps = [5, 10, 20, 25, 50, 100, 200, 500, 1000, 2000, 5000];
-      const majorStep = steps.find((s) => s >= rawStep) || 5000;
+      const steps = [5, 10, 20, 25, 50, 100, 200, 500];
+      const majorStep = steps.find((s) => s >= rawStep) || 500;
       const minorStep = majorStep / 5;
 
       const topW = Math.max(1, rect.width - 24);
@@ -3919,7 +3572,7 @@
     }
 
     // =========================================================================
-    // 7. PAN & ZOOM CAMERA
+    // 6. PAN & ZOOM CAMERA
     // =========================================================================
 
     function fitToScreen() {
@@ -4031,7 +3684,7 @@
     el.viewport.addEventListener('touchend', () => { camera.isPanning = false; lastTouchDist = null; });
 
     // =========================================================================
-    // 8. TRUE 1:1 MM SCALE VECTOR EXPORTERS (SVG, PDF, EPS, DXF)
+    // 7. TRUE 1:1 MM SCALE VECTOR EXPORTERS (SVG, PDF, EPS, DXF)
     // =========================================================================
 
     function getBaseFilename() {
@@ -4052,6 +3705,7 @@
       showToast(`Downloaded ${filename}`);
     }
 
+    // 7A. SVG EXPORTER (WITH NAMED ILLUSTRATOR LAYERS INCLUDING KEYLINE)
     function exportSVG() {
       const { layers, bounds } = currentModel;
       const w = fmt(bounds.viewWidth), h = fmt(bounds.viewHeight);
@@ -4060,7 +3714,7 @@
 
       const order = [
         { key: 'bleed', id: 'Bleed' },
-        { key: 'keyline', id: 'Keyline_Finished_Size' },
+        { key: 'keyline', id: 'Keyline_Original_Box_Size' },
         { key: 'guides', id: 'Guides' },
         { key: 'crease', id: 'Crease' },
         { key: 'cut', id: 'Cut' },
@@ -4101,6 +3755,7 @@
       triggerDownload(out, `${getBaseFilename()}.svg`, 'image/svg+xml;charset=utf-8');
     }
 
+    // 7B. PURE JS 1:1 VECTOR PDF EXPORTER (1 mm = 2.83464567 pt)
     function exportPDF() {
       const MM_TO_PT = 72 / 25.4;
       const { layers, bounds } = currentModel;
@@ -4188,6 +3843,7 @@
       triggerDownload(pdf, `${getBaseFilename()}.pdf`, 'application/pdf');
     }
 
+    // 7C. PURE JS 1:1 VECTOR EPS EXPORTER
     function exportEPS() {
       const MM_TO_PT = 72 / 25.4;
       const { layers, bounds } = currentModel;
@@ -4246,6 +3902,7 @@
       triggerDownload(eps, `${getBaseFilename()}.eps`, 'application/postscript');
     }
 
+    // 7D. PURE JS 1:1 MM AUTOCAD DXF EXPORTER (R12 FORMAT WITH KEYLINE LAYER)
     function exportDXF() {
       const { layers, bounds } = currentModel;
       const dx = (x) => fmt(x - bounds.viewMinX);
@@ -4255,7 +3912,7 @@
         { key: 'cut', name: 'CUT', ltype: 'CONTINUOUS' },
         { key: 'crease', name: 'CREASE', ltype: 'DASHED' },
         { key: 'bleed', name: 'BLEED', ltype: 'CONTINUOUS' },
-        { key: 'keyline', name: 'KEYLINE_FINISHED_SIZE', ltype: 'CONTINUOUS' },
+        { key: 'keyline', name: 'KEYLINE_ORIGINAL_BOX_SIZE', ltype: 'CONTINUOUS' },
         { key: 'guides', name: 'GUIDES', ltype: 'DASHDOT' },
         { key: 'dimension', name: 'DIMENSION', ltype: 'CONTINUOUS' },
       ];
@@ -4316,17 +3973,11 @@
     }
 
     // =========================================================================
-    // 9. TEMPLATE SELECTOR UI & STATE SYNC
+    // 8. TEMPLATE SELECTOR UI & STATE SYNC
     // =========================================================================
 
     function renderCategoryTabs() {
       el.categoryTabs.innerHTML = '';
-      el.templateLibraryTitle.innerHTML = `
-        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-        </svg>
-        Templates (${TEMPLATES.length})
-      `;
       for (const cat of CATEGORIES) {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -4356,7 +4007,7 @@
       });
 
       if (filtered.length === 0) {
-        el.templateGrid.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">No matching templates found.</div>`;
+        el.templateGrid.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">No matching box templates found.</div>`;
         return;
       }
 
@@ -4419,7 +4070,7 @@
       const rawH = parseFloat(el.inputHeight.value);
 
       if (isNaN(rawL) || rawL < 10 || isNaN(rawW) || rawW < 10 || isNaN(rawH) || rawH < 10) {
-        el.validationMsg.textContent = 'Minimum dimension is 10 mm.';
+        el.validationMsg.textContent = 'Minimum box dimension is 10 mm.';
         el.validationMsg.classList.remove('hidden');
       } else {
         el.validationMsg.classList.add('hidden');
@@ -4521,6 +4172,7 @@
       showToast('Reset parameters to template defaults');
     }
 
+    // Event bindings
     el.templateSearch.addEventListener('input', (e) => {
       searchQuery = e.target.value;
       renderTemplateList();
@@ -4579,7 +4231,7 @@
     window.addEventListener('resize', () => { fitToScreen(); });
 
     // =========================================================================
-    // 10. DAILY AUTO-UPDATING ACCESS CODE GATE (FORMAT: DDMMYYYY)
+    // 9. DAILY AUTO-UPDATING ACCESS CODE GATE (FORMAT: DDMMYYYY)
     // =========================================================================
     function getTodaysAccessCode() {
       const now = new Date();
@@ -4602,6 +4254,7 @@
       const sessionKey = 'myloggo_dieline_unlocked_date';
       const todayCode = getTodaysAccessCode();
 
+      // Automatically unlock if already verified today
       if (sessionStorage.getItem(sessionKey) === todayCode) {
         overlay.classList.add('hidden');
         return;
