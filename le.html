@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Dispatch Label Generator (6" x 4")</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- QRCode Generator Library (SVG & Canvas capable) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <!-- jsPDF Library for exact 6x4 inch PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 px-6 py-4 shadow-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-900 text-white p-2 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900 tracking-tight">Dispatch Print Label Studio</h1>
+                    <p class="text-xs text-slate-500">Standard Thermal Print Format • 6.0 in × 4.0 in (152.4 mm × 101.6 mm)</p>
+                </div>
+            </div>
+            
+            <!-- Status Notification Toast -->
+            <div id="toastMessage" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-all">
+                <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                <span id="toastText">Label downloaded successfully!</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Input Controls -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">1. Label Details</h2>
+            </div>
+
+            <!-- Brand Logo Settings -->
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Brand Logo</label>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="flex-1 cursor-pointer bg-slate-50 hover:bg-slate-100 border border-slate-300 border-dashed rounded-xl px-4 py-2.5 text-center transition">
+                        <span class="text-sm font-medium text-slate-700">Upload Custom Logo (PNG/JPG/SVG)</span>
+                        <input type="file" id="logoUpload" accept="image/*" class="hidden">
+                    </label>
+                    <button type="button" id="resetLogoBtn" class="hidden px-3 py-2.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
+                        Reset Default
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400">Defaults to vector "ETERNITY - BUILDING BEYOND LIMITS" logo.</p>
+            </div>
+
+            <!-- Order No & Lot Number Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="orderNo" class="block text-sm font-semibold text-slate-700 mb-1">Order No.</label>
+                    <input type="text" id="orderNo" value="880" placeholder="e.g. 880" 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-bold focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition">
+                </div>
+                <div>
+                    <label for="lotNo" class="block text-sm font-semibold text-slate-700 mb-1">Total Lots / Lot No.</label>
+                    <input type="text" id="lotNo" value="1" placeholder="e.g. 1" 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-bold focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition">
+                </div>
+            </div>
+
+            <!-- Consignee Input -->
+            <div>
+                <label for="consignee" class="block text-sm font-semibold text-slate-700 mb-1">Consignee Name</label>
+                <input type="text" id="consignee" value="TAHERI TOOLS" placeholder="Enter Consignee Name" 
+                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold uppercase focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition">
+            </div>
+
+            <!-- Destination Input -->
+            <div>
+                <label for="destination" class="block text-sm font-semibold text-slate-700 mb-1">Destination</label>
+                <input type="text" id="destination" value="ANDHERI (E)" placeholder="Enter Destination" 
+                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold uppercase focus:bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none transition">
+            </div>
+
+            <!-- QR Code Configuration -->
+            <div class="pt-2 border-t border-slate-100 space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="block text-sm font-bold text-slate-900">2. QR Code Generator</label>
+                    <span class="text-[11px] font-medium px-2 py-0.5 bg-blue-50 text-blue-700 rounded-full">Live Sync</span>
+                </div>
+
+                <!-- Mode Selector -->
+                <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                    <button type="button" id="modeAutoBtn" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+                        Option 1: Auto Format
+                    </button>
+                    <button type="button" id="modeManualBtn" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                        Option 2: Manual Input
+                    </button>
+                </div>
+
+                <!-- Option 1: Auto Details -->
+                <div id="autoQrPanel" class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-600 font-medium">Formula:</span>
+                        <span class="font-mono font-semibold text-blue-800">DATE - LOT NO - ORDER NO</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pt-1 border-t border-blue-100">
+                        <span class="text-slate-600 font-medium">QR Scan Result:</span>
+                        <span id="qrPreviewText" class="font-mono font-bold text-slate-900 bg-white px-2 py-1 rounded border border-blue-200">12DEC2026 - 1 - 880</span>
+                    </div>
+                </div>
+
+                <!-- Option 2: Manual Input -->
+                <div id="manualQrPanel" class="hidden space-y-2">
+                    <label for="manualQrInput" class="block text-xs font-medium text-slate-600">Custom Text, Symbols, or Numbers</label>
+                    <input type="text" id="manualQrInput" placeholder="Enter custom QR data..." 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 font-mono focus:bg-white focus:ring-2 focus:ring-slate-900 outline-none transition">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Live 6x4 Label Preview & Export Actions -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Preview Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Live Print Preview</h2>
+                        <p class="text-xs text-slate-500">Exact aspect ratio 3:2 (6.0 inches wide × 4.0 inches high)</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">
+                        <span>6 in × 4 in</span>
+                        <span>•</span>
+                        <span>300 DPI Ready</span>
+                    </div>
+                </div>
+
+                <!-- Dimension Visual Wrapper -->
+                <div class="bg-slate-200/70 p-4 sm:p-8 rounded-xl border border-slate-300/80 flex flex-col items-center justify-center overflow-hidden">
+                    
+                    <!-- Top Width Ruler Indicator -->
+                    <div class="w-full max-w-[600px] flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-1.5 px-1">
+                        <span>◄────────────────────────</span>
+                        <span class="bg-slate-200 px-2 rounded text-slate-700">6 in (152.4 mm)</span>
+                        <span>────────────────────────►</span>
+                    </div>
+
+                    <div class="w-full max-w-[600px] flex items-center gap-2">
+                        <!-- SVG Label Container (600x400 viewBox represents 6in x 4in at 100px/in) -->
+                        <div id="labelPreviewContainer" class="w-full bg-white shadow-lg rounded-sm overflow-hidden border border-slate-400">
+                            <!-- Pure Vector SVG injected here by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Bottom Height Note -->
+                    <div class="w-full max-w-[600px] flex justify-end mt-1.5">
+                        <span class="text-[11px] font-semibold text-slate-500">Height: 4 in (101.6 mm)</span>
+                    </div>
+                </div>
+
+                <!-- Export Buttons Section -->
+                <div class="mt-6 pt-6 border-t border-slate-100">
+                    <h3 class="text-sm font-bold text-slate-900 mb-3">3. Download Print-Ready Label</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        
+                        <!-- Download SVG -->
+                        <button type="button" id="downloadSvgBtn" class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                            <svg class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>Download SVG</span>
+                        </button>
+
+                        <!-- Download PDF -->
+                        <button type="button" id="downloadPdfBtn" class="flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                            <svg class="w-5 h-5 text-rose-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Download PDF (6×4")</span>
+                        </button>
+
+                        <!-- Download JPG -->
+                        <button type="button" id="downloadJpgBtn" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                            <svg class="w-5 h-5 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Download JPG (HD)</span>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Application State
+        const state = {
+            orderNo: '880',
+            lotNo: '1',
+            consignee: 'TAHERI TOOLS',
+            destination: 'ANDHERI (E)',
+            qrMode: 'auto', // 'auto' or 'manual'
+            manualQrText: '',
+            customLogoDataUrl: null
+        };
+
+        // DOM Elements
+        const orderNoInput = document.getElementById('orderNo');
+        const lotNoInput = document.getElementById('lotNo');
+        const consigneeInput = document.getElementById('consignee');
+        const destinationInput = document.getElementById('destination');
+        const modeAutoBtn = document.getElementById('modeAutoBtn');
+        const modeManualBtn = document.getElementById('modeManualBtn');
+        const autoQrPanel = document.getElementById('autoQrPanel');
+        const manualQrPanel = document.getElementById('manualQrPanel');
+        const manualQrInput = document.getElementById('manualQrInput');
+        const qrPreviewText = document.getElementById('qrPreviewText');
+        const labelPreviewContainer = document.getElementById('labelPreviewContainer');
+        const logoUpload = document.getElementById('logoUpload');
+        const resetLogoBtn = document.getElementById('resetLogoBtn');
+
+        // Helper: Escape XML special characters for clean SVG generation
+        function escapeXml(unsafe) {
+            return String(unsafe).replace(/[<>&'"]/g, function (c) {
+                switch (c) {
+                    case '<': return '&lt;';
+                    case '>': return '&gt;';
+                    case '&': return '&amp;';
+                    case '\'': return '&apos;';
+                    case '"': return '&quot;';
+                }
+            });
+        }
+
+        // Helper: Format Today's Date as DDMMMYYYY (e.g., 12DEC2026)
+        function getFormattedTodayDate() {
+            const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+            const now = new Date();
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            return `${day}${month}${year}`;
+        }
+
+        // Compute current QR Code string based on Option 1 or Option 2
+        function getQrContent() {
+            if (state.qrMode === 'auto') {
+                const todayStr = getFormattedTodayDate();
+                const lot = state.lotNo.trim() || '1';
+                const order = state.orderNo.trim() || '0';
+                return `${todayStr} - ${lot} - ${order}`;
+            } else {
+                return state.manualQrText.trim() || 'DISPATCH-LABEL';
+            }
+        }
+
+        // Generate crisp vector SVG path for QR Code
+        function generateQrSvgPaths(text, targetSize) {
+            try {
+                // TypeNumber 0 = auto detect minimum version
+                const qr = qrcode(0, 'M');
+                qr.addData(text);
+                qr.make();
+                
+                const count = qr.getModuleCount();
+                const cellSize = targetSize / count;
+                let pathData = '';
+
+                for (let row = 0; row < count; row++) {
+                    for (let col = 0; col < count; col++) {
+                        if (qr.isDark(row, col)) {
+                            const x = (col * cellSize).toFixed(2);
+                            const y = (row * cellSize).toFixed(2);
+                            const w = (cellSize + 0.05).toFixed(2); // slight overlap prevents anti-aliasing gaps
+                            pathData += `M${x},${y}h${w}v${w}h-${w}z `;
+                        }
+                    }
+                }
+                return `<path d="${pathData}" fill="#000000" />`;
+            } catch (err) {
+                console.error("QR Generation Error:", err);
+                return `<rect width="${targetSize}" height="${targetSize}" fill="#f1f5f9" stroke="#000" />
+                        <text x="${targetSize/2}" y="${targetSize/2}" font-size="10" text-anchor="middle" fill="#000">QR Error</text>`;
+            }
+        }
+
+        // Dynamic Font Size Calculator so long Consignee or Destination text never overflows the 6" width
+        function calculateFittedFontSize(text, maxWidthPx, baseFontSize) {
+            if (!text) return baseFontSize;
+            // Approximate bold uppercase character width ratio (~0.64 of font size)
+            const estimatedWidth = text.length * (baseFontSize * 0.64);
+            if (estimatedWidth <= maxWidthPx) {
+                return baseFontSize;
+            }
+            const scaled = Math.floor(baseFontSize * (maxWidthPx / estimatedWidth));
+            return Math.max(scaled, 13); // Minimum readable size 13px
+        }
+
+        // Build complete 6in x 4in Vector SVG Markup
+        function buildLabelSvgString() {
+            const qrString = getQrContent();
+            qrPreviewText.textContent = qrString;
+
+            const consigneeText = (state.consignee || '').toUpperCase();
+            const destinationText = (state.destination || '').toUpperCase();
+            const orderNoText = state.orderNo || '';
+            const lotNoText = state.lotNo || '';
+
+            const consigneeFontSize = calculateFittedFontSize(consigneeText, 500, 23);
+            const destinationFontSize = calculateFittedFontSize(destinationText, 500, 22);
+            const lotFontSize = lotNoText.length > 3 ? (lotNoText.length > 5 ? 36 : 48) : 64;
+
+            // QR Code placed at x=106, y=282, size=82x82
+            const qrSize = 84;
+            const qrInnerSvg = generateQrSvgPaths(qrString, qrSize);
+
+            // Brand Logo Section (Custom uploaded image OR crisp vector Eternity logo)
+            let logoSectionSvg = '';
+            if (state.customLogoDataUrl) {
+                logoSectionSvg = `
+                    <image href="${state.customLogoDataUrl}" x="175" y="28" width="250" height="66" preserveAspectRatio="xMidYMid meet" />
+                `;
+            } else {
+                logoSectionSvg = `
+                    <g transform="translate(300, 68)">
+                        <text x="0" y="0" font-family="'Inter', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="38" letter-spacing="-1.2" text-anchor="middle" fill="#1e1e1e">ETERNITY</text>
+                        <text x="103" y="-23" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="11" fill="#1e1e1e">®</text>
+                        <text x="0" y="15" font-family="'Inter', Arial, sans-serif" font-weight="700" font-size="9.5" letter-spacing="3.4" text-anchor="middle" fill="#333333">BUILDING BEYOND LIMITS</text>
+                    </g>
+                `;
+            }
+
+            // Full 6in x 4in SVG (viewBox="0 0 600 400" -> 100 units = 1 inch)
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="6in" height="4in" viewBox="0 0 600 400">
+    <!-- Pure White Label Background -->
+    <rect x="0" y="0" width="600" height="400" fill="#ffffff" />
+
+    <!-- Outer & Inner Double Border matching reference layout -->
+    <rect x="3" y="3" width="594" height="394" fill="none" stroke="#111111" stroke-width="1.5" />
+    <rect x="18" y="18" width="564" height="364" fill="none" stroke="#111111" stroke-width="1.5" />
+
+    <!-- Top Brand Logo Area -->
+    ${logoSectionSvg}
+
+    <!-- Row 1: Consignee Label & Order No. -->
+    <text x="42" y="122" font-family="'Inter', Arial, sans-serif" font-weight="600" font-size="17" fill="#111111">Consignee:</text>
+    
+    <text x="462" y="122" font-family="'Inter', Arial, sans-serif" font-weight="600" font-size="17" text-anchor="end" fill="#111111">Order No.:</text>
+    <text x="556" y="122" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="19" text-anchor="end" fill="#000000">${escapeXml(orderNoText)}</text>
+
+    <!-- Consignee Value & Dotted Divider Line -->
+    <text x="300" y="176" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="${consigneeFontSize}" text-anchor="middle" fill="#000000">${escapeXml(consigneeText)}</text>
+    <line x1="42" y1="192" x2="558" y2="192" stroke="#111111" stroke-width="1.5" stroke-dasharray="2,2.5" />
+
+    <!-- Row 2: Destination Label -->
+    <text x="42" y="218" font-family="'Inter', Arial, sans-serif" font-weight="600" font-size="17" fill="#111111">Destination:</text>
+
+    <!-- Destination Value & Dotted Divider Line -->
+    <text x="300" y="254" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="${destinationFontSize}" text-anchor="middle" fill="#000000">${escapeXml(destinationText)}</text>
+    <line x1="42" y1="268" x2="558" y2="268" stroke="#111111" stroke-width="1.5" stroke-dasharray="2,2.5" />
+
+    <!-- Bottom Left: QR Code Area -->
+    <g transform="translate(105, 282)">
+        ${qrInnerSvg}
+    </g>
+
+    <!-- Bottom Right: Total Number of Lots / Lot Number Area -->
+    <text x="425" y="346" font-family="'Inter', Arial, sans-serif" font-weight="800" font-size="${lotFontSize}" text-anchor="middle" fill="#000000">${escapeXml(lotNoText)}</text>
+</svg>`;
+        }
+
+        // Update Live Preview in DOM
+        function renderPreview() {
+            const svgCode = buildLabelSvgString();
+            // Inject responsive attributes for fluid preview display while preserving exact 6x4 export dimensions
+            const responsiveSvg = svgCode.replace(
+                'width="6in" height="4in"',
+                'class="w-full h-auto block"'
+            );
+            labelPreviewContainer.innerHTML = responsiveSvg;
+        }
+
+        // Show subtle notification toast
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Generate clean filename based on Order No & Lot No
+        function getBaseFileName() {
+            const order = (state.orderNo || 'Order').replace(/[^a-zA-Z0-9_-]/g, '');
+            const lot = (state.lotNo || 'Lot').replace(/[^a-zA-Z0-9_-]/g, '');
+            return `Dispatch_Label_Order-${order}_Lot-${lot}`;
+        }
+
+        // Export 1: Download Pure Vector SVG (Exact 6in x 4in)
+        function downloadSVG() {
+            try {
+                const svgString = buildLabelSvgString();
+                const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `${getBaseFileName()}.svg`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                showToast('SVG vector label (6" × 4") downloaded!');
+            } catch (err) {
+                console.error('SVG Export Error:', err);
+                showToast('Error generating SVG file.');
+            }
+        }
+
+        // Helper: Convert SVG to High-Resolution Canvas (300 DPI -> 1800px x 1200px)
+        function renderSvgToHighResCanvas(callback) {
+            const svgString = buildLabelSvgString();
+            const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+
+            const img = new Image();
+            img.onload = function () {
+                // 300 DPI for 6in x 4in = 1800 x 1200 pixels
+                const canvas = document.createElement('canvas');
+                canvas.width = 1800;
+                canvas.height = 1200;
+                const ctx = canvas.getContext('2d');
+
+                // Solid white background for JPG/PDF
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                callback(canvas);
+            };
+            img.onerror = function (err) {
+                console.error('Canvas Render Error:', err);
+                URL.revokeObjectURL(url);
+                showToast('Error rendering high-resolution label.');
+            };
+            img.src = url;
+        }
+
+        // Export 2: Download High-Resolution JPG (300 DPI, 1800x1200px)
+        function downloadJPG() {
+            renderSvgToHighResCanvas((canvas) => {
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `${getBaseFileName()}.jpg`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    showToast('High-Res JPG label (300 DPI) downloaded!');
+                }, 'image/jpeg', 0.98);
+            });
+        }
+
+        // Export 3: Download Exact 6in x 4in Print-Ready PDF
+        function downloadPDF() {
+            renderSvgToHighResCanvas((canvas) => {
+                try {
+                    const { jsPDF } = window.jspdf;
+                    // Create landscape PDF with exact physical dimensions: 6 inches wide x 4 inches high
+                    const doc = new jsPDF({
+                        orientation: 'landscape',
+                        unit: 'in',
+                        format: [6, 4]
+                    });
+
+                    const imgData = canvas.toDataURL('image/jpeg', 0.98);
+                    doc.addImage(imgData, 'JPEG', 0, 0, 6, 4);
+                    doc.save(`${getBaseFileName()}.pdf`);
+                    showToast('Print-ready PDF (6" × 4") downloaded!');
+                } catch (err) {
+                    console.error('PDF Export Error:', err);
+                    showToast('Error generating PDF file.');
+                }
+            });
+        }
+
+        // Event Listeners for Live Updates
+        orderNoInput.addEventListener('input', (e) => {
+            state.orderNo = e.target.value;
+            renderPreview();
+        });
+
+        lotNoInput.addEventListener('input', (e) => {
+            state.lotNo = e.target.value;
+            renderPreview();
+        });
+
+        consigneeInput.addEventListener('input', (e) => {
+            state.consignee = e.target.value;
+            renderPreview();
+        });
+
+        destinationInput.addEventListener('input', (e) => {
+            state.destination = e.target.value;
+            renderPreview();
+        });
+
+        manualQrInput.addEventListener('input', (e) => {
+            state.manualQrText = e.target.value;
+            renderPreview();
+        });
+
+        // QR Mode Toggle Handlers
+        modeAutoBtn.addEventListener('click', () => {
+            state.qrMode = 'auto';
+            modeAutoBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+            modeManualBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            autoQrPanel.classList.remove('hidden');
+            manualQrPanel.classList.add('hidden');
+            renderPreview();
+        });
+
+        modeManualBtn.addEventListener('click', () => {
+            state.qrMode = 'manual';
+            modeManualBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+            modeAutoBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            manualQrPanel.classList.remove('hidden');
+            autoQrPanel.classList.add('hidden');
+            if (!state.manualQrText) {
+                manualQrInput.value = getFormattedTodayDate() + ' - ' + (state.lotNo || '1') + ' - ' + (state.orderNo || '880');
+                state.manualQrText = manualQrInput.value;
+            }
+            renderPreview();
+        });
+
+        // Custom Brand Logo Upload Handler
+        logoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                state.customLogoDataUrl = event.target.result;
+                resetLogoBtn.classList.remove('hidden');
+                renderPreview();
+                showToast('Custom brand logo applied!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        resetLogoBtn.addEventListener('click', () => {
+            state.customLogoDataUrl = null;
+            logoUpload.value = '';
+            resetLogoBtn.classList.add('hidden');
+            renderPreview();
+            showToast('Reset to default Eternity logo.');
+        });
+
+        // Download Button Listeners
+        document.getElementById('downloadSvgBtn').addEventListener('click', downloadSVG);
+        document.getElementById('downloadPdfBtn').addEventListener('click', downloadPDF);
+        document.getElementById('downloadJpgBtn').addEventListener('click', downloadJPG);
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', renderPreview);
+    </script>
+</body>
+</html>
