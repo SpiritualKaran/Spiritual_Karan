@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulhasnagar Packaging Box Cost Calculator & Business Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            800: '#312e81',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbars and smooth transitions */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .tab-active {
+            border-bottom: 3px solid #4338ca;
+            color: #4338ca;
+            font-weight: 600;
+        }
+        .input-highlight {
+            background-color: #fffbeb;
+            border-color: #fde68a;
+        }
+        .input-highlight:focus {
+            background-color: #ffffff;
+            border-color: #4f46e5;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-inner">
+                        <i class="fa-solid fa-box-open text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold tracking-tight">PackCost Pro <span class="text-xs font-medium bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded-full ml-1">Ulhasnagar Edition</span></h1>
+                        <p class="text-xs text-slate-400">A3 / 13×19 Short-Run Packaging Estimator & Setup Blueprint</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex space-x-1 sm:space-x-2 bg-slate-800/80 p-1 rounded-xl overflow-x-auto">
+                    <button onclick="switchTab('calculator')" id="nav-calculator" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all bg-indigo-600 text-white shadow">
+                        <i class="fa-solid fa-calculator mr-1.5"></i>Cost Calculator
+                    </button>
+                    <button onclick="switchTab('rates')" id="nav-rates" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-sliders mr-1.5"></i>Market Rates (₹)
+                    </button>
+                    <button onclick="switchTab('guide')" id="nav-guide" class="px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i>Help & Best Setup Guide
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PACKAGING BOX COST CALCULATOR                      -->
+        <!-- ========================================================= -->
+        <section id="tab-calculator" class="space-y-6">
+            
+            <!-- Quick Preset Bar for Ulhasnagar Local Niches -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-2 text-sm text-slate-700 font-medium">
+                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-600"></i>
+                    <span>Quick Local Presets:</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="applyPreset('garment')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+                        👔 Shirt / Kurti Box
+                    </button>
+                    <button onclick="applyPreset('mithai')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+                        🍬 500g Mithai / Sweet Box
+                    </button>
+                    <button onclick="applyPreset('perfume')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+                        ✨ Perfume / Cosmetic Foil Box
+                    </button>
+                    <button onclick="applyPreset('agarbatti')" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+                        🪔 Agarbatti / Incense Tuck Box
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- LEFT COLUMN: INPUT PARAMETERS (7 Cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Card 1: Client & Job Details -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                        <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+                            <h2 class="text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-list text-indigo-400"></i> 1. Job & Box Specification
+                            </h2>
+                            <span class="text-xs text-slate-300">Yellow fields are editable</span>
+                        </div>
+                        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Client / Brand Name</label>
+                                <input type="text" id="clientName" value="Sai Krupa Garments (Camp 2)" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Box Style / Structure</label>
+                                <select id="boxStyle" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="reverse_tuck">Reverse Tuck End (RTE) Carton</option>
+                                    <option value="straight_tuck">Straight Tuck End (STE) Carton</option>
+                                    <option value="lock_bottom">Auto-Lock Bottom (Heavy Duty)</option>
+                                    <option value="tray_sleeve">Drawer / Tray & Sleeve Box</option>
+                                    <option value="mailer_box">3-Ply Corrugated Mailer Box</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Order Quantity (Boxes)</label>
+                                <input type="number" id="orderQty" value="250" min="1" step="10" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-bold text-indigo-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1">Target Profit Margin (%)</label>
+                                <div class="relative">
+                                    <input type="number" id="profitMargin" value="35" min="0" max="300" step="1" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-bold text-emerald-800 pr-8">
+                                    <span class="absolute right-3 top-2 text-slate-500 text-sm font-bold">%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Dimensions, Blank Size & Press Sheet Nesting -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                        <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+                            <h2 class="text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-ruler-combined text-indigo-400"></i> 2. Box Dimensions & Press Sheet Nesting
+                            </h2>
+                            <span class="text-xs bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded">All sizes in mm</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <!-- L x W x H -->
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Length (L mm)</label>
+                                    <input type="number" id="boxL" value="110" min="10" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Width / Gusset (W mm)</label>
+                                    <input type="number" id="boxW" value="45" min="5" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Height / Depth (H mm)</label>
+                                    <input type="number" id="boxH" value="160" min="10" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-semibold">
+                                </div>
+                            </div>
+
+                            <!-- Glue flap & Sheet selection -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Glue Flap + Bleed (mm)</label>
+                                    <input type="number" id="glueFlap" value="16" min="5" max="40" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Press Sheet Size</label>
+                                    <select id="sheetSize" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                        <option value="13x19" selected>13 × 19 in (330 × 483 mm)</option>
+                                        <option value="SRA3">SRA3 (320 × 450 mm)</option>
+                                        <option value="A3">Standard A3 (297 × 420 mm)</option>
+                                        <option value="half_crown">Half Crown (380 × 510 mm)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Spoilage / Wastage (%)</label>
+                                    <input type="number" id="wastagePct" value="8" min="0" max="50" oninput="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight">
+                                </div>
+                            </div>
+
+                            <!-- Calculated Flat Blank & Ups Summary Strip + Visual Canvas -->
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                                <div class="sm:col-span-7 space-y-2">
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-slate-500">Open Flat Blank Size:</span>
+                                        <span id="dispBlankSize" class="font-bold text-slate-800">326 × 266 mm</span>
+                                    </div>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-slate-500">Printable Area (less 10mm gripper):</span>
+                                        <span id="dispPrintableArea" class="font-medium text-slate-700">320 × 473 mm</span>
+                                    </div>
+                                    <div class="flex justify-between items-center pt-1 border-t border-slate-200">
+                                        <span class="text-xs font-semibold text-indigo-900">Ups Per Sheet (Nesting):</span>
+                                        <div class="flex items-center gap-2">
+                                            <span id="dispUps" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">1 Up</span>
+                                            <label class="text-[11px] text-slate-500 flex items-center gap-1 cursor-pointer" title="Override calculated ups if nesting interlocking blanks">
+                                                <span>Override:</span>
+                                                <input type="number" id="upsOverride" placeholder="Auto" min="1" max="50" oninput="calculateAll()" class="w-12 px-1.5 py-0.5 text-xs border rounded bg-white text-center">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-between text-xs">
+                                        <span class="text-slate-500">Total Press Sheets Required:</span>
+                                        <span id="dispTotalSheets" class="font-bold text-slate-900">270 sheets</span>
+                                    </div>
+                                </div>
+                                <!-- Mini SVG Nesting Visualizer -->
+                                <div class="sm:col-span-5 flex flex-col items-center justify-center bg-white p-2 rounded-lg border border-slate-200">
+                                    <svg id="nestingSvg" viewBox="0 0 160 110" class="w-full h-24"></svg>
+                                    <span id="svgCaption" class="text-[10px] text-slate-400 mt-1">Sheet Layout Preview</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Paperboard, GSM & Quality -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                        <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between">
+                            <h2 class="text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-indigo-400"></i> 3. Paperboard, GSM & Quality Grade
+                            </h2>
+                            <span id="dispSheetWeight" class="text-xs bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded">47.8 g / sheet</span>
+                        </div>
+                        <div class="p-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Paper / Board Type</label>
+                                <select id="boardType" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="fbb">Virgin FBB / SBS Art Card</option>
+                                    <option value="cyber_xl">Cyber XL Premium FBB</option>
+                                    <option value="duplex_grey">Duplex Board (Grey Back)</option>
+                                    <option value="kraft">Virgin Kraft Board (Brown)</option>
+                                    <option value="corrugated_3ply">3-Ply E-Flute Corrugated</option>
+                                    <option value="textured">Textured Specialty Board</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Paper Thickness (GSM)</label>
+                                <select id="paperGsm" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-semibold">
+                                    <option value="210">210 GSM (Light Carton)</option>
+                                    <option value="230">230 GSM (Standard Pharma)</option>
+                                    <option value="250">250 GSM (Medium Carton)</option>
+                                    <option value="270">270 GSM (Garment / Shirt)</option>
+                                    <option value="300" selected>300 GSM (Standard Retail)</option>
+                                    <option value="350">350 GSM (Heavy Luxury)</option>
+                                    <option value="400">400 GSM (Rigid / Heavy)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Board Quality Grade</label>
+                                <select id="boardQuality" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="standard">Standard Commercial (1.0x)</option>
+                                    <option value="premium">Premium High-Bulk Virgin (1.12x)</option>
+                                    <option value="food_grade">Food-Grade Certified (1.18x)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Printing, Lamination, Foil, Creasing & Cutting -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                        <div class="bg-slate-800 text-white px-5 py-3">
+                            <h2 class="text-sm font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-wand-sparkles text-indigo-400"></i> 4. Printing, Foil, Lamination & Finishing
+                            </h2>
+                        </div>
+                        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Digital / Offset Printing</label>
+                                <select id="printType" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="cmyk_1">Single Side CMYK Digital</option>
+                                    <option value="cmyk_2">Both Side CMYK Digital</option>
+                                    <option value="bw_1">Single Side Black & White</option>
+                                    <option value="none">Unprinted / Plain Board</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Lamination Finish</label>
+                                <select id="laminationType" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="matte">Matte BOPP Thermal Lamination</option>
+                                    <option value="gloss">Gloss BOPP Thermal Lamination</option>
+                                    <option value="velvet">Velvet / Soft-Touch Lamination</option>
+                                    <option value="none">No Lamination</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Gold / Silver Foil Stamping</label>
+                                <select id="foilType" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="none">No Foil Stamping</option>
+                                    <option value="toner_foil">Toner-Reactive Gold/Silver Foil (Zero Die Cost)</option>
+                                    <option value="hot_foil_new">Hot Foil Stamping + New Brass Die</option>
+                                    <option value="hot_foil_repeat">Hot Foil Stamping (Existing Die)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Creasing & Die-Cutting Method</label>
+                                <select id="cuttingType" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="manual_crease">In-House A3 Creaser + Guillotine Cut</option>
+                                    <option value="die_new">Die-Punching + New Wooden Laser Die</option>
+                                    <option value="die_repeat">Die-Punching (Existing Wooden Die)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Side Pasting, Folding & Bundling</label>
+                                <select id="pastingType" onchange="calculateAll()" class="w-full px-3 py-2 text-sm rounded-xl border input-highlight font-medium">
+                                    <option value="side_paste">Standard Side-Seam Pasting + Flat Bundling</option>
+                                    <option value="lock_paste">Auto-Lock Bottom Pasting + Bundling</option>
+                                    <option value="hand_assembly">Manual Tray/Rigid Box Assembly & Packing</option>
+                                    <option value="flat_supply">Die-Cut Flat Supply Only (No Pasting)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: LIVE COST BREAKDOWN & QUOTE SUMMARY (5 Cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Hero KPI Quote Card -->
+                    <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-800 text-white rounded-2xl p-6 shadow-xl border border-indigo-700/40">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-indigo-300 font-semibold">Client Selling Quote</span>
+                                <h3 id="summaryClientTitle" class="text-base font-bold text-white truncate max-w-[230px]">Sai Krupa Garments</h3>
+                            </div>
+                            <span id="summaryQtyBadge" class="px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-400/30 text-xs font-bold text-indigo-100">
+                                250 Boxes
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-5">
+                            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+                                <div class="text-xs text-slate-300">Quoted Price / Box</div>
+                                <div id="kpiSellPerBox" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">₹24.85</div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">Excl. 18% GST</div>
+                            </div>
+                            <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+                                <div class="text-xs text-slate-300">Your Net Cost / Box</div>
+                                <div id="kpiCostPerBox" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">₹18.41</div>
+                                <div id="kpiProfitPerBox" class="text-[11px] text-emerald-300 mt-0.5">Profit: ₹6.44 / box</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-sm border-t border-white/10 pt-3">
+                            <div class="flex justify-between text-slate-300">
+                                <span>Subtotal (Taxable Order Value):</span>
+                                <span id="kpiSubtotal" class="font-semibold text-white">₹6,212.50</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Packaging GST (18%):</span>
+                                <span id="kpiGst" class="font-medium text-slate-200">₹1,118.25</span>
+                            </div>
+                            <div class="flex justify-between text-base font-bold text-amber-300 pt-2 border-t border-white/10">
+                                <span>Grand Total Invoice Value:</span>
+                                <span id="kpiGrandTotal">₹7,330.75</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-2 gap-2.5 mt-5 no-print">
+                            <button onclick="copyQuoteText()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow transition">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Copy WhatsApp Quote
+                            </button>
+                            <button onclick="window.print()" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center justify-center gap-1.5 border border-white/15 transition">
+                                <i class="fa-solid fa-print"></i> Print / Save PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Manufacturing Cost Breakdown Table -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                        <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                            <h3 class="text-sm font-bold text-slate-800">Itemized Manufacturing Cost</h3>
+                            <span class="text-xs font-medium text-slate-500">Per Box & Batch</span>
+                        </div>
+                        <div class="p-4">
+                            <table class="w-full text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="text-slate-400 border-b border-slate-100 text-left">
+                                        <th class="pb-2 font-semibold">Cost Head</th>
+                                        <th class="pb-2 font-semibold text-right">Per Box</th>
+                                        <th class="pb-2 font-semibold text-right">Batch Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="breakdownBody" class="divide-y divide-slate-100 text-slate-700">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="border-t-2 border-slate-200 font-bold text-slate-900 bg-slate-50">
+                                        <td class="py-2.5 px-1">Total Production Cost</td>
+                                        <td id="tblTotalCostBox" class="py-2.5 text-right">₹0.00</td>
+                                        <td id="tblTotalCostBatch" class="py-2.5 px-1 text-right">₹0.00</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Quantity Tier Comparison Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+                        <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                            <h3 class="text-sm font-bold text-slate-800">Bulk Quantity Slab Comparison</h3>
+                            <span class="text-[11px] text-indigo-600 font-semibold">Auto-amortizes dies</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs">
+                                <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-2 px-3 text-left">Qty</th>
+                                        <th class="py-2 px-3 text-right">Cost/Box</th>
+                                        <th class="py-2 px-3 text-right">Quote/Box</th>
+                                        <th class="py-2 px-3 text-right">Total (Ex-GST)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="slabTableBody" class="divide-y divide-slate-100">
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: EDITABLE ULHASNAGAR MARKET RATES                   -->
+        <!-- ========================================================= -->
+        <section id="tab-rates" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Ulhasnagar / Mumbai Market Rate Card (INR ₹)</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Edit your local supplier rates below. All calculator formulas update immediately.</p>
+                </div>
+                <button onclick="resetDefaultRates()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition self-start sm:self-auto">
+                    <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset to Market Defaults
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Board Rates per Kg -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-800 text-white px-5 py-3 font-semibold text-sm">
+                        1. Paperboard Rates (₹ per Kg)
+                    </div>
+                    <div class="p-5 space-y-3 text-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Virgin FBB / SBS Art Card</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" id="rate_fbb" value="88" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Cyber XL Premium FBB</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" id="rate_cyber_xl" value="94" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Duplex Board (Grey Back)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" id="rate_duplex_grey" value="58" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Virgin Kraft Board</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" id="rate_kraft" value="64" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">3-Ply E-Flute Corrugated</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" id="rate_corrugated_3ply" value="72" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Textured Specialty Board</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" id="rate_textured" value="145" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Printing & Lamination Rates -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-800 text-white px-5 py-3 font-semibold text-sm">
+                        2. Digital Printing & Lamination (₹ per Sheet)
+                    </div>
+                    <div class="p-5 space-y-3 text-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Single Side CMYK Digital Print</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_cmyk_1" value="8.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Both Side CMYK Digital Print</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_cmyk_2" value="15.0" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Single Side B&W Print</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_bw_1" value="2.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-t pt-2">
+                            <label class="text-slate-700 font-medium">Gloss BOPP Thermal Lamination</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_lam_gloss" value="1.8" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Matte BOPP Thermal Lamination</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_lam_matte" value="2.2" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Velvet / Soft-Touch Lamination</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_lam_velvet" value="6.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foil, Die & Creasing Rates -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-800 text-white px-5 py-3 font-semibold text-sm">
+                        3. Gold/Silver Foil & Tooling Charges (₹)
+                    </div>
+                    <div class="p-5 space-y-3 text-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Toner-Reactive Foil (per sheet, no block)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_toner_foil" value="4.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Hot Foil Stamping Run (per sheet)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_hot_foil_run" value="2.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">New Brass / Magnesium Foil Die (Fixed)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="50" id="rate_brass_die" value="1200" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-t pt-2">
+                            <label class="text-slate-700 font-medium">In-House A3 Creasing + Cutting (per sheet)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_manual_crease" value="1.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Die-Punching Impression (per sheet)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_die_punch" value="1.2" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">New Wooden Laser Punching Die (Fixed)</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="100" id="rate_wooden_die" value="1500" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasting & Shop Overhead -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-800 text-white px-5 py-3 font-semibold text-sm">
+                        4. Pasting Labor & Shop Overhead (₹ per Box)
+                    </div>
+                    <div class="p-5 space-y-3 text-sm">
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Side-Seam Pasting & Bundling</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_side_paste" value="0.8" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Auto-Lock Bottom Pasting</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_lock_paste" value="1.4" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="text-slate-700 font-medium">Manual Tray / Rigid Assembly</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.5" id="rate_hand_assembly" value="4.5" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                        <div class="flex items-center justify-between border-t pt-2">
+                            <label class="text-slate-700 font-medium">Shop Power, Glue & Packaging Overhead</label>
+                            <div class="flex items-center gap-1"><span class="text-slate-400">₹</span><input type="number" step="0.1" id="rate_overhead" value="1.0" onchange="updateRatesFromUI()" class="w-24 px-2.5 py-1.5 rounded-lg border input-highlight text-right font-semibold"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: HELP GUIDE & BEST ULHASNAGAR BUSINESS SOLUTION     -->
+        <!-- ========================================================= -->
+        <section id="tab-guide" class="hidden space-y-6">
+            
+            <!-- Strategic Solution Banner -->
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                        Tailored for a Packaging Designer in Ulhasnagar
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+                        The "Short-Run Luxury & Fast-Turnaround" Micro-Factory Model
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        In Ulhasnagar (Camp 1 to Camp 5), thousands of garment manufacturers, kurti/jeans wholesalers, mithai/farsan shops, and cosmetic brands need <strong>100 to 1,000 custom boxes</strong> urgently for new launches. Large offset printers in Bhiwandi/Mumbai refuse orders under 3,000 boxes. With your existing <strong>Packaging Designer</strong> skills, you can launch a lean 13×19" digital packaging studio for under <strong>₹2.5 – ₹3.5 Lakhs</strong> and earn 35%–50% net margins.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Best Machinery & Budget Breakdown -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-800 text-white px-6 py-4 flex items-center justify-between">
+                    <h3 class="font-bold text-base flex items-center gap-2">
+                        <i class="fa-solid fa-gears text-amber-400"></i> Recommended Low-Budget Machine Setup (Total: ~₹2.3L – ₹3.6L)
+                    </h3>
+                    <span class="text-xs text-slate-300 hidden sm:inline">Runs on Single-Phase Power</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-50 text-slate-600 border-b border-slate-200 text-xs uppercase">
+                            <tr>
+                                <th class="py-3 px-5">Machine / Asset</th>
+                                <th class="py-3 px-5">Recommended Spec (Why this wins)</th>
+                                <th class="py-3 px-5">Est. Budget (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-slate-900">1. Refurbished 13×19" (SRA3) Digital Press</td>
+                                <td class="py-3.5 px-5"><strong>Konica Minolta AccurioPress / Bizhub C1060 or Xerox Versant</strong> (handles up to 350–400 GSM). <em>Pro Tip:</em> Buy 13×19" instead of A3—13×19" fits 2× more box blanks per sheet!</td>
+                                <td class="py-3.5 px-5 font-semibold text-indigo-700">₹1,60,000 – ₹2,40,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-slate-900">2. 13"–18" Hot & Cold Roll Laminator</td>
+                                <td class="py-3.5 px-5">Heavy-duty metal body with digital temperature control & rewind shaft. Performs <strong>both</strong> Matte/Gloss/Velvet BOPP lamination <strong>and</strong> Toner-Reactive Gold/Silver Foiling.</td>
+                                <td class="py-3.5 px-5 font-semibold text-indigo-700">₹15,000 – ₹25,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-slate-900">3. A3+ / 18" Electric or Heavy Creaser</td>
+                                <td class="py-3.5 px-5">Matrix blade creasing machine. Essential so digital toner does not crack when folding 300–350 GSM box edges.</td>
+                                <td class="py-3.5 px-5 font-semibold text-indigo-700">₹9,000 – ₹22,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-slate-900">4. 18" Heavy Manual Guillotine Cutter</td>
+                                <td class="py-3.5 px-5">For trimming straight edges on rectangular sleeves, trays, and belly bands in-house. Outsource complex lock-bottom die-punching locally at ₹1.20/sheet.</td>
+                                <td class="py-3.5 px-5 font-semibold text-indigo-700">₹18,000 – ₹28,000</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-slate-900">5. Initial Board, Foil Rolls & Glue Kit</td>
+                                <td class="py-3.5 px-5">13×19" packets of 300/350 GSM Virgin FBB & Duplex board, Gold/Silver sleeking foil rolls, high-tack side-pasting PVC glue, and creasing bones.</td>
+                                <td class="py-3.5 px-5 font-semibold text-indigo-700">₹22,000 – ₹35,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Step-by-Step User Help Guide & Pro Secrets -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- How to Use the Calculator -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-indigo-600"></i> How to Use This Calculator Accurately
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-2.5 text-sm text-slate-700">
+                        <li><strong>Enter Internal Box Dimensions (L × W × H):</strong> Measure the product inside in millimeters. The calculator automatically adds glue flaps, tuck flaps, and bleed based on the chosen Box Style.</li>
+                        <li><strong>Check "Ups Per Sheet":</strong> Look at the Sheet Layout Preview. If rotating or interlocking two boxes saves space on a 13×19" sheet, use the <em>Override</em> box to enter the exact ups from your Illustrator/CorelDRAW dieline.</li>
+                        <li><strong>Choose the Right Board:</strong> Use <strong>Duplex Grey Back (270–300 GSM)</strong> for budget garment/wholesale boxes, and <strong>Virgin FBB / Cyber XL (300–350 GSM)</strong> for sweets, cosmetics, and export garments.</li>
+                        <li><strong>Use Toner-Reactive Foil for Small Orders:</strong> For 50–300 boxes, select <em>Toner-Reactive Gold/Silver Foil</em> to save the ₹1,200 brass block cost. Switch to <em>Hot Foil Stamping</em> above 1,000 boxes.</li>
+                        <li><strong>Send Instant WhatsApp Quotes:</strong> Click <em>Copy WhatsApp Quote</em> to paste a clean, itemized price quotation directly into your client's WhatsApp chat.</li>
+                    </ol>
+                </div>
+
+                <!-- 4 Secrets to Dominate Ulhasnagar Market -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-500"></i> 4 Pro Secrets for Ulhasnagar Packaging Success
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                            <div class="font-bold text-indigo-950">1. The "Toner Sleeking" Gold Foil Trick</div>
+                            <p class="text-xs text-slate-600 mt-1">Laminate your printed box with Matte BOPP film → print only the logo/foil elements in 100% K (Black) laser toner on top → pass through your hot roll laminator with Gold/Silver sleeking foil. You get raised metallic foil in 5 minutes with <strong>₹0 die cost</strong>!</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <div class="font-bold text-emerald-950">2. Close Clients with Physical Dummy Samples</div>
+                            <p class="text-xs text-slate-600 mt-1">As a packaging designer, walk into Camp 2 & Camp 3 garment/mithai shops carrying 3 physical velvet-laminated gold-foiled sample boxes with their brand name printed on them. Conversion rate jumps above 60%.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                            <div class="font-bold text-amber-950">3. Keep Fixed Overhead Near Zero</div>
+                            <p class="text-xs text-slate-600 mt-1">Start from a 120 sq. ft. home room or small gala. Do design, 13×19 printing, lamination, foiling, and straight creasing in-house; outsource custom wooden dies (Ulhasnagar/Ambernath die makers) and heavy punching on a per-job basis.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <div>PackCost Pro • Built for Ulhasnagar Short-Run Packaging Entrepreneurs</div>
+            <div>All rates editable in the <strong>Market Rates (₹)</strong> tab • GST calculated at 18%</div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT CALCULATION ENGINE & INTERACTIVITY             -->
+    <!-- ========================================================= -->
+    <script>
+        // Default Market Rates (INR)
+        const DEFAULT_RATES = {
+            boards: {
+                fbb: 88,
+                cyber_xl: 94,
+                duplex_grey: 58,
+                kraft: 64,
+                corrugated_3ply: 72,
+                textured: 145
+            },
+            qualityMult: {
+                standard: 1.00,
+                premium: 1.12,
+                food_grade: 1.18
+            },
+            sheets: {
+                '13x19': { name: '13×19 in', w: 330, h: 483 },
+                'SRA3': { name: 'SRA3', w: 320, h: 450 },
+                'A3': { name: 'A3', w: 297, h: 420 },
+                'half_crown': { name: 'Half Crown', w: 380, h: 510 }
+            },
+            print: {
+                cmyk_1: 8.5,
+                cmyk_2: 15.0,
+                bw_1: 2.5,
+                none: 0
+            },
+            lamination: {
+                gloss: 1.8,
+                matte: 2.2,
+                velvet: 6.5,
+                none: 0
+            },
+            foil: {
+                none: { perSheet: 0, fixedDie: 0 },
+                toner_foil: { perSheet: 4.5, fixedDie: 0 },
+                hot_foil_new: { perSheet: 2.5, fixedDie: 1200 },
+                hot_foil_repeat: { perSheet: 2.5, fixedDie: 0 }
+            },
+            cutting: {
+                manual_crease: { perSheet: 1.5, fixedDie: 0 },
+                die_new: { perSheet: 1.2, fixedDie: 1500 },
+                die_repeat: { perSheet: 1.2, fixedDie: 0 }
+            },
+            pasting: {
+                side_paste: 0.8,
+                lock_paste: 1.4,
+                hand_assembly: 4.5,
+                flat_supply: 0
+            },
+            overheadPerBox: 1.0
+        };
+
+        // Active mutable rates object
+        let RATES = JSON.parse(JSON.stringify(DEFAULT_RATES));
+        let lastCalculationSummary = {};
+
+        // Format currency in INR
+        function formatINR(num) {
+            return '₹' + Number(num).toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // Custom Toast Notification (No alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-slate-900 border-emerald-500' : 'bg-indigo-900 border-indigo-400';
+            toast.className = `${bgColor} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border-l-4 flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Tab Navigation Switcher
+        function switchTab(tabId) {
+            ['calculator', 'rates', 'guide'].forEach(t => {
+                document.getElementById('tab-' + t).classList.add('hidden');
+                const btn = document.getElementById('nav-' + t);
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                btn.classList.add('text-slate-300');
+            });
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow');
+            activeBtn.classList.remove('text-slate-300');
+        }
+
+        // Sync UI Rate Inputs into RATES object
+        function updateRatesFromUI() {
+            RATES.boards.fbb = parseFloat(document.getElementById('rate_fbb').value) || 0;
+            RATES.boards.cyber_xl = parseFloat(document.getElementById('rate_cyber_xl').value) || 0;
+            RATES.boards.duplex_grey = parseFloat(document.getElementById('rate_duplex_grey').value) || 0;
+            RATES.boards.kraft = parseFloat(document.getElementById('rate_kraft').value) || 0;
+            RATES.boards.corrugated_3ply = parseFloat(document.getElementById('rate_corrugated_3ply').value) || 0;
+            RATES.boards.textured = parseFloat(document.getElementById('rate_textured').value) || 0;
+
+            RATES.print.cmyk_1 = parseFloat(document.getElementById('rate_cmyk_1').value) || 0;
+            RATES.print.cmyk_2 = parseFloat(document.getElementById('rate_cmyk_2').value) || 0;
+            RATES.print.bw_1 = parseFloat(document.getElementById('rate_bw_1').value) || 0;
+
+            RATES.lamination.gloss = parseFloat(document.getElementById('rate_lam_gloss').value) || 0;
+            RATES.lamination.matte = parseFloat(document.getElementById('rate_lam_matte').value) || 0;
+            RATES.lamination.velvet = parseFloat(document.getElementById('rate_lam_velvet').value) || 0;
+
+            RATES.foil.toner_foil.perSheet = parseFloat(document.getElementById('rate_toner_foil').value) || 0;
+            RATES.foil.hot_foil_new.perSheet = parseFloat(document.getElementById('rate_hot_foil_run').value) || 0;
+            RATES.foil.hot_foil_repeat.perSheet = parseFloat(document.getElementById('rate_hot_foil_run').value) || 0;
+            RATES.foil.hot_foil_new.fixedDie = parseFloat(document.getElementById('rate_brass_die').value) || 0;
+
+            RATES.cutting.manual_crease.perSheet = parseFloat(document.getElementById('rate_manual_crease').value) || 0;
+            RATES.cutting.die_new.perSheet = parseFloat(document.getElementById('rate_die_punch').value) || 0;
+            RATES.cutting.die_repeat.perSheet = parseFloat(document.getElementById('rate_die_punch').value) || 0;
+            RATES.cutting.die_new.fixedDie = parseFloat(document.getElementById('rate_wooden_die').value) || 0;
+
+            RATES.pasting.side_paste = parseFloat(document.getElementById('rate_side_paste').value) || 0;
+            RATES.pasting.lock_paste = parseFloat(document.getElementById('rate_lock_paste').value) || 0;
+            RATES.pasting.hand_assembly = parseFloat(document.getElementById('rate_hand_assembly').value) || 0;
+            RATES.overheadPerBox = parseFloat(document.getElementById('rate_overhead').value) || 0;
+
+            calculateAll();
+            showToast('Market rates updated & recalculated!');
+        }
+
+        // Reset Rates to Default
+        function resetDefaultRates() {
+            RATES = JSON.parse(JSON.stringify(DEFAULT_RATES));
+            document.getElementById('rate_fbb').value = RATES.boards.fbb;
+            document.getElementById('rate_cyber_xl').value = RATES.boards.cyber_xl;
+            document.getElementById('rate_duplex_grey').value = RATES.boards.duplex_grey;
+            document.getElementById('rate_kraft').value = RATES.boards.kraft;
+            document.getElementById('rate_corrugated_3ply').value = RATES.boards.corrugated_3ply;
+            document.getElementById('rate_textured').value = RATES.boards.textured;
+
+            document.getElementById('rate_cmyk_1').value = RATES.print.cmyk_1;
+            document.getElementById('rate_cmyk_2').value = RATES.print.cmyk_2;
+            document.getElementById('rate_bw_1').value = RATES.print.bw_1;
+
+            document.getElementById('rate_lam_gloss').value = RATES.lamination.gloss;
+            document.getElementById('rate_lam_matte').value = RATES.lamination.matte;
+            document.getElementById('rate_lam_velvet').value = RATES.lamination.velvet;
+
+            document.getElementById('rate_toner_foil').value = RATES.foil.toner_foil.perSheet;
+            document.getElementById('rate_hot_foil_run').value = RATES.foil.hot_foil_new.perSheet;
+            document.getElementById('rate_brass_die').value = RATES.foil.hot_foil_new.fixedDie;
+
+            document.getElementById('rate_manual_crease').value = RATES.cutting.manual_crease.perSheet;
+            document.getElementById('rate_die_punch').value = RATES.cutting.die_new.perSheet;
+            document.getElementById('rate_wooden_die').value = RATES.cutting.die_new.fixedDie;
+
+            document.getElementById('rate_side_paste').value = RATES.pasting.side_paste;
+            document.getElementById('rate_lock_paste').value = RATES.pasting.lock_paste;
+            document.getElementById('rate_hand_assembly').value = RATES.pasting.hand_assembly;
+            document.getElementById('rate_overhead').value = RATES.overheadPerBox;
+
+            calculateAll();
+            showToast('Rates reset to Ulhasnagar defaults.');
+        }
+
+        // Apply Quick Presets for Local Niches
+        function applyPreset(preset) {
+            document.getElementById('upsOverride').value = '';
+            if (preset === 'garment') {
+                document.getElementById('clientName').value = 'New Era Kurti & Garments';
+                document.getElementById('boxStyle').value = 'reverse_tuck';
+                document.getElementById('orderQty').value = 300;
+                document.getElementById('boxL').value = 180;
+                document.getElementById('boxW').value = 35;
+                document.getElementById('boxH').value = 240;
+                document.getElementById('sheetSize').value = '13x19';
+                document.getElementById('boardType').value = 'duplex_grey';
+                document.getElementById('paperGsm').value = '300';
+                document.getElementById('boardQuality').value = 'standard';
+                document.getElementById('printType').value = 'cmyk_1';
+                document.getElementById('laminationType').value = 'gloss';
+                document.getElementById('foilType').value = 'none';
+                document.getElementById('cuttingType').value = 'manual_crease';
+                document.getElementById('pastingType').value = 'side_paste';
+            } else if (preset === 'mithai') {
+                document.getElementById('clientName').value = 'Jhulelal Sweets & Farsan (500g)';
+                document.getElementById('boxStyle').value = 'lock_bottom';
+                document.getElementById('orderQty').value = 500;
+                document.getElementById('boxL').value = 165;
+                document.getElementById('boxW').value = 165;
+                document.getElementById('boxH').value = 55;
+                document.getElementById('sheetSize').value = '13x19';
+                document.getElementById('boardType').value = 'fbb';
+                document.getElementById('paperGsm').value = '300';
+                document.getElementById('boardQuality').value = 'food_grade';
+                document.getElementById('printType').value = 'cmyk_1';
+                document.getElementById('laminationType').value = 'gloss';
+                document.getElementById('foilType').value = 'toner_foil';
+                document.getElementById('cuttingType').value = 'die_new';
+                document.getElementById('pastingType').value = 'lock_paste';
+            } else if (preset === 'perfume') {
+                document.getElementById('clientName').value = 'Royal Oud Luxury Perfume';
+                document.getElementById('boxStyle').value = 'reverse_tuck';
+                document.getElementById('orderQty').value = 200;
+                document.getElementById('boxL').value = 65;
+                document.getElementById('boxW').value = 40;
+                document.getElementById('boxH').value = 135;
+                document.getElementById('sheetSize').value = '13x19';
+                document.getElementById('boardType').value = 'cyber_xl';
+                document.getElementById('paperGsm').value = '350';
+                document.getElementById('boardQuality').value = 'premium';
+                document.getElementById('printType').value = 'cmyk_1';
+                document.getElementById('laminationType').value = 'velvet';
+                document.getElementById('foilType').value = 'toner_foil';
+                document.getElementById('cuttingType').value = 'manual_crease';
+                document.getElementById('pastingType').value = 'side_paste';
+            } else if (preset === 'agarbatti') {
+                document.getElementById('clientName').value = 'Chandan Sugandh Agarbatti';
+                document.getElementById('boxStyle').value = 'reverse_tuck';
+                document.getElementById('orderQty').value = 1000;
+                document.getElementById('boxL').value = 45;
+                document.getElementById('boxW').value = 22;
+                document.getElementById('boxH').value = 225;
+                document.getElementById('sheetSize').value = '13x19';
+                document.getElementById('boardType').value = 'fbb';
+                document.getElementById('paperGsm').value = '270';
+                document.getElementById('boardQuality').value = 'standard';
+                document.getElementById('printType').value = 'cmyk_1';
+                document.getElementById('laminationType').value = 'gloss';
+                document.getElementById('foilType').value = 'toner_foil';
+                document.getElementById('cuttingType').value = 'die_new';
+                document.getElementById('pastingType').value = 'side_paste';
+            }
+            calculateAll();
+            showToast('Preset loaded!');
+        }
+
+        // Calculate Open Flat Blank Dimensions (mm) based on Box Style
+        function getBlankDimensions(style, L, W, H, flap) {
+            let blankW = 0;
+            let blankH = 0;
+            if (style === 'reverse_tuck' || style === 'straight_tuck') {
+                // Width = 2*(L+W) + glue flap; Height = H + 2*(W + tuck flap 15mm)
+                blankW = 2 * (L + W) + flap;
+                blankH = H + 2 * (W + 15);
+            } else if (style === 'lock_bottom') {
+                // Auto-lock bottom needs deeper bottom crash-lock flaps
+                blankW = 2 * (L + W) + flap;
+                blankH = H + (W + 15) + (0.75 * W + 15);
+            } else if (style === 'tray_sleeve') {
+                // Outer sleeve open size
+                blankW = 2 * (L + H) + flap;
+                blankH = W + 10;
+            } else if (style === 'mailer_box') {
+                // Self-locking E-flute mailer flat blank
+                blankW = L + 4 * H + 30;
+                blankH = 2 * W + 3 * H + 20;
+            }
+            return { blankW: Math.round(blankW), blankH: Math.round(blankH) };
+        }
+
+        // Calculate Best Nesting (Ups per Sheet) in either 0° or 90° orientation
+        function calculateNesting(printW, printH, blankW, blankH) {
+            const gap = 4; // 4mm gutter between blanks
+            // Orientation A (Normal)
+            const colsA = Math.floor((printW + gap) / (blankW + gap));
+            const rowsA = Math.floor((printH + gap) / (blankH + gap));
+            const upsA = Math.max(0, colsA * rowsA);
+
+            // Orientation B (Rotated 90 deg)
+            const colsB = Math.floor((printW + gap) / (blankH + gap));
+            const rowsB = Math.floor((printH + gap) / (blankW + gap));
+            const upsB = Math.max(0, colsB * rowsB);
+
+            if (upsB > upsA) {
+                return { ups: Math.max(1, upsB), cols: Math.max(1, colsB), rows: Math.max(1, rowsB), itemW: blankH, itemH: blankW, rotated: true, fits: upsB > 0 };
+            }
+            return { ups: Math.max(1, upsA), cols: Math.max(1, colsA), rows: Math.max(1, rowsA), itemW: blankW, itemH: blankH, rotated: false, fits: upsA > 0 };
+        }
+
+        // Draw Live SVG Sheet Nesting Preview
+        function renderNestingSVG(sheetW, sheetH, nesting, effectiveUps, isOverride) {
+            const svg = document.getElementById('nestingSvg');
+            const caption = document.getElementById('svgCaption');
+            const scale = Math.min(140 / sheetW, 95 / sheetH);
+            const drawSheetW = sheetW * scale;
+            const drawSheetH = sheetH * scale;
+            const offsetX = (160 - drawSheetW) / 2;
+            const offsetY = (110 - drawSheetH) / 2;
+
+            let html = `<rect x="${offsetX}" y="${offsetY}" width="${drawSheetW}" height="${drawSheetH}" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" rx="2"/>`;
+
+            if (!nesting.fits && !isOverride) {
+                html += `<text x="80" y="58" font-size="8" fill="#dc2626" text-anchor="middle" font-weight="bold">Blank > Sheet!</text>`;
+                caption.textContent = 'Select larger sheet or reduce box size';
+                caption.className = 'text-[10px] text-red-600 font-semibold mt-1';
+            } else if (isOverride) {
+                html += `<rect x="${offsetX + 4}" y="${offsetY + 4}" width="${drawSheetW - 8}" height="${drawSheetH - 8}" fill="#e0e7ff" stroke="#4f46e5" stroke-dasharray="3,2" stroke-width="1"/>`;
+                html += `<text x="80" y="58" font-size="10" fill="#3730a3" text-anchor="middle" font-weight="bold">${effectiveUps} Ups (Manual)</text>`;
+                caption.textContent = `Custom Interlocked Layout (${effectiveUps} Ups)`;
+                caption.className = 'text-[10px] text-indigo-600 font-medium mt-1';
+            } else {
+                const boxW = nesting.itemW * scale;
+                const boxH = nesting.itemH * scale;
+                const gap = 4 * scale;
+                const startX = offsetX + 5 * scale;
+                const startY = offsetY + 5 * scale;
+
+                for (let r = 0; r < nesting.rows; r++) {
+                    for (let c = 0; c < nesting.cols; c++) {
+                        const x = startX + c * (boxW + gap);
+                        const y = startY + r * (boxH + gap);
+                        if (x + boxW <= offsetX + drawSheetW && y + boxH <= offsetY + drawSheetH) {
+                            html += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" fill="#c7d2fe" stroke="#4338ca" stroke-width="0.9" rx="1"/>`;
+                        }
+                    }
+                }
+                caption.textContent = `${nesting.cols}×${nesting.rows} Grid (${nesting.rotated ? 'Rotated' : 'Portrait'})`;
+                caption.className = 'text-[10px] text-slate-500 mt-1';
+            }
+            svg.innerHTML = html;
+        }
+
+        // Core Cost Computation Function for any given Quantity
+        function computeCostForQuantity(qty, params) {
+            const netSheets = Math.ceil(qty / params.effectiveUps);
+            const totalSheets = Math.ceil(netSheets * (1 + params.wastagePct / 100));
+
+            // 1. Paper / Board Cost
+            const paperTotal = totalSheets * params.paperCostPerSheet;
+
+            // 2. Printing Cost
+            const printTotal = totalSheets * params.printRatePerSheet;
+
+            // 3. Lamination Cost
+            const lamTotal = totalSheets * params.lamRatePerSheet;
+
+            // 4. Foil Stamping Cost (Run + Fixed Brass Die)
+            const foilTotal = (totalSheets * params.foilRunRate) + params.foilFixedDie;
+
+            // 5. Creasing & Die-Cutting Cost (Run + Fixed Wooden Die)
+            const cuttingTotal = (totalSheets * params.cutRunRate) + params.cutFixedDie;
+
+            // 6. Pasting & Overhead (Per Box)
+            const pastingTotal = qty * params.pastingRatePerBox;
+            const overheadTotal = qty * RATES.overheadPerBox;
+
+            const totalBatchCost = paperTotal + printTotal + lamTotal + foilTotal + cuttingTotal + pastingTotal + overheadTotal;
+            const costPerBox = totalBatchCost / qty;
+            const sellPerBox = costPerBox * (1 + params.profitMargin / 100);
+            const subtotalSell = sellPerBox * qty;
+            const gstAmount = subtotalSell * 0.18;
+            const grandTotal = subtotalSell + gstAmount;
+
+            return {
+                qty,
+                netSheets,
+                totalSheets,
+                paperTotal,
+                printTotal,
+                lamTotal,
+                foilTotal,
+                cuttingTotal,
+                pastingTotal,
+                overheadTotal,
+                totalBatchCost,
+                costPerBox,
+                sellPerBox,
+                profitPerBox: sellPerBox - costPerBox,
+                subtotalSell,
+                gstAmount,
+                grandTotal
+            };
+        }
+
+        // Main Master Recalculation Trigger
+        function calculateAll() {
+            const clientName = document.getElementById('clientName').value.trim() || 'Walk-in Client';
+            const boxStyle = document.getElementById('boxStyle').value;
+            const orderQty = Math.max(1, parseInt(document.getElementById('orderQty').value) || 1);
+            const profitMargin = Math.max(0, parseFloat(document.getElementById('profitMargin').value) || 0);
+
+            const L = Math.max(5, parseFloat(document.getElementById('boxL').value) || 0);
+            const W = Math.max(5, parseFloat(document.getElementById('boxW').value) || 0);
+            const H = Math.max(5, parseFloat(document.getElementById('boxH').value) || 0);
+            const glueFlap = Math.max(0, parseFloat(document.getElementById('glueFlap').value) || 0);
+
+            const sheetKey = document.getElementById('sheetSize').value;
+            const sheetInfo = RATES.sheets[sheetKey];
+            const wastagePct = Math.max(0, parseFloat(document.getElementById('wastagePct').value) || 0);
+
+            const boardKey = document.getElementById('boardType').value;
+            const gsm = parseInt(document.getElementById('paperGsm').value) || 300;
+            const qualityKey = document.getElementById('boardQuality').value;
+
+            const printKey = document.getElementById('printType').value;
+            const lamKey = document.getElementById('laminationType').value;
+            const foilKey = document.getElementById('foilType').value;
+            const cutKey = document.getElementById('cuttingType').value;
+            const pasteKey = document.getElementById('pastingType').value;
+
+            // Blank & Nesting
+            const { blankW, blankH } = getBlankDimensions(boxStyle, L, W, H, glueFlap);
+            const printableW = sheetInfo.w - 10; // 10mm gripper margin
+            const printableH = sheetInfo.h - 10;
+            const nesting = calculateNesting(printableW, printableH, blankW, blankH);
+
+            const overrideVal = parseInt(document.getElementById('upsOverride').value);
+            const isOverride = !isNaN(overrideVal) && overrideVal >= 1;
+            const effectiveUps = isOverride ? overrideVal : nesting.ups;
+
+            // Sheet Weight & Paper Cost
+            const sheetAreaSqM = (sheetInfo.w / 1000) * (sheetInfo.h / 1000);
+            const sheetWeightKg = sheetAreaSqM * (gsm / 1000);
+            const ratePerKg = RATES.boards[boardKey] * RATES.qualityMult[qualityKey];
+            const paperCostPerSheet = sheetWeightKg * ratePerKg;
+
+            // Assemble Parameter Object
+            const params = {
+                effectiveUps,
+                wastagePct,
+                profitMargin,
+                paperCostPerSheet,
+                printRatePerSheet: RATES.print[printKey],
+                lamRatePerSheet: RATES.lamination[lamKey],
+                foilRunRate: RATES.foil[foilKey].perSheet,
+                foilFixedDie: RATES.foil[foilKey].fixedDie,
+                cutRunRate: RATES.cutting[cutKey].perSheet,
+                cutFixedDie: RATES.cutting[cutKey].fixedDie,
+                pastingRatePerBox: RATES.pasting[pasteKey]
+            };
+
+            const res = computeCostForQuantity(orderQty, params);
+
+            // Update Dimension & Nesting UI
+            document.getElementById('dispBlankSize').textContent = `${blankW} × ${blankH} mm`;
+            document.getElementById('dispPrintableArea').textContent = `${printableW} × ${printableH} mm`;
+            document.getElementById('dispUps').textContent = `${effectiveUps} Up${effectiveUps > 1 ? 's' : ''}`;
+            document.getElementById('dispTotalSheets').textContent = `${res.totalSheets} sheets (incl. ${wastagePct}% waste)`;
+            document.getElementById('dispSheetWeight').textContent = `${(sheetWeightKg * 1000).toFixed(1)} g / sheet`;
+
+            renderNestingSVG(sheetInfo.w, sheetInfo.h, nesting, effectiveUps, isOverride);
+
+            // Update Hero KPI Quote Card
+            document.getElementById('summaryClientTitle').textContent = clientName;
+            document.getElementById('summaryQtyBadge').textContent = `${orderQty.toLocaleString('en-IN')} Boxes`;
+            document.getElementById('kpiSellPerBox').textContent = formatINR(res.sellPerBox);
+            document.getElementById('kpiCostPerBox').textContent = formatINR(res.costPerBox);
+            document.getElementById('kpiProfitPerBox').textContent = `Net Profit: ${formatINR(res.profitPerBox)} / box`;
+            document.getElementById('kpiSubtotal').textContent = formatINR(res.subtotalSell);
+            document.getElementById('kpiGst').textContent = formatINR(res.gstAmount);
+            document.getElementById('kpiGrandTotal').textContent = formatINR(res.grandTotal);
+
+            // Update Itemized Breakdown Table
+            const rows = [
+                { label: `Paperboard (${gsm} GSM)`, total: res.paperTotal },
+                { label: 'Digital / Offset Printing', total: res.printTotal },
+                { label: 'Thermal Lamination', total: res.lamTotal },
+                { label: 'Gold / Silver Foiling & Block', total: res.foilTotal },
+                { label: 'Creasing, Cutting & Die', total: res.cuttingTotal },
+                { label: 'Pasting & Folding Labor', total: res.pastingTotal },
+                { label: 'Shop Power & Glue Overhead', total: res.overheadTotal }
+            ];
+
+            const tbody = document.getElementById('breakdownBody');
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td class="py-2 text-slate-700">${r.label}</td>
+                    <td class="py-2 text-right font-medium text-slate-800">${formatINR(r.total / orderQty)}</td>
+                    <td class="py-2 text-right text-slate-600">${formatINR(r.total)}</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('tblTotalCostBox').textContent = formatINR(res.costPerBox);
+            document.getElementById('tblTotalCostBatch').textContent = formatINR(res.totalBatchCost);
+
+            // Update Bulk Quantity Slab Table
+            const slabs = [100, 250, 500, 1000, 2500];
+            const slabBody = document.getElementById('slabTableBody');
+            slabBody.innerHTML = slabs.map(q => {
+                const s = computeCostForQuantity(q, params);
+                const isCurrent = q === orderQty;
+                return `
+                    <tr class="${isCurrent ? 'bg-indigo-50 font-bold text-indigo-950' : 'hover:bg-slate-50 text-slate-700'}">
+                        <td class="py-2 px-3">${q.toLocaleString('en-IN')} pcs ${isCurrent ? '★' : ''}</td>
+                        <td class="py-2 px-3 text-right">${formatINR(s.costPerBox)}</td>
+                        <td class="py-2 px-3 text-right text-emerald-700 font-semibold">${formatINR(s.sellPerBox)}</td>
+                        <td class="py-2 px-3 text-right">${formatINR(s.subtotalSell)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Store summary for WhatsApp clipboard export
+            const boxStyleText = document.getElementById('boxStyle').selectedOptions[0].text;
+            const boardText = document.getElementById('boardType').selectedOptions[0].text;
+            const lamText = document.getElementById('laminationType').selectedOptions[0].text;
+            const foilText = document.getElementById('foilType').selectedOptions[0].text;
+
+            lastCalculationSummary = {
+                clientName,
+                boxStyleText,
+                sizeText: `${L} × ${W} × ${H} mm`,
+                boardText: `${gsm} GSM ${boardText}`,
+                lamText,
+                foilText,
+                orderQty,
+                sellPerBox: formatINR(res.sellPerBox),
+                subtotalSell: formatINR(res.subtotalSell),
+                gstAmount: formatINR(res.gstAmount),
+                grandTotal: formatINR(res.grandTotal)
+            };
+        }
+
+        // Copy Formatted Quote to Clipboard (Uses execCommand for reliable iframe compatibility)
+        function copyQuoteText() {
+            const q = lastCalculationSummary;
+            const text = `*PACKAGING BOX QUOTATION*\n` +
+                `Client: ${q.clientName}\n` +
+                `Box Style: ${q.boxStyleText}\n` +
+                `Inner Size: ${q.sizeText}\n` +
+                `Board: ${q.boardText}\n` +
+                `Finish: ${q.lamText} | ${q.foilText}\n` +
+                `------------------------------\n` +
+                `Quantity: *${q.orderQty} Boxes*\n` +
+                `Rate per Box: *${q.sellPerBox}* (+18% GST)\n` +
+                `Taxable Total: ${q.subtotalSell}\n` +
+                `GST (18%): ${q.gstAmount}\n` +
+                `*Grand Total: ${q.grandTotal}*\n` +
+                `------------------------------\n` +
+                `Delivery: 3-4 Working Days | Ulhasnagar`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('WhatsApp quote copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically.', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Initialize on Window Load
+        window.onload = function () {
+            calculateAll();
+        };
+    </script>
+</body>
+</html>
