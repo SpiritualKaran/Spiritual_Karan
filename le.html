@@ -679,11 +679,16 @@
             }, 3000);
         }
 
-        // Generate clean filename based on Order No
+        // Generate short filename: MGS_<OrderNo>_<LotNo>_<DDMMMYY> (e.g., MGS_888_1_13DEC26)
         function getBaseFilename() {
-            const safeOrder = (state.orderNo || 'Order').replace(/[^a-zA-Z0-9-_]/g, '_');
-            const safeLot = (state.lotNumber || '1').replace(/[^a-zA-Z0-9-_]/g, '_');
-            return `Dispatch_Label_Order_${safeOrder}_Lot_${safeLot}`;
+            const safeOrder = (state.orderNo.trim() || '0').replace(/[^a-zA-Z0-9-_]/g, '_');
+            const safeLot = (state.lotNumber.trim() || '1').replace(/[^a-zA-Z0-9-_]/g, '_');
+            const now = new Date();
+            const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = months[now.getMonth()];
+            const year = String(now.getFullYear()).slice(-2);
+            return `MGS_${safeOrder}_${safeLot}_${day}${month}${year}`;
         }
 
         // 1. Download SVG
