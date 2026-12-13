@@ -14,6 +14,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -22,6 +23,15 @@
                 }
             }
         }
+    </script>
+    <script>
+        // Apply theme immediately before render to prevent flash
+        (function () {
+            const saved = localStorage.getItem('myloggo_theme') || 'system';
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+            document.documentElement.classList.toggle('dark', isDark);
+        })();
     </script>
     <style>
         /* Ensure smooth preview scaling on smaller screens */
@@ -62,31 +72,50 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- Access Code Gate -->
-    <div id="accessGate" class="fixed inset-0 z-50 bg-slate-100 flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-8 space-y-6">
+    <div id="accessGate" class="fixed inset-0 z-50 bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4 transition-colors duration-200">
+        <!-- Theme Toggle (Lock Screen) -->
+        <div class="fixed top-4 right-4 inline-flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-1 shadow-sm" data-theme-switcher>
+            <button type="button" data-theme-option="light" title="Light Theme" aria-label="Light Theme"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <span class="hidden sm:inline">Light</span>
+            </button>
+            <button type="button" data-theme-option="dark" title="Dark Theme" aria-label="Dark Theme"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                <span class="hidden sm:inline">Dark</span>
+            </button>
+            <button type="button" data-theme-option="system" title="System Theme" aria-label="System Theme"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <span class="hidden sm:inline">System</span>
+            </button>
+        </div>
+
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8 space-y-6 transition-colors duration-200">
             <div class="flex flex-col items-center text-center space-y-3">
-                <div class="bg-slate-900 text-white p-3 rounded-xl shadow-sm">
+                <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 p-3 rounded-xl shadow-sm">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold text-slate-900">Myloggo Dispatch Label Studio</h1>
-                    <p class="text-sm text-slate-500 mt-1">Enter your access code to continue</p>
+                    <h1 class="text-xl font-bold text-slate-900 dark:text-white">Myloggo Dispatch Label Studio</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Enter your access code to continue</p>
                 </div>
             </div>
 
             <form id="accessForm" class="space-y-4">
                 <div>
-                    <label for="accessCodeInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Access Code</label>
+                    <label for="accessCodeInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Access Code</label>
                     <div class="relative">
                         <input type="password" id="accessCodeInput" placeholder="Enter access code" autocomplete="current-password" required
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 pr-11 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition">
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 pr-11 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
                         <button type="button" id="toggleAccessCodeBtn" aria-label="Toggle access code visibility"
-                            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-700 transition cursor-pointer">
+                            class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition cursor-pointer">
                             <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
@@ -96,25 +125,25 @@
                             </svg>
                         </button>
                     </div>
-                    <p id="accessError" class="hidden text-xs font-medium text-rose-600 mt-1.5">Invalid access code. Please try again.</p>
+                    <p id="accessError" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 mt-1.5">Invalid access code. Please try again.</p>
                 </div>
 
                 <button type="submit"
-                    class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                    class="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
                     Unlock Studio
                 </button>
             </form>
 
-            <div class="pt-4 border-t border-slate-100 text-center space-y-2">
-                <p class="text-xs text-slate-500">
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-center space-y-2">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
                     Don't have access?
                     <a href="https://wa.me/919881800000?text=Hi%2C%20I%20need%20access%20to%20Myloggo%20Dispatch%20Label%20Studio."
                         target="_blank" rel="noopener noreferrer"
-                        class="font-semibold text-emerald-600 hover:text-emerald-700 underline underline-offset-2 transition">
+                        class="font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 underline underline-offset-2 transition">
                         Contact Us
                     </a>
                 </p>
-                <p class="text-[11px] text-slate-400">© 2026 Myloggo Graphics Studio. All rights reserved.</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500">© 2026 Myloggo Graphics Studio. All rights reserved.</p>
             </div>
         </div>
     </div>
@@ -123,30 +152,49 @@
     <div id="appContainer" class="hidden min-h-screen flex flex-col">
 
     <!-- Top Navigation Bar -->
-    <header class="bg-white border-b border-slate-200 px-6 py-4 shadow-sm sticky top-0 z-10">
+    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 shadow-sm sticky top-0 z-10 transition-colors duration-200">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="bg-slate-900 text-white p-2 rounded-lg">
+                <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 p-2 rounded-lg">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg font-bold text-slate-900 leading-tight">Myloggo Dispatch Label Studio</h1>
-                    <p class="text-xs text-slate-500">Future Smart Solution • 6.0 in × 4.0 in (152.4 mm × 101.6 mm)</p>
+                    <h1 class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Myloggo Dispatch Label Studio</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Future Smart Solution • 6.0 in × 4.0 in (152.4 mm × 101.6 mm)</p>
                 </div>
             </div>
             
             <div class="flex items-center gap-3">
                 <!-- Status Notification Toast -->
-                <div id="toastMessage" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-all">
-                    <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                <div id="toastMessage" class="hidden bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-all">
+                    <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
                     <span id="toastText">Label downloaded successfully!</span>
+                </div>
+
+                <!-- Theme Toggle -->
+                <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-0.5" data-theme-switcher>
+                    <button type="button" data-theme-option="light" title="Light Theme" aria-label="Light Theme"
+                        class="px-2 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <span class="hidden sm:inline">Light</span>
+                    </button>
+                    <button type="button" data-theme-option="dark" title="Dark Theme" aria-label="Dark Theme"
+                        class="px-2 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <span class="hidden sm:inline">Dark</span>
+                    </button>
+                    <button type="button" data-theme-option="system" title="System Theme" aria-label="System Theme"
+                        class="px-2 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span class="hidden sm:inline">System</span>
+                    </button>
                 </div>
 
                 <!-- Lock Button -->
                 <button type="button" id="lockAppBtn" title="Lock Studio"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                     </svg>
@@ -160,20 +208,20 @@
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         <!-- Left Column: Controls & Form -->
-        <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-6">
+        <section class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 space-y-6 transition-colors duration-200">
             <div>
-                <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">Label Details</h2>
+                <h2 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">Label Details</h2>
             </div>
 
             <!-- Brand Logo Selector -->
             <div class="space-y-2">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Brand Logo Header</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Brand Logo Header</label>
                 <div class="flex items-center gap-3">
-                    <label class="flex-1 cursor-pointer bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300 rounded-xl px-4 py-2.5 text-center transition">
-                        <span class="text-xs font-medium text-slate-700" id="logoFileName">Default: ETERNITY® (Click to Upload Custom Logo)</span>
+                    <label class="flex-1 cursor-pointer bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-dashed border-slate-300 dark:border-slate-600 rounded-xl px-4 py-2.5 text-center transition">
+                        <span class="text-xs font-medium text-slate-700 dark:text-slate-200" id="logoFileName">Default: ETERNITY® (Click to Upload Custom Logo)</span>
                         <input type="file" id="logoUpload" accept="image/*" class="hidden">
                     </label>
-                    <button type="button" id="resetLogoBtn" class="hidden px-3 py-2.5 text-xs font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
+                    <button type="button" id="resetLogoBtn" class="hidden px-3 py-2.5 text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900/60 rounded-xl transition">
                         Reset
                     </button>
                 </div>
@@ -182,90 +230,90 @@
             <!-- Order No & Lot Number Grid -->
             <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label for="orderNo" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Order No.</label>
+                    <label for="orderNo" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Order No.</label>
                     <input type="text" id="orderNo" value="880" placeholder="e.g. 880"
-                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition">
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
                 </div>
                 <div>
-                    <label for="lotNumber" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Lot Number / Total Lots</label>
+                    <label for="lotNumber" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Lot Number / Total Lots</label>
                     <input type="text" id="lotNumber" value="1" placeholder="e.g. 1"
-                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition">
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
                 </div>
             </div>
 
             <!-- Consignee Input -->
             <div>
-                <label for="consignee" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Consignee Name</label>
+                <label for="consignee" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Consignee Name</label>
                 <input type="text" id="consignee" value="CHAWLA TOOLS MART" placeholder="Enter Consignee Name"
-                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition">
+                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 uppercase focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
             </div>
 
             <!-- Destination Input -->
             <div>
-                <label for="destination" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Destination</label>
+                <label for="destination" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Destination</label>
                 <input type="text" id="destination" value="USA (C1)" placeholder="Enter Destination"
-                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition">
+                    class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 uppercase focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
             </div>
 
             <!-- QR Code Generation Options -->
-            <div class="pt-2 border-t border-slate-100 space-y-3">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">QR Code Content Mode</label>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">QR Code Content Mode</label>
                 
-                <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
-                    <button type="button" id="modeAutoBtn" class="py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+                <div class="grid grid-cols-2 gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                    <button type="button" id="modeAutoBtn" class="py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">
                         Option 1: Auto Format
                     </button>
-                    <button type="button" id="modeManualBtn" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                    <button type="button" id="modeManualBtn" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
                         Option 2: Manual Input
                     </button>
                 </div>
 
                 <!-- Option 1: Auto Format Details -->
-                <div id="autoQrPanel" class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800">Formula: TODAY DATE - LOT - ORDER NO</span>
-                        <input type="date" id="qrDateInput" class="text-xs bg-white border border-blue-200 rounded-lg px-2 py-1 text-slate-700 font-medium focus:outline-none">
+                <div id="autoQrPanel" class="bg-blue-50/70 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-800 dark:text-blue-300">Formula: TODAY DATE - LOT - ORDER NO</span>
+                        <input type="date" id="qrDateInput" class="text-xs bg-white dark:bg-slate-800 border border-blue-200 dark:border-blue-800 rounded-lg px-2 py-1 text-slate-700 dark:text-slate-200 font-medium focus:outline-none">
                     </div>
-                    <div class="text-xs text-slate-600">
-                        QR Scan Result: <span id="autoQrPreviewText" class="font-mono font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-blue-100">12DEC2026 - 1 - 880</span>
+                    <div class="text-xs text-slate-600 dark:text-slate-300">
+                        QR Scan Result: <span id="autoQrPreviewText" class="font-mono font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-blue-100 dark:border-blue-900">12DEC2026 - 1 - 880</span>
                     </div>
                 </div>
 
                 <!-- Option 2: Manual Input Details -->
                 <div id="manualQrPanel" class="hidden space-y-2">
-                    <label for="manualQrInput" class="block text-xs font-medium text-slate-600">Enter custom text, symbols, or numbers for QR:</label>
+                    <label for="manualQrInput" class="block text-xs font-medium text-slate-600 dark:text-slate-400">Enter custom text, symbols, or numbers for QR:</label>
                     <input type="text" id="manualQrInput" placeholder="e.g. BATCH#2026-880-A1"
-                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition">
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-mono text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
                 </div>
             </div>
         </section>
 
         <!-- Right Column: Live 6x4 Preview & Download Actions -->
         <section class="lg:col-span-7 space-y-6">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 transition-colors duration-200">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900">Live Print Preview</h2>
-                        <p class="text-xs text-slate-500">Exact proportions: 6 inches (W) × 4 inches (H)</p>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Live Print Preview</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Exact proportions: 6 inches (W) × 4 inches (H)</p>
                     </div>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                         Print Ready (300 DPI)
                     </span>
                 </div>
 
                 <!-- Dimension Visual Guides + SVG Container -->
-                <div class="bg-slate-200/70 p-4 sm:p-8 rounded-xl border border-slate-300/80 flex flex-col items-center justify-center">
+                <div class="bg-slate-200/70 dark:bg-slate-800/80 p-4 sm:p-8 rounded-xl border border-slate-300/80 dark:border-slate-700 flex flex-col items-center justify-center transition-colors duration-200">
                     <!-- Top Width Indicator (6 in) -->
-                    <div class="w-full max-w-[576px] flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5 px-1">
+                    <div class="w-full max-w-[576px] flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5 px-1">
                         <span>◄</span>
-                        <span class="bg-slate-200 px-2">6 in (152.4 mm)</span>
+                        <span class="bg-slate-200 dark:bg-slate-800 px-2 rounded">6 in (152.4 mm)</span>
                         <span>►</span>
                     </div>
 
                     <div class="w-full max-w-[576px] flex items-center gap-2">
                         <!-- Left Height Indicator (4 in) -->
-                        <div class="hidden sm:flex flex-col items-center justify-between h-[360px] text-xs font-semibold text-slate-600 py-1">
+                        <div class="hidden sm:flex flex-col items-center justify-between h-[360px] text-xs font-semibold text-slate-600 dark:text-slate-300 py-1">
                             <span>▲</span>
                             <span class="[writing-mode:vertical-rl] rotate-180">4 in (101.6 mm)</span>
                             <span>▼</span>
@@ -279,11 +327,11 @@
                 </div>
 
                 <!-- Download Action Buttons -->
-                <div class="mt-6 pt-6 border-t border-slate-100">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Export & Download Label</p>
+                <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Export & Download Label</p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <!-- Download SVG -->
-                        <button type="button" id="downloadSvgBtn" class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                        <button type="button" id="downloadSvgBtn" class="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             Download SVG
                         </button>
@@ -306,15 +354,73 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 px-6 py-4 mt-auto">
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-4 mt-auto transition-colors duration-200">
         <div class="max-w-7xl mx-auto text-center">
-            <p class="text-xs text-slate-500">© 2026 Myloggo Graphics Studio. All rights reserved.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">© 2026 Myloggo Graphics Studio. All rights reserved.</p>
         </div>
     </footer>
 
     </div>
 
     <script>
+        // Theme Management (Light / Dark / System default)
+        const THEME_STORAGE_KEY = 'myloggo_theme';
+        const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function getSavedTheme() {
+            const value = localStorage.getItem(THEME_STORAGE_KEY);
+            return (value === 'light' || value === 'dark' || value === 'system') ? value : 'system';
+        }
+
+        function updateThemeButtons(theme) {
+            document.querySelectorAll('[data-theme-switcher] [data-theme-option]').forEach((btn) => {
+                const isActive = btn.getAttribute('data-theme-option') === theme;
+                if (isActive) {
+                    btn.classList.add('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+                    btn.setAttribute('aria-pressed', 'true');
+                } else {
+                    btn.classList.remove('bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-900', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-white');
+                    btn.setAttribute('aria-pressed', 'false');
+                }
+            });
+        }
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark' || (theme === 'system' && systemDarkQuery.matches);
+            document.documentElement.classList.toggle('dark', isDark);
+            updateThemeButtons(theme);
+        }
+
+        function setTheme(theme) {
+            localStorage.setItem(THEME_STORAGE_KEY, theme);
+            applyTheme(theme);
+        }
+
+        document.querySelectorAll('[data-theme-switcher] [data-theme-option]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setTheme(btn.getAttribute('data-theme-option'));
+            });
+        });
+
+        // Auto-sync when browser/OS theme changes while on "system"
+        if (systemDarkQuery.addEventListener) {
+            systemDarkQuery.addEventListener('change', () => {
+                if (getSavedTheme() === 'system') {
+                    applyTheme('system');
+                }
+            });
+        } else if (systemDarkQuery.addListener) {
+            systemDarkQuery.addListener(() => {
+                if (getSavedTheme() === 'system') {
+                    applyTheme('system');
+                }
+            });
+        }
+
+        applyTheme(getSavedTheme());
+
         // Access Code Configuration
         const DEFAULT_ACCESS_CODE = 'Sriom';
         const ACCESS_STORAGE_KEY = 'myloggo_dispatch_unlocked';
@@ -695,8 +801,8 @@
         // Toggle QR Modes (Option 1 vs Option 2)
         modeAutoBtn.addEventListener('click', () => {
             state.qrMode = 'auto';
-            modeAutoBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
-            modeManualBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            modeAutoBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition';
+            modeManualBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
             autoQrPanel.classList.remove('hidden');
             manualQrPanel.classList.add('hidden');
             renderPreview();
@@ -704,8 +810,8 @@
 
         modeManualBtn.addEventListener('click', () => {
             state.qrMode = 'manual';
-            modeManualBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
-            modeAutoBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            modeManualBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition';
+            modeAutoBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
             manualQrPanel.classList.remove('hidden');
             autoQrPanel.classList.add('hidden');
             renderPreview();
