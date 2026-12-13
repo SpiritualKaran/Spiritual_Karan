@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArchSpec Studio | AEC BOQ, Tender & 3D Material Suite</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#090a0d',
+                            900: '#111318',
+                            850: '#161920',
+                            800: '#1e222b',
+                            700: '#2d3340',
+                            600: '#475063',
+                            accent: '#3b82f6',
+                            gold: '#d4af37'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Three.js & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+
+    <!-- jsPDF & AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        /* Custom Architectural Scrollbars & Grid */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.4);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.7);
+        }
+
+        .cad-grid-dark {
+            background-color: #0d0f14;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+        }
+
+        .cad-grid-light {
+            background-color: #f4f6f9;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px),
+                linear-gradient(to right, rgba(0,0,0,0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.08) 1px, transparent 1px);
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-studio-950 dark:text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white flex flex-col h-screen overflow-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- TOP NAVIGATION & TENDER HEADER -->
+    <header class="bg-white dark:bg-studio-900 border-b border-slate-200 dark:border-studio-800 px-4 py-2.5 shrink-0 z-20 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-bold text-base tracking-tight">ArchSpec<span class="text-blue-500 font-normal">Studio</span></h1>
+                        <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-slate-100 dark:bg-studio-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-studio-700">v2.4 AEC</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Quantity Take-Off, Tender Costing & 3D Material Engine</p>
+                </div>
+            </div>
+
+            <!-- Tender Metadata Strip -->
+            <div class="flex flex-wrap items-center gap-2 flex-1 max-w-4xl justify-center">
+                <div class="flex flex-col bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-md px-2.5 py-1 min-w-[140px]">
+                    <label class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Project Name</label>
+                    <input type="text" id="meta-project" value="The Oberoi Penthouse - Interior Fitout" class="bg-transparent text-xs font-medium focus:outline-none text-slate-800 dark:text-slate-100" onchange="saveState()">
+                </div>
+
+                <div class="flex flex-col bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-md px-2.5 py-1 min-w-[120px]">
+                    <label class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Client</label>
+                    <input type="text" id="meta-client" value="Aurelia Estates Pvt Ltd" class="bg-transparent text-xs font-medium focus:outline-none text-slate-800 dark:text-slate-100" onchange="saveState()">
+                </div>
+
+                <div class="flex flex-col bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-md px-2.5 py-1 w-[115px]">
+                    <label class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Tender Ref #</label>
+                    <input type="text" id="meta-ref" value="TND-2026-089" class="bg-transparent text-xs font-mono font-medium focus:outline-none text-slate-800 dark:text-slate-100" onchange="saveState()">
+                </div>
+
+                <div class="flex flex-col bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-md px-2.5 py-1 min-w-[120px] hidden xl:flex">
+                    <label class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Lead Architect</label>
+                    <input type="text" id="meta-architect" value="Ar. Vikramaditya Rao" class="bg-transparent text-xs font-medium focus:outline-none text-slate-800 dark:text-slate-100" onchange="saveState()">
+                </div>
+
+                <!-- Currency & Status -->
+                <div class="flex items-center gap-1.5">
+                    <div class="flex flex-col bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-md px-2 py-1">
+                        <label class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Currency</label>
+                        <select id="meta-currency" onchange="updateCurrency()" class="bg-transparent text-xs font-mono font-semibold focus:outline-none text-slate-800 dark:text-slate-100 cursor-pointer">
+                            <option value="INR" class="dark:bg-studio-800">INR (₹)</option>
+                            <option value="USD" class="dark:bg-studio-800">USD ($)</option>
+                            <option value="EUR" class="dark:bg-studio-800">EUR (€)</option>
+                            <option value="GBP" class="dark:bg-studio-800">GBP (£)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-md px-2 py-1">
+                        <label class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Tender Status</label>
+                        <select id="meta-status" onchange="updateStatusBadge()" class="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer text-amber-500">
+                            <option value="Draft" class="dark:bg-studio-800 text-slate-400">Draft</option>
+                            <option value="Submitted" class="dark:bg-studio-800 text-blue-400">Submitted</option>
+                            <option value="Under Review" selected class="dark:bg-studio-800 text-amber-400">Under Review</option>
+                            <option value="Awarded" class="dark:bg-studio-800 text-emerald-400">Awarded</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleTheme()" title="Toggle Dark/Light Theme" class="p-2 rounded-lg border border-slate-200 dark:border-studio-700 bg-slate-50 dark:bg-studio-850 hover:bg-slate-100 dark:hover:bg-studio-800 text-slate-600 dark:text-slate-300 transition">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+                <button onclick="loadSampleProject()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-studio-700 bg-slate-50 dark:bg-studio-850 hover:bg-slate-100 dark:hover:bg-studio-800 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                    <i data-lucide="folder-open" class="w-3.5 h-3.5 text-blue-500"></i>
+                    <span class="hidden sm:inline">Sample Project</span>
+                </button>
+                <button onclick="clearAllBOQ()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-studio-700 bg-slate-50 dark:bg-studio-850 hover:bg-red-500/10 hover:border-red-500/30 hover:text-red-500 text-slate-600 dark:text-slate-300 flex items-center gap-1.5 transition">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Clear</span>
+                </button>
+                <button onclick="exportPDF()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm shadow-blue-600/20 flex items-center gap-1.5 transition">
+                    <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                    <span>Export BOQ PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SPLIT WORKSPACE -->
+    <main id="workspace-container" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+        
+        <!-- LEFT PANEL: 3D VIEWPORT & TECHNICAL DRAWING READER -->
+        <section id="left-panel" class="w-full lg:w-[44%] h-[45vh] lg:h-full flex flex-col border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-studio-800 bg-white dark:bg-studio-900 shrink-0">
+            
+            <!-- Left Panel Tabs & Toolbar -->
+            <div class="flex items-center justify-between px-3 py-2 border-b border-slate-200 dark:border-studio-800 bg-slate-50/70 dark:bg-studio-850">
+                <div class="flex items-center gap-1 bg-slate-200/70 dark:bg-studio-950 p-1 rounded-lg">
+                    <button id="tab-btn-3d" onclick="switchLeftTab('3d')" class="px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 bg-white dark:bg-studio-800 text-blue-600 dark:text-blue-400 shadow-sm transition">
+                        <i data-lucide="box" class="w-3.5 h-3.5"></i>
+                        <span>3D Material Viewport</span>
+                    </button>
+                    <button id="tab-btn-cad" onclick="switchLeftTab('cad')" class="px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition">
+                        <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+                        <span>2D Blueprint Take-Off</span>
+                    </button>
+                </div>
+
+                <!-- Contextual Controls for 3D -->
+                <div id="controls-3d" class="flex items-center gap-1.5">
+                    <button onclick="resetCamera3D()" title="Reset Camera Angle" class="p-1.5 rounded-md text-xs bg-white dark:bg-studio-800 border border-slate-200 dark:border-studio-700 hover:border-blue-500 text-slate-600 dark:text-slate-300 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="toggleWireframe3D()" id="btn-wireframe" title="Toggle Architectural Wireframe" class="p-1.5 rounded-md text-xs bg-white dark:bg-studio-800 border border-slate-200 dark:border-studio-700 hover:border-blue-500 text-slate-600 dark:text-slate-300 transition">
+                        <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Contextual Controls for CAD -->
+                <div id="controls-cad" class="hidden items-center gap-1.5">
+                    <label class="cursor-pointer px-2.5 py-1 rounded-md text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white flex items-center gap-1 transition">
+                        <i data-lucide="upload" class="w-3 h-3"></i>
+                        <span>Upload Plan</span>
+                        <input type="file" id="blueprint-upload" accept="image/png, image/jpeg, application/pdf" class="hidden" onchange="handleBlueprintUpload(event)">
+                    </label>
+                    <button onclick="toggleMeasureMode()" id="btn-measure" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white dark:bg-studio-800 border border-slate-200 dark:border-studio-700 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition">
+                        <i data-lucide="pencil-ruler" class="w-3 h-3 text-amber-500"></i>
+                        <span>Measure</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB A: 3D VIEWPORT CONTAINER -->
+            <div id="view-3d" class="relative flex-1 w-full h-full overflow-hidden">
+                <div id="threejs-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                
+                <!-- 3D Zone Legend & Live Material Inspector Overlay -->
+                <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                    <div class="bg-white/90 dark:bg-studio-900/90 backdrop-blur-md border border-slate-200 dark:border-studio-700 rounded-lg px-3 py-2 shadow-lg pointer-events-auto">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Active 3D Surface Sync</div>
+                        <div class="flex flex-wrap gap-2 text-[11px]" id="zone-legend">
+                            <span class="flex items-center gap-1.5"><span id="swatch-floor" class="w-2.5 h-2.5 rounded-full border border-white/20"></span>Floor</span>
+                            <span class="flex items-center gap-1.5"><span id="swatch-walls" class="w-2.5 h-2.5 rounded-full border border-white/20"></span>Walls</span>
+                            <span class="flex items-center gap-1.5"><span id="swatch-ceiling" class="w-2.5 h-2.5 rounded-full border border-white/20"></span>Ceiling</span>
+                            <span class="flex items-center gap-1.5"><span id="swatch-feature" class="w-2.5 h-2.5 rounded-full border border-white/20"></span>Feature/Partition</span>
+                            <span class="flex items-center gap-1.5"><span id="swatch-furniture" class="w-2.5 h-2.5 rounded-full border border-white/20"></span>Millwork</span>
+                        </div>
+                    </div>
+                    <div class="bg-white/80 dark:bg-studio-900/80 backdrop-blur-md border border-slate-200 dark:border-studio-700 rounded-lg px-2.5 py-1.5 text-[10px] text-slate-500 dark:text-slate-400">
+                        Left-Click: Orbit • Right-Click: Pan • Scroll: Zoom
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB B: 2D ARCHITECTURAL DRAWING READER & TAKE-OFF -->
+            <div id="view-cad" class="hidden relative flex-1 w-full h-full overflow-hidden cad-grid-light dark:cad-grid-dark flex-col">
+                <!-- Calibration & Measurement Bar -->
+                <div class="bg-white/90 dark:bg-studio-900/90 backdrop-blur-sm border-b border-slate-200 dark:border-studio-800 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs z-10">
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-400 text-[11px]">Scale Calibration:</span>
+                        <span class="font-mono text-[11px] bg-slate-100 dark:bg-studio-800 px-1.5 py-0.5 rounded">100 px =</span>
+                        <input type="number" id="cad-scale-val" value="10" min="0.1" step="0.5" class="w-14 bg-slate-100 dark:bg-studio-800 border border-slate-300 dark:border-studio-700 rounded px-1.5 py-0.5 font-mono text-xs text-center">
+                        <select id="cad-scale-unit" class="bg-slate-100 dark:bg-studio-800 border border-slate-300 dark:border-studio-700 rounded px-1 py-0.5 text-xs">
+                            <option value="ft">ft</option>
+                            <option value="m">m</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="font-mono text-xs">
+                            <span class="text-slate-400">Measured:</span>
+                            <span id="cad-measured-output" class="font-bold text-blue-500">0.00 ft</span>
+                        </div>
+                        <button onclick="clearMeasurements()" class="text-[11px] text-slate-400 hover:text-red-400 underline">Clear Lines</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Drawing Canvas -->
+                <div id="cad-canvas-wrapper" class="relative flex-1 w-full h-full overflow-hidden cursor-crosshair">
+                    <canvas id="cad-canvas" class="block w-full h-full"></canvas>
+                </div>
+
+                <!-- Bottom CAD Zoom Controls -->
+                <div class="absolute bottom-3 right-3 flex items-center gap-1 bg-white/90 dark:bg-studio-900/90 border border-slate-200 dark:border-studio-700 rounded-lg p-1 shadow-md">
+                    <button onclick="zoomCAD(1.2)" class="p-1.5 hover:bg-slate-100 dark:hover:bg-studio-800 rounded text-xs" title="Zoom In"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i></button>
+                    <button onclick="zoomCAD(0.8)" class="p-1.5 hover:bg-slate-100 dark:hover:bg-studio-800 rounded text-xs" title="Zoom Out"><i data-lucide="zoom-out" class="w-3.5 h-3.5"></i></button>
+                    <button onclick="resetCADView()" class="p-1.5 hover:bg-slate-100 dark:hover:bg-studio-800 rounded text-xs" title="Fit to Screen"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VERTICAL RESIZER HANDLE (Desktop) -->
+        <div id="resizer" class="hidden lg:flex w-1.5 bg-slate-200 dark:bg-studio-800 hover:bg-blue-500 dark:hover:bg-blue-500 cursor-col-resize items-center justify-center transition-colors z-10">
+            <div class="w-0.5 h-8 bg-slate-400 dark:bg-studio-600 rounded-full"></div>
+        </div>
+
+        <!-- RIGHT PANEL: SMART BOQ & COST ESTIMATION ENGINE -->
+        <section id="right-panel" class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50 dark:bg-studio-950">
+            
+            <!-- BOQ Action Toolbar -->
+            <div class="bg-white dark:bg-studio-900 border-b border-slate-200 dark:border-studio-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div class="flex items-center gap-2">
+                    <h2 class="text-sm font-bold tracking-tight flex items-center gap-2">
+                        <i data-lucide="table-2" class="w-4 h-4 text-blue-500"></i>
+                        <span>Bill of Quantities (BOQ) Schedule</span>
+                    </h2>
+                    <span id="boq-item-count" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 font-semibold">0 Items</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Search Filter -->
+                    <div class="relative">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="boq-search" oninput="renderBOQTable()" placeholder="Filter BOQ items..." class="pl-8 pr-3 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 focus:outline-none focus:border-blue-500 w-40 sm:w-48">
+                    </div>
+
+                    <button onclick="openNewMaterialModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-studio-700 bg-white dark:bg-studio-850 hover:bg-slate-50 dark:hover:bg-studio-800 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+                        <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-500"></i>
+                        <span>+ Custom Material</span>
+                    </button>
+
+                    <button onclick="addBOQRow()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 flex items-center gap-1.5 transition shadow-sm">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        <span>Add Line Item</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SCROLLABLE BOQ TABLE CONTAINER -->
+            <div class="flex-1 overflow-auto p-3 sm:p-4">
+                <div class="bg-white dark:bg-studio-900 border border-slate-200 dark:border-studio-800 rounded-xl shadow-sm overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[880px]">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-studio-800 bg-slate-50/80 dark:bg-studio-850 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                <th class="py-2.5 px-3 w-14">Item</th>
+                                <th class="py-2.5 px-3 min-w-[230px]">Material & Specification</th>
+                                <th class="py-2.5 px-3 w-36">Color Tone</th>
+                                <th class="py-2.5 px-3 w-28">3D Zone</th>
+                                <th class="py-2.5 px-3 w-20 text-right">Qty</th>
+                                <th class="py-2.5 px-3 w-16">Unit</th>
+                                <th class="py-2.5 px-3 w-24 text-right">Rate</th>
+                                <th class="py-2.5 px-3 w-16 text-right">Wast. %</th>
+                                <th class="py-2.5 px-3 w-28 text-right">Amount</th>
+                                <th class="py-2.5 px-2 w-10 text-center"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="boq-table-body" class="divide-y divide-slate-100 dark:divide-studio-800/80 text-xs">
+                            <!-- Rows dynamically rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TENDER MARGIN & FINANCIAL SUMMARY FOOTER -->
+            <div class="bg-white dark:bg-studio-900 border-t border-slate-200 dark:border-studio-800 px-4 py-3 shrink-0 shadow-[0_-4px_15px_rgba(0,0,0,0.03)]">
+                <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+                    
+                    <!-- Margin, Contingency & Tax Controls -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2 bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-lg px-2.5 py-1.5">
+                            <label class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Contractor Margin:</label>
+                            <input type="number" id="fin-margin" value="12" min="0" max="100" step="0.5" oninput="recalculateTotals()" class="w-12 bg-white dark:bg-studio-800 border border-slate-200 dark:border-studio-700 rounded px-1.5 py-0.5 text-xs font-mono text-right font-semibold">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-lg px-2.5 py-1.5">
+                            <label class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Contingency:</label>
+                            <input type="number" id="fin-contingency" value="5" min="0" max="100" step="0.5" oninput="recalculateTotals()" class="w-12 bg-white dark:bg-studio-800 border border-slate-200 dark:border-studio-700 rounded px-1.5 py-0.5 text-xs font-mono text-right font-semibold">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded-lg px-2.5 py-1.5">
+                            <label class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">GST / Tax:</label>
+                            <input type="number" id="fin-tax" value="18" min="0" max="100" step="0.5" oninput="recalculateTotals()" class="w-12 bg-white dark:bg-studio-800 border border-slate-200 dark:border-studio-700 rounded px-1.5 py-0.5 text-xs font-mono text-right font-semibold">
+                            <span class="text-xs text-slate-400">%</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Cost Breakdown Figures -->
+                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 w-full xl:w-auto justify-between xl:justify-end">
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400">Base + Wastage</div>
+                            <div id="sum-base" class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">₹0.00</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400">Margin & Cont.</div>
+                            <div id="sum-overhead" class="font-mono text-xs font-semibold text-amber-500">₹0.00</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400">Tax / GST</div>
+                            <div id="sum-tax" class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">₹0.00</div>
+                        </div>
+                        <div class="bg-blue-600/10 dark:bg-blue-500/15 border border-blue-500/30 rounded-xl px-4 py-1.5 text-right">
+                            <div class="text-[10px] uppercase tracking-wider text-blue-600 dark:text-blue-400 font-bold">Grand Tender Total</div>
+                            <div id="sum-grand" class="font-mono text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400">₹0.00</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: ADD NEW CUSTOM MATERIAL -->
+    <div id="material-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-studio-900 border border-slate-200 dark:border-studio-700 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-studio-800 flex items-center justify-between">
+                <h3 class="font-bold text-sm flex items-center gap-2">
+                    <i data-lucide="layers" class="w-4 h-4 text-blue-500"></i>
+                    <span>Create Custom Architectural Material</span>
+                </h3>
+                <button onclick="closeNewMaterialModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="custom-material-form" onsubmit="saveCustomMaterial(event)" class="p-5 space-y-3.5 text-xs">
+                <div>
+                    <label class="block text-slate-500 dark:text-slate-400 font-medium mb-1">Material Name & Specification *</label>
+                    <input type="text" id="new-mat-name" required placeholder="e.g., Fluted Smoked Oak Wall Cladding" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-500 dark:text-slate-400 font-medium mb-1">BOQ Division *</label>
+                        <select id="new-mat-cat" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 focus:outline-none focus:border-blue-500">
+                            <option value="01. Civil & Partitioning">01. Civil & Partitioning</option>
+                            <option value="02. Flooring & Cladding">02. Flooring & Cladding</option>
+                            <option value="03. False Ceiling">03. False Ceiling</option>
+                            <option value="04. Millwork & Furniture">04. Millwork & Furniture</option>
+                            <option value="05. Paints & Finishes">05. Paints & Finishes</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-500 dark:text-slate-400 font-medium mb-1">3D Target Surface *</label>
+                        <select id="new-mat-zone" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 focus:outline-none focus:border-blue-500">
+                            <option value="floor">Floor</option>
+                            <option value="walls">Walls</option>
+                            <option value="ceiling">Ceiling / Soffit</option>
+                            <option value="feature">Feature Wall / Partition</option>
+                            <option value="furniture">Millwork / Furniture</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-slate-500 dark:text-slate-400 font-medium mb-1">Unit *</label>
+                        <select id="new-mat-unit" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 focus:outline-none focus:border-blue-500">
+                            <option value="sq.ft">sq.ft</option>
+                            <option value="sq.m">sq.m</option>
+                            <option value="r.ft">r.ft</option>
+                            <option value="nos">nos</option>
+                            <option value="cu.m">cu.m</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-500 dark:text-slate-400 font-medium mb-1">Base Rate *</label>
+                        <input type="number" id="new-mat-rate" required min="1" step="any" value="450" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 font-mono focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-slate-500 dark:text-slate-400 font-medium mb-1">Shader Finish</label>
+                        <select id="new-mat-finish" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 focus:outline-none focus:border-blue-500">
+                            <option value="matte">Matte / Plaster</option>
+                            <option value="glossy">Glossy / Marble</option>
+                            <option value="wood">Wood Grain</option>
+                            <option value="metallic">Brushed Metal</option>
+                            <option value="glass">Toughened Glass</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <label class="text-slate-500 dark:text-slate-400 font-medium">Default Material Color Tone:</label>
+                    <div class="flex items-center gap-2">
+                        <input type="color" id="new-mat-color" value="#8b5a2b" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent">
+                        <input type="text" id="new-mat-tone-name" value="Warm Smoked Oak" class="w-36 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 text-xs">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-studio-800">
+                    <button type="button" onclick="closeNewMaterialModal()" class="px-4 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-studio-800">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm">Save & Add to BOQ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CONFIRMATION DIALOG (Replaces window.confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-studio-900 border border-slate-200 dark:border-studio-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+            <h3 class="font-bold text-sm mb-2" id="confirm-title">Confirm Action</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" id="confirm-msg">Are you sure?</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-studio-800 text-slate-700 dark:text-slate-300">Cancel</button>
+                <button id="confirm-yes-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // ==========================================
+        // 1. ARCHITECTURAL MATERIAL DATABASE & STATE
+        // ==========================================
+        const CURRENCY_SYMBOLS = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
+        const CURRENCY_RATES = { INR: 1, USD: 0.012, EUR: 0.011, GBP: 0.0095 }; // Conversion from base INR rates
+
+        const TONE_SWATCHES = [
+            { name: 'Carrara White', hex: '#f1f3f5' },
+            { name: 'Warm Oak', hex: '#c19a6b' },
+            { name: 'Burmese Teak', hex: '#8b5a2b' },
+            { name: 'Walnut Dark', hex: '#4a3222' },
+            { name: 'Charcoal Matte', hex: '#2d3139' },
+            { name: 'Terracotta', hex: '#c86d51' },
+            { name: 'Sage Mist', hex: '#8fa395' },
+            { name: 'Brushed Brass', hex: '#d4af37' }
+        ];
+
+        const DIVISIONS = [
+            "01. Civil & Partitioning",
+            "02. Flooring & Cladding",
+            "03. False Ceiling",
+            "04. Millwork & Furniture",
+            "05. Paints & Finishes"
+        ];
+
+        // Pre-loaded Material Library
+        let materialLibrary = [
+            { id: 'mat-1', name: 'Italian Statuario Marble Slab (18mm)', category: '02. Flooring & Cladding', unit: 'sq.ft', baseRate: 680, finish: 'glossy', defaultColor: '#f1f3f5', toneName: 'Carrara White', zone: 'floor' },
+            { id: 'mat-2', name: 'Engineered Herringbone Oak Flooring', category: '02. Flooring & Cladding', unit: 'sq.ft', baseRate: 420, finish: 'wood', defaultColor: '#c19a6b', toneName: 'Warm Oak', zone: 'floor' },
+            { id: 'mat-3', name: 'Micro-Topping Concrete Floor Finish', category: '02. Flooring & Cladding', unit: 'sq.ft', baseRate: 260, finish: 'matte', defaultColor: '#7d828a', toneName: 'Concrete Grey', zone: 'floor' },
+            { id: 'mat-4', name: 'Saint-Gobain Gypsum Board False Ceiling', category: '03. False Ceiling', unit: 'sq.ft', baseRate: 135, finish: 'matte', defaultColor: '#f8fafc', toneName: 'Alabaster White', zone: 'ceiling' },
+            { id: 'mat-5', name: 'Linear Acoustic Timber Baffle Ceiling', category: '03. False Ceiling', unit: 'sq.ft', baseRate: 490, finish: 'wood', defaultColor: '#8b5a2b', toneName: 'Burmese Teak', zone: 'ceiling' },
+            { id: 'mat-6', name: '12mm Clear Toughened Glass Partition', category: '01. Civil & Partitioning', unit: 'sq.ft', baseRate: 380, finish: 'glass', defaultColor: '#88c0d0', toneName: 'Glacier Tint', zone: 'feature' },
+            { id: 'mat-7', name: 'Fluted Burmese Teak Acoustic Feature Wall', category: '01. Civil & Partitioning', unit: 'sq.ft', baseRate: 560, finish: 'wood', defaultColor: '#8b5a2b', toneName: 'Burmese Teak', zone: 'feature' },
+            { id: 'mat-8', name: '3D Sculpted Limestone Wall Cladding', category: '01. Civil & Partitioning', unit: 'sq.ft', baseRate: 510, finish: 'matte', defaultColor: '#d6cfc2', toneName: 'Travertine Sand', zone: 'feature' },
+            { id: 'mat-9', name: 'Bespoke Walnut Veneer Credenza & Cabinetry', category: '04. Millwork & Furniture', unit: 'sq.ft', baseRate: 1450, finish: 'wood', defaultColor: '#4a3222', toneName: 'Walnut Dark', zone: 'furniture' },
+            { id: 'mat-10', name: 'PVD Brushed Brass Inlay & Trim Profile', category: '04. Millwork & Furniture', unit: 'r.ft', baseRate: 320, finish: 'metallic', defaultColor: '#d4af37', toneName: 'Brushed Brass', zone: 'furniture' },
+            { id: 'mat-11', name: 'Royal Velvet Low-VOC Matte Emulsion', category: '05. Paints & Finishes', unit: 'sq.ft', baseRate: 58, finish: 'matte', defaultColor: '#e2e4e8', toneName: 'Warm Chalk', zone: 'walls' },
+            { id: 'mat-12', name: 'Venetian Lime Plaster Textured Finish', category: '05. Paints & Finishes', unit: 'sq.ft', baseRate: 195, finish: 'matte', defaultColor: '#c86d51', toneName: 'Terracotta', zone: 'walls' }
+        ];
+
+        // Current BOQ Line Items
+        let boqItems = [];
+        let currentCurrency = 'INR';
+
+        // ==========================================
+        // 2. THREE.JS 3D ARCHITECTURAL VIEWPORT
+        // ==========================================
+        let scene, camera, renderer, controls;
+        let roomMeshes = {
+            floor: null,
+            walls: [],
+            ceiling: null,
+            feature: null,
+            furniture: []
+        };
+        let isWireframe = false;
+
+        function initThreeJS() {
+            const container = document.getElementById('threejs-container');
+            scene = new THREE.Scene();
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(8.5, 6.8, 9.2);
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.1;
+            container.appendChild(renderer.domElement);
+
+            // OrbitControls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.06;
+            controls.maxPolarAngle = Math.PI / 2 - 0.03;
+            controls.minDistance = 4;
+            controls.maxDistance = 22;
+            controls.target.set(0, 1.4, 0);
+
+            // Lighting Setup (Architectural Studio Daylight)
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xfff8ee, 0.95);
+            dirLight.position.set(7, 12, 8);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 2048;
+            dirLight.shadow.mapSize.height = 2048;
+            dirLight.shadow.camera.near = 1;
+            dirLight.shadow.camera.far = 30;
+            const d = 6;
+            dirLight.shadow.camera.left = -d;
+            dirLight.shadow.camera.right = d;
+            dirLight.shadow.camera.top = d;
+            dirLight.shadow.camera.bottom = -d;
+            dirLight.shadow.bias = -0.0005;
+            scene.add(dirLight);
+
+            // Warm interior cove/accent light
+            const coveLight = new THREE.PointLight(0xffdfb0, 0.45, 12);
+            coveLight.position.set(-1.5, 2.8, -1.5);
+            scene.add(coveLight);
+
+            // Subtle Architectural Grid Helper under model
+            const gridHelper = new THREE.GridHelper(14, 28, 0x3b82f6, 0x334155);
+            gridHelper.position.y = -0.01;
+            gridHelper.material.opacity = 0.22;
+            gridHelper.material.transparent = true;
+            scene.add(gridHelper);
+
+            buildArchitecturalRoom();
+
+            // Handle Resize
+            window.addEventListener('resize', onThreeResize);
+            animateThree();
+        }
+
+        // Procedural Canvas Texture Generator for realistic Wood / Marble / Matte simulation
+        function createProceduralTexture(finish, hexColor) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = hexColor;
+            ctx.fillRect(0, 0, 256, 256);
+
+            if (finish === 'wood') {
+                // Wood grain lines
+                ctx.strokeStyle = 'rgba(0,0,0,0.14)';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 65; i++) {
+                    ctx.beginPath();
+                    let y = Math.random() * 256;
+                    ctx.moveTo(0, y);
+                    ctx.bezierCurveTo(85, y + (Math.random() * 14 - 7), 170, y + (Math.random() * 14 - 7), 256, y);
+                    ctx.stroke();
+                }
+            } else if (finish === 'glossy') {
+                // Subtle marble veining
+                ctx.strokeStyle = 'rgba(130, 140, 155, 0.22)';
+                ctx.lineWidth = 1.5;
+                for (let i = 0; i < 12; i++) {
+                    ctx.beginPath();
+                    let x = Math.random() * 256;
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x + (Math.random() * 90 - 45), 128);
+                    ctx.lineTo(x + (Math.random() * 120 - 60), 256);
+                    ctx.stroke();
+                }
+            } else if (finish === 'matte') {
+                // Fine plaster/stone micro-grain
+                for (let i = 0; i < 1500; i++) {
+                    ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)';
+                    ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(2, 2);
+            return tex;
+        }
+
+        function createMaterialFromSpec(finish, hexColor) {
+            const color = new THREE.Color(hexColor);
+            const tex = createProceduralTexture(finish, hexColor);
+
+            if (finish === 'glass') {
+                return new THREE.MeshPhysicalMaterial({
+                    color: color,
+                    metalness: 0.05,
+                    roughness: 0.08,
+                    transparent: true,
+                    opacity: 0.42,
+                    transmission: 0.5,
+                    wireframe: isWireframe
+                });
+            }
+            if (finish === 'metallic') {
+                return new THREE.MeshStandardMaterial({
+                    color: color,
+                    metalness: 0.85,
+                    roughness: 0.25,
+                    wireframe: isWireframe
+                });
+            }
+            if (finish === 'glossy') {
+                return new THREE.MeshStandardMaterial({
+                    map: tex,
+                    metalness: 0.08,
+                    roughness: 0.14,
+                    wireframe: isWireframe
+                });
+            }
+            if (finish === 'wood') {
+                return new THREE.MeshStandardMaterial({
+                    map: tex,
+                    metalness: 0.02,
+                    roughness: 0.58,
+                    wireframe: isWireframe
+                });
+            }
+            // Default matte
+            return new THREE.MeshStandardMaterial({
+                map: tex,
+                metalness: 0.0,
+                roughness: 0.88,
+                wireframe: isWireframe
+            });
+        }
+
+        function buildArchitecturalRoom() {
+            const roomGroup = new THREE.Group();
+
+            // 1. FLOOR SLAB (6m x 5m cutaway)
+            const floorGeo = new THREE.BoxGeometry(6.2, 0.22, 5.2);
+            roomMeshes.floor = new THREE.Mesh(floorGeo, createMaterialFromSpec('glossy', '#f1f3f5'));
+            roomMeshes.floor.position.set(0, -0.11, 0);
+            roomMeshes.floor.receiveShadow = true;
+            roomGroup.add(roomMeshes.floor);
+
+            // 2. PERIMETER WALLS (Cutaway L-shape so interior is visible)
+            const wallMat = createMaterialFromSpec('matte', '#e2e4e8');
+            
+            // Back Wall
+            const backWall = new THREE.Mesh(new THREE.BoxGeometry(6.2, 3.2, 0.2), wallMat);
+            backWall.position.set(0, 1.6, -2.5);
+            backWall.castShadow = true;
+            backWall.receiveShadow = true;
+            roomGroup.add(backWall);
+
+            // Left Wall
+            const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.2, 5.0), wallMat);
+            leftWall.position.set(-3.0, 1.6, 0);
+            leftWall.castShadow = true;
+            leftWall.receiveShadow = true;
+            roomGroup.add(leftWall);
+
+            roomMeshes.walls = [backWall, leftWall];
+
+            // 3. FALSE CEILING / COVE SOFFIT (Cutaway perimeter floating ceiling)
+            const ceilMat = createMaterialFromSpec('matte', '#f8fafc');
+            const ceilGroup = new THREE.Group();
+            
+            const soffitBack = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.16, 1.4), ceilMat);
+            soffitBack.position.set(0.1, 3.12, -1.7);
+            soffitBack.castShadow = true;
+            ceilGroup.add(soffitBack);
+
+            const soffitLeft = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.16, 3.6), ceilMat);
+            soffitLeft.position.set(-2.2, 3.12, 0.7);
+            soffitLeft.castShadow = true;
+            ceilGroup.add(soffitLeft);
+
+            roomMeshes.ceiling = [soffitBack, soffitLeft];
+            roomGroup.add(ceilGroup);
+
+            // 4. FEATURE WALL / ARCHITECTURAL PARTITION
+            const featureGeo = new THREE.BoxGeometry(2.6, 2.95, 0.14);
+            roomMeshes.feature = new THREE.Mesh(featureGeo, createMaterialFromSpec('wood', '#8b5a2b'));
+            roomMeshes.feature.position.set(-0.8, 1.48, -2.32);
+            roomMeshes.feature.castShadow = true;
+            roomMeshes.feature.receiveShadow = true;
+            roomGroup.add(roomMeshes.feature);
+
+            // 5. MILLWORK & FURNITURE BLOCK (Credenza + Architectural Lounge Island)
+            const furnMat = createMaterialFromSpec('wood', '#4a3222');
+            
+            // Floating Media Credenza against Feature Wall
+            const credenza = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.52, 0.55), furnMat);
+            credenza.position.set(-0.8, 0.45, -1.95);
+            credenza.castShadow = true;
+            credenza.receiveShadow = true;
+            roomGroup.add(credenza);
+
+            // Architectural Center Island / Sofa Plinth
+            const island = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.42, 1.1), furnMat);
+            island.position.set(0.6, 0.21, 0.65);
+            island.castShadow = true;
+            island.receiveShadow = true;
+            roomGroup.add(island);
+
+            roomMeshes.furniture = [credenza, island];
+
+            scene.add(roomGroup);
+        }
+
+        // Syncs active BOQ materials to 3D zones
+        function sync3DMaterials() {
+            if (!roomMeshes.floor) return;
+
+            const zones = ['floor', 'walls', 'ceiling', 'feature', 'furniture'];
+            
+            zones.forEach(zone => {
+                // Find the most recently added or active item linked to this 3D zone
+                const matchingItems = boqItems.filter(item => item.zone === zone);
+                const activeItem = matchingItems.length > 0 ? matchingItems[matchingItems.length - 1] : null;
+
+                const hex = activeItem ? activeItem.colorHex : '#94a3b8';
+                const finish = activeItem ? activeItem.finish : 'matte';
+
+                // Update Legend Swatch
+                const swatchEl = document.getElementById(`swatch-${zone}`);
+                if (swatchEl) swatchEl.style.backgroundColor = hex;
+
+                const newMat = createMaterialFromSpec(finish, hex);
+
+                if (zone === 'floor' && roomMeshes.floor) {
+                    roomMeshes.floor.material = newMat;
+                } else if (zone === 'feature' && roomMeshes.feature) {
+                    roomMeshes.feature.material = newMat;
+                } else if (Array.isArray(roomMeshes[zone])) {
+                    roomMeshes[zone].forEach(mesh => mesh.material = newMat);
+                }
+            });
+        }
+
+        function resetCamera3D() {
+            camera.position.set(8.5, 6.8, 9.2);
+            controls.target.set(0, 1.4, 0);
+            controls.update();
+        }
+
+        function toggleWireframe3D() {
+            isWireframe = !isWireframe;
+            document.getElementById('btn-wireframe').classList.toggle('text-blue-500', isWireframe);
+            sync3DMaterials();
+        }
+
+        function onThreeResize() {
+            const container = document.getElementById('threejs-container');
+            if (!container || container.clientWidth === 0) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function animateThree() {
+            requestAnimationFrame(animateThree);
+            if (controls) controls.update();
+            if (renderer && scene && camera) renderer.render(scene, camera);
+        }
+
+        // ==========================================
+        // 3. 2D BLUEPRINT READER & RULER TAKE-OFF
+        // ==========================================
+        let cadCanvas, cadCtx;
+        let cadImage = null;
+        let cadTransform = { x: 40, y: 40, scale: 1 };
+        let isDraggingCAD = false;
+        let dragStart = { x: 0, y: 0 };
+        let isMeasureMode = true;
+        let measurePoints = [];
+        let completedLines = [];
+
+        function initCADReader() {
+            cadCanvas = document.getElementById('cad-canvas');
+            cadCtx = cadCanvas.getContext('2d');
+
+            // Generate a crisp default architectural floor plan schematic so it's immediately usable
+            generateDefaultBlueprint();
+
+            cadCanvas.addEventListener('mousedown', onCADMouseDown);
+            cadCanvas.addEventListener('mousemove', onCADMouseMove);
+            cadCanvas.addEventListener('mouseup', onCADMouseUp);
+            cadCanvas.addEventListener('wheel', onCADWheel, { passive: false });
+        }
+
+        function generateDefaultBlueprint() {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 760;
+            tempCanvas.height = 540;
+            const ctx = tempCanvas.getContext('2d');
+
+            // Architectural Blueprint Paper Background
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, 760, 540);
+
+            // Title Border
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(20, 20, 720, 500);
+
+            // Exterior / Structural Walls
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(100, 80, 520, 360);
+
+            // Partition Walls
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(360, 80);
+            ctx.lineTo(360, 280);
+            ctx.moveTo(360, 350);
+            ctx.lineTo(360, 440);
+            ctx.moveTo(100, 260);
+            ctx.lineTo(260, 260);
+            ctx.stroke();
+
+            // Architectural Dimensions & Labels
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = '600 13px "JetBrains Mono", monospace';
+            ctx.fillText('LIVING & FEATURE LOUNGE (26\'0" x 18\'0")', 125, 130);
+            ctx.fillText('MASTER SUITE (26\'0" x 18\'0")', 385, 130);
+            ctx.fillText('FOYER / GALLERY', 125, 310);
+
+            // Dimension Lines
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(100, 58); ctx.lineTo(620, 58);
+            ctx.moveTo(100, 50); ctx.lineTo(100, 66);
+            ctx.moveTo(620, 50); ctx.lineTo(620, 66);
+            ctx.stroke();
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText('52\'-0" OVERALL SPAN (100px = 10ft)', 260, 50);
+
+            // Title Block
+            ctx.strokeStyle = '#38bdf8';
+            ctx.strokeRect(520, 455, 210, 55);
+            ctx.font = '10px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillText('DWG NO: A-101 | FLOOR PLAN', 530, 475);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('SCALE: 1:50 @ A3', 530, 495);
+
+            const img = new Image();
+            img.onload = () => {
+                cadImage = img;
+                resizeCADCanvas();
+            };
+            img.src = tempCanvas.toDataURL();
+        }
+
+        function handleBlueprintUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.type === 'application/pdf') {
+                const reader = new FileReader();
+                reader.onload = async function() {
+                    try {
+                        const typedarray = new Uint8Array(this.result);
+                        const pdf = await pdfjsLib.getDocument(typedarray).promise;
+                        const page = await pdf.getPage(1);
+                        const viewport = page.getViewport({ scale: 1.8 });
+                        const offCanvas = document.createElement('canvas');
+                        offCanvas.width = viewport.width;
+                        offCanvas.height = viewport.height;
+                        await page.render({ canvasContext: offCanvas.getContext('2d'), viewport }).promise;
+                        
+                        const img = new Image();
+                        img.onload = () => {
+                            cadImage = img;
+                            completedLines = [];
+                            resetCADView();
+                            showToast('PDF Blueprint loaded into Take-Off Viewer', 'success');
+                        };
+                        img.src = offCanvas.toDataURL();
+                    } catch (err) {
+                        showToast('Failed to render PDF drawing', 'error');
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            } else {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = () => {
+                        cadImage = img;
+                        completedLines = [];
+                        resetCADView();
+                        showToast('Architectural image loaded', 'success');
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function resizeCADCanvas() {
+            const wrapper = document.getElementById('cad-canvas-wrapper');
+            if (!wrapper || wrapper.clientWidth === 0) return;
+            cadCanvas.width = wrapper.clientWidth;
+            cadCanvas.height = wrapper.clientHeight;
+            drawCADCanvas();
+        }
+
+        function drawCADCanvas() {
+            if (!cadCtx) return;
+            cadCtx.clearRect(0, 0, cadCanvas.width, cadCanvas.height);
+
+            cadCtx.save();
+            cadCtx.translate(cadTransform.x, cadTransform.y);
+            cadCtx.scale(cadTransform.scale, cadTransform.scale);
+
+            if (cadImage) {
+                cadCtx.drawImage(cadImage, 0, 0);
+            }
+
+            // Draw Measurement Lines
+            const scaleVal = parseFloat(document.getElementById('cad-scale-val').value) || 10;
+            const scaleUnit = document.getElementById('cad-scale-unit').value;
+
+            const allLines = [...completedLines];
+            if (measurePoints.length === 2) allLines.push(measurePoints);
+
+            allLines.forEach(pair => {
+                const [p1, p2] = pair;
+                const distPx = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+                const realDist = ((distPx / 100) * scaleVal).toFixed(2);
+
+                cadCtx.strokeStyle = '#f59e0b';
+                cadCtx.lineWidth = 2.5 / cadTransform.scale;
+                cadCtx.beginPath();
+                cadCtx.moveTo(p1.x, p1.y);
+                cadCtx.lineTo(p2.x, p2.y);
+                cadCtx.stroke();
+
+                // Endpoints
+                [p1, p2].forEach(pt => {
+                    cadCtx.fillStyle = '#f59e0b';
+                    cadCtx.beginPath();
+                    cadCtx.arc(pt.x, pt.y, 4 / cadTransform.scale, 0, Math.PI * 2);
+                    cadCtx.fill();
+                });
+
+                // Label Pill
+                const midX = (p1.x + p2.x) / 2;
+                const midY = (p1.y + p2.y) / 2;
+                cadCtx.font = `bold ${12 / cadTransform.scale}px "JetBrains Mono", monospace`;
+                const text = `${realDist} ${scaleUnit}`;
+                const metrics = cadCtx.measureText(text);
+                cadCtx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                cadCtx.fillRect(midX - metrics.width / 2 - 4, midY - 14 / cadTransform.scale, metrics.width + 8, 18 / cadTransform.scale);
+                cadCtx.fillStyle = '#fbbf24';
+                cadCtx.fillText(text, midX - metrics.width / 2, midY);
+            });
+
+            if (measurePoints.length === 1) {
+                cadCtx.fillStyle = '#3b82f6';
+                cadCtx.beginPath();
+                cadCtx.arc(measurePoints[0].x, measurePoints[0].y, 5 / cadTransform.scale, 0, Math.PI * 2);
+                cadCtx.fill();
+            }
+
+            cadCtx.restore();
+        }
+
+        function getCADCoords(e) {
+            const rect = cadCanvas.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left - cadTransform.x) / cadTransform.scale,
+                y: (e.clientY - rect.top - cadTransform.y) / cadTransform.scale
+            };
+        }
+
+        function onCADMouseDown(e) {
+            if (e.button === 2 || !isMeasureMode) {
+                isDraggingCAD = true;
+                dragStart = { x: e.clientX - cadTransform.x, y: e.clientY - cadTransform.y };
+                return;
+            }
+            const pt = getCADCoords(e);
+            measurePoints.push(pt);
+            if (measurePoints.length === 2) {
+                completedLines.push([...measurePoints]);
+                const distPx = Math.hypot(measurePoints[1].x - measurePoints[0].x, measurePoints[1].y - measurePoints[0].y);
+                const scaleVal = parseFloat(document.getElementById('cad-scale-val').value) || 10;
+                const scaleUnit = document.getElementById('cad-scale-unit').value;
+                document.getElementById('cad-measured-output').textContent = `${((distPx / 100) * scaleVal).toFixed(2)} ${scaleUnit}`;
+                measurePoints = [];
+            }
+            drawCADCanvas();
+        }
+
+        function onCADMouseMove(e) {
+            if (isDraggingCAD) {
+                cadTransform.x = e.clientX - dragStart.x;
+                cadTransform.y = e.clientY - dragStart.y;
+                drawCADCanvas();
+            }
+        }
+
+        function onCADMouseUp() {
+            isDraggingCAD = false;
+        }
+
+        function onCADWheel(e) {
+            e.preventDefault();
+            const factor = e.deltaY < 0 ? 1.12 : 0.88;
+            zoomCAD(factor);
+        }
+
+        function zoomCAD(factor) {
+            cadTransform.scale = Math.min(Math.max(cadTransform.scale * factor, 0.25), 5);
+            drawCADCanvas();
+        }
+
+        function resetCADView() {
+            cadTransform = { x: 25, y: 25, scale: 0.75 };
+            drawCADCanvas();
+        }
+
+        function toggleMeasureMode() {
+            isMeasureMode = !isMeasureMode;
+            const btn = document.getElementById('btn-measure');
+            btn.classList.toggle('ring-2', isMeasureMode);
+            btn.classList.toggle('ring-amber-500', isMeasureMode);
+        }
+
+        function clearMeasurements() {
+            completedLines = [];
+            measurePoints = [];
+            document.getElementById('cad-measured-output').textContent = '0.00 ft';
+            drawCADCanvas();
+        }
+
+        // ==========================================
+        // 4. BOQ ENGINE, CALCULATIONS & UI RENDERING
+        // ==========================================
+        function loadSampleProject() {
+            document.getElementById('meta-project').value = 'The Oberoi Penthouse - Interior Fitout';
+            document.getElementById('meta-client').value = 'Aurelia Estates Pvt Ltd';
+            document.getElementById('meta-ref').value = 'TND-2026-089';
+            document.getElementById('meta-architect').value = 'Ar. Vikramaditya Rao';
+
+            boqItems = [
+                {
+                    id: 'row-1',
+                    materialId: 'mat-7',
+                    category: '01. Civil & Partitioning',
+                    description: 'Fluted Burmese Teak Acoustic Feature Wall',
+                    toneName: 'Burmese Teak',
+                    colorHex: '#8b5a2b',
+                    finish: 'wood',
+                    zone: 'feature',
+                    qty: 240,
+                    unit: 'sq.ft',
+                    baseRateINR: 560,
+                    wastage: 8
+                },
+                {
+                    id: 'row-2',
+                    materialId: 'mat-1',
+                    category: '02. Flooring & Cladding',
+                    description: 'Italian Statuario Marble Slab (18mm)',
+                    toneName: 'Carrara White',
+                    colorHex: '#f1f3f5',
+                    finish: 'glossy',
+                    zone: 'floor',
+                    qty: 850,
+                    unit: 'sq.ft',
+                    baseRateINR: 680,
+                    wastage: 10
+                },
+                {
+                    id: 'row-3',
+                    materialId: 'mat-4',
+                    category: '03. False Ceiling',
+                    description: 'Saint-Gobain Gypsum Board False Ceiling',
+                    toneName: 'Alabaster White',
+                    colorHex: '#f8fafc',
+                    finish: 'matte',
+                    zone: 'ceiling',
+                    qty: 780,
+                    unit: 'sq.ft',
+                    baseRateINR: 135,
+                    wastage: 5
+                },
+                {
+                    id: 'row-4',
+                    materialId: 'mat-9',
+                    category: '04. Millwork & Furniture',
+                    description: 'Bespoke Walnut Veneer Credenza & Cabinetry',
+                    toneName: 'Walnut Dark',
+                    colorHex: '#4a3222',
+                    finish: 'wood',
+                    zone: 'furniture',
+                    qty: 165,
+                    unit: 'sq.ft',
+                    baseRateINR: 1450,
+                    wastage: 5
+                },
+                {
+                    id: 'row-5',
+                    materialId: 'mat-12',
+                    category: '05. Paints & Finishes',
+                    description: 'Venetian Lime Plaster Textured Finish',
+                    toneName: 'Terracotta',
+                    colorHex: '#c86d51',
+                    finish: 'matte',
+                    zone: 'walls',
+                    qty: 620,
+                    unit: 'sq.ft',
+                    baseRateINR: 195,
+                    wastage: 5
+                }
+            ];
+
+            renderBOQTable();
+            sync3DMaterials();
+            showToast('Loaded Sample Architectural Fitout Project', 'success');
+        }
+
+        function clearAllBOQ() {
+            openConfirmModal('Clear BOQ Schedule', 'This will remove all line items from the current tender BOQ. Continue?', () => {
+                boqItems = [];
+                renderBOQTable();
+                sync3DMaterials();
+                showToast('BOQ schedule cleared', 'info');
+            });
+        }
+
+        function addBOQRow(customMat = null) {
+            const mat = customMat || materialLibrary[0];
+            const newRow = {
+                id: 'row-' + Date.now(),
+                materialId: mat.id,
+                category: mat.category,
+                description: mat.name,
+                toneName: mat.toneName,
+                colorHex: mat.defaultColor,
+                finish: mat.finish,
+                zone: mat.zone,
+                qty: 100,
+                unit: mat.unit,
+                baseRateINR: mat.baseRate,
+                wastage: 5
+            };
+            boqItems.push(newRow);
+            renderBOQTable();
+            sync3DMaterials();
+        }
+
+        function removeBOQRow(id) {
+            boqItems = boqItems.filter(r => r.id !== id);
+            renderBOQTable();
+            sync3DMaterials();
+        }
+
+        function onSelectMaterial(rowId, matId) {
+            const row = boqItems.find(r => r.id === rowId);
+            const mat = materialLibrary.find(m => m.id === matId);
+            if (!row || !mat) return;
+
+            row.materialId = mat.id;
+            row.category = mat.category;
+            row.description = mat.name;
+            row.toneName = mat.toneName;
+            row.colorHex = mat.defaultColor;
+            row.finish = mat.finish;
+            row.zone = mat.zone;
+            row.unit = mat.unit;
+            row.baseRateINR = mat.baseRate;
+
+            renderBOQTable();
+            sync3DMaterials();
+        }
+
+        function updateRowField(rowId, field, value) {
+            const row = boqItems.find(r => r.id === rowId);
+            if (!row) return;
+
+            if (field === 'rateDisplay') {
+                const factor = CURRENCY_RATES[currentCurrency];
+                row.baseRateINR = (parseFloat(value) || 0) / factor;
+            } else if (field === 'qty' || field === 'wastage') {
+                row[field] = parseFloat(value) || 0;
+            } else {
+                row[field] = value;
+            }
+
+            if (field === 'colorHex') {
+                const match = TONE_SWATCHES.find(s => s.hex.toLowerCase() === value.toLowerCase());
+                if (match) row.toneName = match.name;
+            }
+
+            renderBOQTable();
+            if (['colorHex', 'zone', 'finish'].includes(field)) {
+                sync3DMaterials();
+            }
+        }
+
+        function formatMoney(inrAmount) {
+            const sym = CURRENCY_SYMBOLS[currentCurrency];
+            const converted = inrAmount * CURRENCY_RATES[currentCurrency];
+            return sym + converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function renderBOQTable() {
+            const tbody = document.getElementById('boq-table-body');
+            const query = document.getElementById('boq-search').value.toLowerCase();
+            tbody.innerHTML = '';
+
+            const filteredItems = boqItems.filter(item =>
+                item.description.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query) ||
+                item.toneName.toLowerCase().includes(query)
+            );
+
+            document.getElementById('boq-item-count').textContent = `${boqItems.length} Items`;
+
+            if (filteredItems.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="py-10 text-center text-slate-400">
+                            <div class="flex flex-col items-center gap-2">
+                                <i data-lucide="clipboard-list" class="w-8 h-8 opacity-40"></i>
+                                <p class="text-xs">No BOQ line items found. Click <strong>"+ Add Line Item"</strong> or load the sample project.</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                lucide.createIcons();
+                recalculateTotals();
+                return;
+            }
+
+            // Group by Architectural Division
+            DIVISIONS.forEach((divName, divIdx) => {
+                const groupItems = filteredItems.filter(i => i.category === divName);
+                if (groupItems.length === 0) return;
+
+                let divSubtotalINR = 0;
+                groupItems.forEach(item => {
+                    const effectiveQty = item.qty * (1 + item.wastage / 100);
+                    divSubtotalINR += effectiveQty * item.baseRateINR;
+                });
+
+                // Category Header Row
+                const catRow = document.createElement('tr');
+                catRow.className = 'bg-slate-100/90 dark:bg-studio-850/95 font-semibold text-slate-700 dark:text-slate-200';
+                catRow.innerHTML = `
+                    <td colspan="8" class="py-2 px-3 text-[11px] font-mono tracking-wide text-blue-600 dark:text-blue-400">
+                        ${divName.toUpperCase()}
+                    </td>
+                    <td class="py-2 px-3 text-right font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                        ${formatMoney(divSubtotalINR)}
+                    </td>
+                    <td></td>
+                `;
+                tbody.appendChild(catRow);
+
+                // Item Rows
+                groupItems.forEach((item, idx) => {
+                    const itemCode = `${divIdx + 1}.${idx + 1}`;
+                    const rateConverted = (item.baseRateINR * CURRENCY_RATES[currentCurrency]).toFixed(2);
+                    const effectiveQty = item.qty * (1 + item.wastage / 100);
+                    const lineTotalINR = effectiveQty * item.baseRateINR;
+
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-50/80 dark:hover:bg-studio-850/50 transition group';
+
+                    // Material Dropdown Options
+                    const matOptions = materialLibrary.map(m =>
+                        `<option value="${m.id}" ${m.id === item.materialId ? 'selected' : ''} class="dark:bg-studio-800">${m.name}</option>`
+                    ).join('');
+
+                    // Quick Swatch Buttons
+                    const swatchesHTML = TONE_SWATCHES.slice(0, 5).map(sw =>
+                        `<button type="button" title="${sw.name}" onclick="updateRowField('${item.id}', 'colorHex', '${sw.hex}')" 
+                            class="w-3.5 h-3.5 rounded-full border border-black/20 dark:border-white/20 hover:scale-125 transition shrink-0 ${item.colorHex.toLowerCase() === sw.hex.toLowerCase() ? 'ring-2 ring-blue-500' : ''}" 
+                            style="background-color: ${sw.hex}"></button>`
+                    ).join('');
+
+                    tr.innerHTML = `
+                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-400">${itemCode}</td>
+                        <td class="py-2.5 px-3">
+                            <select onchange="onSelectMaterial('${item.id}', this.value)" class="w-full bg-transparent font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:bg-slate-100 dark:focus:bg-studio-800 rounded px-1 py-0.5 cursor-pointer mb-1">
+                                ${matOptions}
+                            </select>
+                            <input type="text" value="${item.description}" onchange="updateRowField('${item.id}', 'description', this.value)" 
+                                class="w-full bg-transparent text-[11px] text-slate-500 dark:text-slate-400 focus:outline-none focus:text-slate-800 dark:focus:text-slate-200 px-1">
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <input type="color" value="${item.colorHex}" onchange="updateRowField('${item.id}', 'colorHex', this.value)" class="w-5 h-5 rounded cursor-pointer border-0 bg-transparent p-0">
+                                <input type="text" value="${item.toneName}" onchange="updateRowField('${item.id}', 'toneName', this.value)" class="w-24 bg-transparent text-[11px] font-medium text-slate-600 dark:text-slate-300 focus:outline-none">
+                            </div>
+                            <div class="flex items-center gap-1">${swatchesHTML}</div>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <select onchange="updateRowField('${item.id}', 'zone', this.value)" class="w-full bg-slate-100 dark:bg-studio-800 border border-slate-200 dark:border-studio-700 rounded px-1.5 py-1 text-[11px] text-slate-700 dark:text-slate-300 focus:outline-none">
+                                <option value="floor" ${item.zone === 'floor' ? 'selected' : ''}>Floor</option>
+                                <option value="walls" ${item.zone === 'walls' ? 'selected' : ''}>Walls</option>
+                                <option value="ceiling" ${item.zone === 'ceiling' ? 'selected' : ''}>Ceiling</option>
+                                <option value="feature" ${item.zone === 'feature' ? 'selected' : ''}>Feature Wall</option>
+                                <option value="furniture" ${item.zone === 'furniture' ? 'selected' : ''}>Millwork</option>
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3 text-right">
+                            <input type="number" value="${item.qty}" min="0" step="any" onchange="updateRowField('${item.id}', 'qty', this.value)" 
+                                class="w-16 text-right font-mono bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded px-1.5 py-1 focus:outline-none focus:border-blue-500">
+                        </td>
+                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-500">${item.unit}</td>
+                        <td class="py-2.5 px-3 text-right">
+                            <input type="number" value="${rateConverted}" min="0" step="any" onchange="updateRowField('${item.id}', 'rateDisplay', this.value)" 
+                                class="w-20 text-right font-mono bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded px-1.5 py-1 focus:outline-none focus:border-blue-500">
+                        </td>
+                        <td class="py-2.5 px-3 text-right">
+                            <input type="number" value="${item.wastage}" min="0" max="50" step="1" onchange="updateRowField('${item.id}', 'wastage', this.value)" 
+                                class="w-12 text-right font-mono bg-slate-50 dark:bg-studio-850 border border-slate-200 dark:border-studio-700 rounded px-1 py-1 focus:outline-none focus:border-blue-500">
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono font-semibold text-slate-800 dark:text-slate-100">
+                            ${formatMoney(lineTotalINR)}
+                        </td>
+                        <td class="py-2.5 px-2 text-center">
+                            <button onclick="removeBOQRow('${item.id}')" title="Delete Item" class="p-1 text-slate-400 hover:text-red-500 rounded transition opacity-60 group-hover:opacity-100">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            });
+
+            lucide.createIcons();
+            recalculateTotals();
+        }
+
+        function recalculateTotals() {
+            let basePlusWastageINR = 0;
+
+            boqItems.forEach(item => {
+                const effectiveQty = item.qty * (1 + item.wastage / 100);
+                basePlusWastageINR += effectiveQty * item.baseRateINR;
+            });
+
+            const marginPct = parseFloat(document.getElementById('fin-margin').value) || 0;
+            const contingencyPct = parseFloat(document.getElementById('fin-contingency').value) || 0;
+            const taxPct = parseFloat(document.getElementById('fin-tax').value) || 0;
+
+            const overheadINR = basePlusWastageINR * ((marginPct + contingencyPct) / 100);
+            const preTaxTotalINR = basePlusWastageINR + overheadINR;
+            const taxINR = preTaxTotalINR * (taxPct / 100);
+            const grandTotalINR = preTaxTotalINR + taxINR;
+
+            document.getElementById('sum-base').textContent = formatMoney(basePlusWastageINR);
+            document.getElementById('sum-overhead').textContent = formatMoney(overheadINR);
+            document.getElementById('sum-tax').textContent = formatMoney(taxINR);
+            document.getElementById('sum-grand').textContent = formatMoney(grandTotalINR);
+
+            return { basePlusWastageINR, overheadINR, taxINR, grandTotalINR, marginPct, contingencyPct, taxPct };
+        }
+
+        function updateCurrency() {
+            currentCurrency = document.getElementById('meta-currency').value;
+            renderBOQTable();
+            showToast(`Currency switched to ${currentCurrency}`, 'info');
+        }
+
+        function updateStatusBadge() {
+            const sel = document.getElementById('meta-status');
+            const val = sel.value;
+            sel.className = 'bg-transparent text-xs font-semibold focus:outline-none cursor-pointer ';
+            if (val === 'Draft') sel.classList.add('text-slate-400');
+            else if (val === 'Submitted') sel.classList.add('text-blue-400');
+            else if (val === 'Under Review') sel.classList.add('text-amber-400');
+            else if (val === 'Awarded') sel.classList.add('text-emerald-400');
+        }
+
+        // ==========================================
+        // 5. CUSTOM MATERIAL MODAL
+        // ==========================================
+        function openNewMaterialModal() {
+            const modal = document.getElementById('material-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewMaterialModal() {
+            const modal = document.getElementById('material-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomMaterial(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-mat-name').value.trim();
+            const category = document.getElementById('new-mat-cat').value;
+            const zone = document.getElementById('new-mat-zone').value;
+            const unit = document.getElementById('new-mat-unit').value;
+            const inputRate = parseFloat(document.getElementById('new-mat-rate').value) || 100;
+            const finish = document.getElementById('new-mat-finish').value;
+            const defaultColor = document.getElementById('new-mat-color').value;
+            const toneName = document.getElementById('new-mat-tone-name').value.trim() || 'Custom Tone';
+
+            // Store normalized to INR base
+            const baseRateINR = inputRate / CURRENCY_RATES[currentCurrency];
+
+            const newMat = {
+                id: 'mat-custom-' + Date.now(),
+                name,
+                category,
+                unit,
+                baseRate: baseRateINR,
+                finish,
+                defaultColor,
+                toneName,
+                zone
+            };
+
+            materialLibrary.unshift(newMat);
+            addBOQRow(newMat);
+            closeNewMaterialModal();
+            document.getElementById('custom-material-form').reset();
+            showToast(`Added "${name}" to library & BOQ`, 'success');
+        }
+
+        // ==========================================
+        // 6. PROFESSIONAL CLIENT-READY PDF EXPORT
+        // ==========================================
+        function exportPDF() {
+            if (boqItems.length === 0) {
+                showToast('Add at least one BOQ item before exporting PDF', 'error');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('p', 'mm', 'a4');
+            const pageWidth = doc.internal.pageSize.getWidth();
+
+            const project = document.getElementById('meta-project').value;
+            const client = document.getElementById('meta-client').value;
+            const refNo = document.getElementById('meta-ref').value;
+            const architect = document.getElementById('meta-architect').value;
+            const status = document.getElementById('meta-status').value;
+            const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            // Note: jsPDF built-in Helvetica doesn't support ₹ symbol natively, use currency code for crisp PDF rendering
+            const pdfMoney = (inrVal) => {
+                const converted = inrVal * CURRENCY_RATES[currentCurrency];
+                return `${currentCurrency} ${converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            };
+
+            // Header Banner
+            doc.setFillColor(17, 24, 39);
+            doc.rect(0, 0, pageWidth, 34, 'F');
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.text('ARCHSPEC STUDIO', 14, 15);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(148, 163, 184);
+            doc.text('BILL OF QUANTITIES (BOQ) & ARCHITECTURAL TENDER SCHEDULE', 14, 22);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(96, 165, 250);
+            doc.text(`STATUS: ${status.toUpperCase()}`, pageWidth - 14, 15, { align: 'right' });
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(203, 213, 225);
+            doc.text(`Date: ${dateStr}`, pageWidth - 14, 22, { align: 'right' });
+
+            // Project Metadata Box
+            doc.setDrawColor(226, 232, 240);
+            doc.setFillColor(248, 250, 252);
+            doc.roundedRect(14, 40, pageWidth - 28, 24, 2, 2, 'FD');
+
+            doc.setFontSize(8.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text('PROJECT:', 18, 47);
+            doc.text('CLIENT:', 18, 54);
+            doc.text('ARCHITECT:', 18, 61);
+
+            doc.text('TENDER REF:', 120, 47);
+            doc.text('CURRENCY:', 120, 54);
+            doc.text('3D SYNC:', 120, 61);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(15, 23, 42);
+            doc.text(project, 42, 47);
+            doc.text(client, 42, 54);
+            doc.text(architect, 42, 61);
+
+            doc.text(refNo, 146, 47);
+            doc.text(currentCurrency, 146, 54);
+            doc.text('Verified Interior Spec', 146, 61);
+
+            // Build Table Rows grouped by Category
+            const tableBody = [];
+            DIVISIONS.forEach((divName, divIdx) => {
+                const groupItems = boqItems.filter(i => i.category === divName);
+                if (groupItems.length === 0) return;
+
+                tableBody.push([{
+                    content: divName.toUpperCase(),
+                    colSpan: 7,
+                    styles: { fillColor: [239, 246, 255], textColor: [30, 64, 175], fontStyle: 'bold', fontSize: 8.5 }
+                }]);
+
+                groupItems.forEach((item, idx) => {
+                    const effectiveQty = item.qty * (1 + item.wastage / 100);
+                    const totalINR = effectiveQty * item.baseRateINR;
+                    tableBody.push([
+                        `${divIdx + 1}.${idx + 1}`,
+                        `${item.description}\n[Tone: ${item.toneName} | Zone: ${item.zone.toUpperCase()}]`,
+                        item.qty.toFixed(1),
+                        item.unit,
+                        `${item.wastage}%`,
+                        pdfMoney(item.baseRateINR),
+                        pdfMoney(totalINR)
+                    ]);
+                });
+            });
+
+            doc.autoTable({
+                startY: 70,
+                head: [['Item', 'Material & Finish Specification', 'Qty', 'Unit', 'Wast.', 'Unit Rate', 'Total Amount']],
+                body: tableBody,
+                theme: 'grid',
+                headStyles: { fillColor: [30, 41, 59], textColor: 255, fontSize: 8, fontStyle: 'bold' },
+                bodyStyles: { fontSize: 8, textColor: [30, 41, 59], cellPadding: 2.5 },
+                columnStyles: {
+                    0: { cellWidth: 14, halign: 'center' },
+                    1: { cellWidth: 'auto' },
+                    2: { cellWidth: 16, halign: 'right' },
+                    3: { cellWidth: 14, halign: 'center' },
+                    4: { cellWidth: 14, halign: 'right' },
+                    5: { cellWidth: 28, halign: 'right' },
+                    6: { cellWidth: 32, halign: 'right', fontStyle: 'bold' }
+                }
+            });
+
+            // Financial Summary Block
+            const totals = recalculateTotals();
+            let finalY = doc.lastAutoTable.finalY + 8;
+            if (finalY > 235) {
+                doc.addPage();
+                finalY = 20;
+            }
+
+            const summaryX = pageWidth - 94;
+            doc.setFillColor(248, 250, 252);
+            doc.setDrawColor(203, 213, 225);
+            doc.roundedRect(summaryX, finalY, 80, 36, 2, 2, 'FD');
+
+            doc.setFontSize(8.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(71, 85, 105);
+            doc.text('Net BOQ + Wastage:', summaryX + 4, finalY + 7);
+            doc.text(`Margin & Cont. (${totals.marginPct + totals.contingencyPct}%):`, summaryX + 4, finalY + 14);
+            doc.text(`GST / Tax (${totals.taxPct}%):`, summaryX + 4, finalY + 21);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(15, 23, 42);
+            doc.text(pdfMoney(totals.basePlusWastageINR), pageWidth - 18, finalY + 7, { align: 'right' });
+            doc.text(pdfMoney(totals.overheadINR), pageWidth - 18, finalY + 14, { align: 'right' });
+            doc.text(pdfMoney(totals.taxINR), pageWidth - 18, finalY + 21, { align: 'right' });
+
+            doc.setDrawColor(148, 163, 184);
+            doc.line(summaryX + 4, finalY + 25, pageWidth - 18, finalY + 25);
+
+            doc.setFontSize(10);
+            doc.setTextColor(37, 99, 235);
+            doc.text('GRAND TOTAL:', summaryX + 4, finalY + 32);
+            doc.text(pdfMoney(totals.grandTotalINR), pageWidth - 18, finalY + 32, { align: 'right' });
+
+            // Sign-off Blocks
+            const signY = finalY + 52;
+            doc.setDrawColor(148, 163, 184);
+            doc.setFontSize(8);
+            doc.setTextColor(100, 116, 139);
+            doc.setFont('helvetica', 'normal');
+
+            const cols = [14, 80, 146];
+            const roles = ['Lead Architect / Designer', 'Quantity Surveyor / Estimator', 'Client Authorized Signatory'];
+            cols.forEach((xPos, i) => {
+                doc.line(xPos, signY, xPos + 48, signY);
+                doc.text(roles[i], xPos, signY + 5);
+            });
+
+            doc.save(`${refNo}_BOQ_Schedule.pdf`);
+            showToast('Client-ready BOQ PDF exported successfully', 'success');
+        }
+
+        // ==========================================
+        // 7. WORKSPACE LAYOUT, TABS & UTILITIES
+        // ==========================================
+        function switchLeftTab(tab) {
+            const view3d = document.getElementById('view-3d');
+            const viewCad = document.getElementById('view-cad');
+            const btn3d = document.getElementById('tab-btn-3d');
+            const btnCad = document.getElementById('tab-btn-cad');
+            const ctrl3d = document.getElementById('controls-3d');
+            const ctrlCad = document.getElementById('controls-cad');
+
+            if (tab === '3d') {
+                view3d.classList.remove('hidden');
+                viewCad.classList.add('hidden');
+                ctrl3d.classList.remove('hidden');
+                ctrl3d.classList.add('flex');
+                ctrlCad.classList.add('hidden');
+                ctrlCad.classList.remove('flex');
+
+                btn3d.className = 'px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 bg-white dark:bg-studio-800 text-blue-600 dark:text-blue-400 shadow-sm transition';
+                btnCad.className = 'px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition';
+                setTimeout(onThreeResize, 20);
+            } else {
+                view3d.classList.add('hidden');
+                viewCad.classList.remove('hidden');
+                viewCad.classList.add('flex');
+                ctrl3d.classList.add('hidden');
+                ctrl3d.classList.remove('flex');
+                ctrlCad.classList.remove('hidden');
+                ctrlCad.classList.add('flex');
+
+                btnCad.className = 'px-3 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 bg-white dark:bg-studio-800 text-blue-600 dark:text-blue-400 shadow-sm transition';
+                btn3d.className = 'px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition';
+                setTimeout(resizeCADCanvas, 20);
+            }
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-red-600 text-white',
+                info: 'bg-slate-800 text-white border border-slate-700'
+            };
+            toast.className = `${colors[type]} px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        let confirmCallback = null;
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        // Split-pane Resizer Logic
+        function initSplitResizer() {
+            const resizer = document.getElementById('resizer');
+            const leftPanel = document.getElementById('left-panel');
+            const container = document.getElementById('workspace-container');
+            let isResizing = false;
+
+            resizer.addEventListener('mousedown', () => {
+                isResizing = true;
+                document.body.style.cursor = 'col-resize';
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isResizing) return;
+                const containerRect = container.getBoundingClientRect();
+                const newWidthPct = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+                if (newWidthPct > 25 && newWidthPct < 68) {
+                    leftPanel.style.width = `${newWidthPct}%`;
+                    onThreeResize();
+                    resizeCADCanvas();
+                }
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isResizing) {
+                    isResizing = false;
+                    document.body.style.cursor = 'default';
+                }
+            });
+        }
+
+        function saveState() {
+            // Hook for metadata persistence if needed
+        }
+
+        // Initialize Entire Application on Load
+        window.onload = function() {
+            lucide.createIcons();
+            initThreeJS();
+            initCADReader();
+            initSplitResizer();
+            loadSampleProject();
+        };
+    </script>
+</body>
+</html>
