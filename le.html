@@ -208,12 +208,26 @@
     <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         <!-- Left Column: Controls & Form -->
-        <section class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 space-y-6 transition-colors duration-200">
-            <div>
-                <h2 class="text-base font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">Label Details</h2>
+        <section class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 space-y-5 transition-colors duration-200">
+            <div class="border-b border-slate-100 dark:border-slate-800 pb-3 space-y-3">
+                <h2 class="text-base font-bold text-slate-900 dark:text-white">Label Details</h2>
+                <!-- Label Template Selector -->
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Label Design Template</label>
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                        <button type="button" id="templateClassicBtn"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition cursor-pointer">
+                            Classic Label
+                        </button>
+                        <button type="button" id="templateAdvanceBtn"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                            Advance Dispatch
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Brand Logo Selector -->
+            <!-- Brand Logo Selector (Shared by both templates) -->
             <div class="space-y-2">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Brand Logo Header</label>
                 <div class="flex items-center gap-3">
@@ -226,6 +240,9 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Classic Label Form Fields (Default) -->
+            <div id="classicFormFields" class="space-y-5">
 
             <!-- Order No & Lot Number Grid -->
             <div class="grid grid-cols-2 gap-4">
@@ -254,16 +271,150 @@
                 <input type="text" id="destination" value="USA (C1)" placeholder="Enter Destination"
                     class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 uppercase focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 focus:border-transparent transition">
             </div>
+            </div> <!-- End #classicFormFields -->
 
-            <!-- QR Code Generation Options -->
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <!-- Advance Dispatch Label Form Fields (Hidden by default) -->
+            <div id="advanceFormFields" class="hidden space-y-4">
+                <!-- Header / Company -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="col-span-2">
+                        <label for="advBrandName" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Company / Brand Name</label>
+                        <input type="text" id="advBrandName" value="NEXUS SUPPLY CO."
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div class="col-span-2">
+                        <label for="advTagline" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tagline</label>
+                        <input type="text" id="advTagline" value="DELIVERING EXCELLENCE • EVERY ORDER"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advBadgeTitle" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Dispatch Badge</label>
+                        <input type="text" id="advBadgeTitle" value="PRIORITY DISPATCH"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advDispatchedDate" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Dispatched Date</label>
+                        <input type="text" id="advDispatchedDate" value="14 DEC 2026"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div class="col-span-2">
+                        <label for="advPkg" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Package (PKG)</label>
+                        <input type="text" id="advPkg" value="1 OF 1"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                </div>
+
+                <!-- Ship From / Sender -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Ship From / Sender</p>
+                    <input type="text" id="advFromName" value="NEXUS SUPPLY CO." placeholder="Sender Name"
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    <textarea id="advFromAddress" rows="3" placeholder="Sender Address (one line per row)"
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">Warehouse 7, Bay B
+4200 Logistics Parkway
+Los Angeles, CA 90021</textarea>
+                    <input type="text" id="advFromTel" value="1-800-555-0190" placeholder="Sender Phone"
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                </div>
+
+                <!-- Ship To / Delivery Address -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Ship To / Delivery Address</p>
+                    <input type="text" id="advToName" value="EMILY K. JOHNSON" placeholder="Recipient Name"
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    <textarea id="advToAddress" rows="2" placeholder="Delivery Address (one line per row)"
+                        class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">4728 MEADOWVIEW TERRACE, APT 3B
+AUSTIN, TX 78745</textarea>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="advToPhone" value="+1 (512) 555-0194" placeholder="Recipient Phone"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                        <input type="text" id="advDeliveryNote" value="Standard Ground Delivery" placeholder="Delivery Note"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                </div>
+
+                <!-- Order & Shipment Details -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label for="advOrderId" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Order ID</label>
+                        <input type="text" id="advOrderId" value="#ORD-2026-94821"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advDispatchId" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Dispatch ID</label>
+                        <input type="text" id="advDispatchId" value="DSP-77402-TX"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advCarrier" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Carrier</label>
+                        <input type="text" id="advCarrier" value="EXPRESS DISPATCH"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advWeight" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Weight</label>
+                        <input type="text" id="advWeight" value="1.65 KG"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advServiceType" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Service Type</label>
+                        <input type="text" id="advServiceType" value="GROUND"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advPayment" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Payment</label>
+                        <input type="text" id="advPayment" value="PREPAID / ₹0.00 COD"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                </div>
+
+                <!-- Barcode, Tracking, Hub & Zone -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2.5">
+                    <div class="col-span-2">
+                        <label for="advBarcode" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Barcode Text (Code 128)</label>
+                        <input type="text" id="advBarcode" value="(420) 78745 (91) 8492 0193 4421 90"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div class="col-span-2">
+                        <label for="advTracking" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Tracking #</label>
+                        <input type="text" id="advTracking" value="FT-8492-0193-442"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-mono font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advHub" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Hub</label>
+                        <input type="text" id="advHub" value="TX-AUS-03"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advZone" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Zone</label>
+                        <input type="text" id="advZone" value="4-B"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                </div>
+
+                <!-- Footer Instructions -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <div>
+                        <label for="advInstructions" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Dispatch Instructions</label>
+                        <input type="text" id="advInstructions" value="DO NOT BEND • FRAGILE • HANDLE WITH CARE"
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                    <div>
+                        <label for="advFooterNote" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Footer Thank You Line</label>
+                        <input type="text" id="advFooterNote" value="THANK YOU FOR BUSINESS WITH NEXUS SUPPLY CO."
+                            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-400 transition">
+                    </div>
+                </div>
+            </div> <!-- End #advanceFormFields -->
+
+            <!-- QR Code Generation Options (Shared by both Classic & Advance Dispatch) -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">QR Code Content Mode</label>
                 
                 <div class="grid grid-cols-2 gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-                    <button type="button" id="modeAutoBtn" class="py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">
+                    <button type="button" id="modeAutoBtn" class="py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition cursor-pointer">
                         Option 1: Auto Format
                     </button>
-                    <button type="button" id="modeManualBtn" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                    <button type="button" id="modeManualBtn" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
                         Option 2: Manual Input
                     </button>
                 </div>
@@ -482,6 +633,7 @@
 
         // Application State
         const state = {
+            labelTemplate: 'classic', // 'classic' (default) or 'advance'
             orderNo: '880',
             lotNumber: '1',
             consignee: 'CHAWLA TOOLS MART',
@@ -489,7 +641,35 @@
             qrMode: 'auto', // 'auto' or 'manual'
             qrDate: new Date(),
             manualQrText: '',
-            customLogoDataUrl: null
+            customLogoDataUrl: null,
+            // Advance Dispatch Label State
+            adv: {
+                brandName: 'NEXUS SUPPLY CO.',
+                tagline: 'DELIVERING EXCELLENCE • EVERY ORDER',
+                badgeTitle: 'PRIORITY DISPATCH',
+                dispatchedDate: '14 DEC 2026',
+                pkg: '1 OF 1',
+                qrData: 'FT-8492-0193-442 | DSP-77402-TX',
+                fromName: 'NEXUS SUPPLY CO.',
+                fromAddress: 'Warehouse 7, Bay B\n4200 Logistics Parkway\nLos Angeles, CA 90021',
+                fromTel: '1-800-555-0190',
+                toName: 'EMILY K. JOHNSON',
+                toAddress: '4728 MEADOWVIEW TERRACE, APT 3B\nAUSTIN, TX 78745',
+                toPhone: '+1 (512) 555-0194',
+                deliveryNote: 'Standard Ground Delivery',
+                orderId: '#ORD-2026-94821',
+                dispatchId: 'DSP-77402-TX',
+                carrier: 'EXPRESS DISPATCH',
+                weight: '1.65 KG',
+                serviceType: 'GROUND',
+                payment: 'PREPAID / ₹0.00 COD',
+                barcode: '(420) 78745 (91) 8492 0193 4421 90',
+                tracking: 'FT-8492-0193-442',
+                hub: 'TX-AUS-03',
+                zone: '4-B',
+                instructions: 'DO NOT BEND • FRAGILE • HANDLE WITH CARE',
+                footerNote: 'THANK YOU FOR BUSINESS WITH NEXUS SUPPLY CO.'
+            }
         };
 
         // DOM Elements
@@ -532,12 +712,16 @@
             return `${day}${month}${year}`;
         }
 
-        // Compute current QR String based on selected Option
+        // Compute current QR String based on selected Option (shared by Classic & Advance Dispatch)
         function getQrContentString() {
             if (state.qrMode === 'auto') {
                 const dateStr = formatQrDate(state.qrDate);
-                const lot = state.lotNumber.trim() || '1';
-                const order = state.orderNo.trim() || '0';
+                const lot = state.labelTemplate === 'advance'
+                    ? (state.adv.pkg.trim() || '1')
+                    : (state.lotNumber.trim() || '1');
+                const order = state.labelTemplate === 'advance'
+                    ? (state.adv.orderId.trim() || '0')
+                    : (state.orderNo.trim() || '0');
                 const formatted = `${dateStr} - ${lot} - ${order}`;
                 autoQrPreviewText.textContent = formatted;
                 return formatted;
@@ -594,8 +778,8 @@
             return defaultSize;
         }
 
-        // Build the Master 6in x 4in Vector SVG (576 x 384 units at 96dpi)
-        function buildLabelSvgString() {
+        // Build the Classic 6in x 4in Vector SVG (Default)
+        function buildClassicLabelSvg() {
             const width = 576;  // 6 inches
             const height = 384; // 4 inches
 
@@ -662,6 +846,188 @@
 </svg>`;
         }
 
+        // Standard Code 128B Patterns (values 0..106)
+        const CODE128_PATTERNS = [
+            '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213',
+            '221312','231212','112232','122132','122231','113222','123122','123221','223211','221132',
+            '221231','213212','223112','312131','311222','321122','321221','312212','322112','322211',
+            '212123','212321','232121','111323','131123','131321','112313','132113','132311','211313',
+            '231113','231311','112133','112331','132131','113123','113321','133121','313121','211331',
+            '231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+            '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214',
+            '112412','122114','122411','142112','142211','241211','221114','413111','241112','134111',
+            '111242','121142','121241','114212','124112','124211','411212','421112','421211','212141',
+            '214121','412121','111143','111341','131141','114113','114311','411113','411311','113141',
+            '114131','311141','411131','211412','211214','211232','2331112'
+        ];
+
+        // Generate Pure SVG Code 128B Barcode (Resolution Independent)
+        function generateCode128SvgGroup(text, x, y, maxWidth, height) {
+            const raw = String(text || '').replace(/[^\x20-\x7E]/g, '') || '000000';
+            const codes = [104]; // Start Code B
+            let checksum = 104;
+            for (let i = 0; i < raw.length; i++) {
+                const val = raw.charCodeAt(i) - 32;
+                codes.push(val);
+                checksum += val * (i + 1);
+            }
+            codes.push(checksum % 103);
+            codes.push(106); // Stop pattern
+
+            let totalModules = 0;
+            const seq = codes.map((c) => {
+                const p = CODE128_PATTERNS[c];
+                for (let j = 0; j < p.length; j++) totalModules += Number(p[j]);
+                return p;
+            }).join('');
+
+            const moduleW = maxWidth / totalModules;
+            let cursorX = x;
+            let rects = '';
+            for (let i = 0; i < seq.length; i++) {
+                const w = Number(seq[i]) * moduleW;
+                if (i % 2 === 0) {
+                    rects += `<rect x="${cursorX.toFixed(2)}" y="${y}" width="${(w + 0.04).toFixed(2)}" height="${height}" fill="#000000"/>`;
+                }
+                cursorX += w;
+            }
+            return `<g id="barcode-code128">${rects}</g>`;
+        }
+
+        // Build the Advance Dispatch 6in x 4in Vector SVG (matches attached design)
+        function buildAdvanceLabelSvg() {
+            const width = 576;
+            const height = 384;
+            const a = state.adv;
+
+            const qrData = getQrContentString();
+            const qrSvg = generateQrSvgGroup(qrData, 19, 22, 82);
+            const barcodeSvg = generateCode128SvgGroup(a.barcode.trim() || a.tracking || '000000', 36, 273, 390, 33);
+
+            // Split badge title into 2 lines cleanly (e.g. "PRIORITY DISPATCH")
+            const badgeWords = (a.badgeTitle.trim() || 'PRIORITY DISPATCH').toUpperCase().split(/\s+/);
+            const badgeLine1 = escapeXml(badgeWords.slice(0, 1).join(' '));
+            const badgeLine2 = escapeXml(badgeWords.slice(1).join(' ') || '');
+
+            // Center Brand Area (Custom Logo OR Bold Company Text + Tagline)
+            const brandFontSize = calculateFittedFontSize(a.brandName.trim() || 'BRAND', 27, 320);
+            let centerBrandMarkup = '';
+            if (state.customLogoDataUrl) {
+                centerBrandMarkup = `
+                    <image href="${state.customLogoDataUrl}" x="148" y="20" width="280" height="58" preserveAspectRatio="xMidYMid meet" />
+                    <text x="288" y="92" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.4" fill="#111111">${escapeXml(a.tagline.toUpperCase())}</text>
+                `;
+            } else {
+                centerBrandMarkup = `
+                    <text x="288" y="64" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="${brandFontSize}" font-weight="900" letter-spacing="0.5" fill="#000000">${escapeXml(a.brandName.toUpperCase())}</text>
+                    <text x="288" y="83" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.3" fill="#111111">${escapeXml(a.tagline.toUpperCase())}</text>
+                `;
+            }
+
+            // Multi-line address helpers
+            const fromLines = a.fromAddress.split(/\r?\n/).filter((l) => l.trim() !== '').slice(0, 4);
+            const fromAddrMarkup = fromLines.map((line, i) =>
+                `<text x="22" y="${158 + i * 12.5}" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="500" fill="#111111">${escapeXml(line.trim())}</text>`
+            ).join('\n    ');
+            const fromTelY = 158 + fromLines.length * 12.5;
+
+            const toLines = a.toAddress.split(/\r?\n/).filter((l) => l.trim() !== '').slice(0, 3);
+            const toAddrMarkup = toLines.map((line, i) =>
+                `<text x="298" y="${158 + i * 12.5}" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="500" fill="#111111">${escapeXml(line.trim().toUpperCase())}</text>`
+            ).join('\n    ');
+            const toPhoneY = 158 + toLines.length * 12.5;
+            const toNoteY = toPhoneY + 13;
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="6in" height="4in" viewBox="0 0 ${width} ${height}">
+    <!-- Pure White Background -->
+    <rect x="0" y="0" width="${width}" height="${height}" fill="#ffffff"/>
+
+    <!-- Outer Frame (Solid top/sides, dashed bottom strip) -->
+    <polyline points="12,344 12,12 564,12 564,344" fill="none" stroke="#000000" stroke-width="1.6"/>
+    <polyline points="12,344 12,372 564,372 564,344" fill="none" stroke="#000000" stroke-width="1.4" stroke-dasharray="4, 3"/>
+
+    <!-- Row 1 Dividers (Header: y=12..114) -->
+    <line x1="12" y1="114" x2="564" y2="114" stroke="#000000" stroke-width="1.5"/>
+    <line x1="108" y1="12" x2="108" y2="114" stroke="#000000" stroke-width="1.2"/>
+    <line x1="454" y1="12" x2="454" y2="114" stroke="#000000" stroke-width="1.2"/>
+
+    <!-- Header Left: QR Code -->
+    ${qrSvg}
+
+    <!-- Header Center: Brand / Logo -->
+    ${centerBrandMarkup}
+
+    <!-- Header Right: Priority Dispatch Badge -->
+    <text x="509" y="38" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#000000">${badgeLine1}</text>
+    ${badgeLine2 ? `<text x="509" y="56" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="16" font-weight="900" fill="#000000">${badgeLine2}</text>` : ''}
+    <text x="509" y="70" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="800" fill="#111111">ORDER DISPATCH LABEL</text>
+    <text x="509" y="88" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="600" fill="#111111">DISPATCHED: ${escapeXml(a.dispatchedDate.toUpperCase())}</text>
+    <text x="509" y="100" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="7.8" font-weight="600" fill="#111111">PKG: ${escapeXml(a.pkg.toUpperCase())}</text>
+
+    <!-- Row 2: Ship From / Ship To (y=114..206) -->
+    <line x1="288" y1="114" x2="288" y2="206" stroke="#000000" stroke-width="1.2"/>
+    <line x1="12" y1="206" x2="564" y2="206" stroke="#000000" stroke-width="1.4"/>
+
+    <!-- Ship From -->
+    <text x="22" y="129" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.8" font-weight="800" fill="#000000">SHIP FROM / SENDER</text>
+    <text x="22" y="144" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.6" font-weight="800" fill="#000000">${escapeXml(a.fromName.toUpperCase())}</text>
+    ${fromAddrMarkup}
+    <text x="22" y="${fromTelY}" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="500" fill="#111111">Tel: ${escapeXml(a.fromTel)}</text>
+
+    <!-- Ship To -->
+    <text x="298" y="129" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.8" font-weight="800" fill="#000000">SHIP TO / DELIVERY ADDRESS</text>
+    <text x="298" y="144" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.6" font-weight="800" fill="#000000">${escapeXml(a.toName.toUpperCase())}</text>
+    ${toAddrMarkup}
+    <text x="298" y="${toPhoneY}" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="500" fill="#111111">Phone: ${escapeXml(a.toPhone)}</text>
+    <text x="298" y="${toNoteY}" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#000000">DELIVERY NOTE: <tspan font-weight="500">${escapeXml(a.deliveryNote)}</tspan></text>
+
+    <!-- Row 3: Order Metadata Grid (y=206..266) -->
+    <line x1="288" y1="206" x2="288" y2="266" stroke="#444444" stroke-width="0.9" stroke-dasharray="1.8, 1.8"/>
+    <line x1="12" y1="226" x2="564" y2="226" stroke="#444444" stroke-width="0.9" stroke-dasharray="1.8, 1.8"/>
+    <line x1="12" y1="246" x2="564" y2="246" stroke="#444444" stroke-width="0.9" stroke-dasharray="1.8, 1.8"/>
+    <line x1="12" y1="266" x2="564" y2="266" stroke="#000000" stroke-width="1.4"/>
+
+    <text x="22" y="220" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="800" fill="#000000">ORDER ID: ${escapeXml(a.orderId.toUpperCase())}</text>
+    <text x="298" y="220" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="800" fill="#000000">DISPATCH ID: ${escapeXml(a.dispatchId.toUpperCase())}</text>
+
+    <text x="22" y="240" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="800" fill="#000000">CARRIER: ${escapeXml(a.carrier.toUpperCase())}</text>
+    <text x="298" y="240" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="800" fill="#000000">WEIGHT: ${escapeXml(a.weight.toUpperCase())}</text>
+
+    <text x="22" y="260" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="800" fill="#000000">SERVICE TYPE: ${escapeXml(a.serviceType.toUpperCase())}</text>
+    <text x="298" y="260" font-family="Inter, Arial, Helvetica, sans-serif" font-size="10.2" font-weight="800" fill="#000000">PAYMENT: ${escapeXml(a.payment.toUpperCase())}</text>
+
+    <!-- Row 4: Barcode & Tracking | HUB & ZONE (y=266..344) -->
+    <line x1="454" y1="266" x2="454" y2="344" stroke="#000000" stroke-width="1.3"/>
+    <line x1="454" y1="305" x2="564" y2="305" stroke="#000000" stroke-width="1.2"/>
+    <line x1="12" y1="320" x2="454" y2="320" stroke="#444444" stroke-width="0.9" stroke-dasharray="1.8, 1.8"/>
+    <line x1="12" y1="344" x2="564" y2="344" stroke="#000000" stroke-width="1.4"/>
+
+    ${barcodeSvg}
+    <text x="231" y="316" text-anchor="middle" font-family="Courier New, monospace" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#000000">${escapeXml(a.barcode)}</text>
+    <text x="22" y="337" font-family="Inter, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="800" fill="#000000">TRACKING #: ${escapeXml(a.tracking.toUpperCase())}</text>
+
+    <!-- Hub Box -->
+    <text x="466" y="280" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="800" fill="#111111">HUB:</text>
+    <text x="466" y="298" font-family="Inter, Arial, Helvetica, sans-serif" font-size="${calculateFittedFontSize(a.hub, 16, 88)}" font-weight="900" fill="#000000">${escapeXml(a.hub.toUpperCase())}</text>
+
+    <!-- Zone Box -->
+    <text x="466" y="319" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="800" fill="#111111">ZONE:</text>
+    <text x="466" y="337" font-family="Inter, Arial, Helvetica, sans-serif" font-size="${calculateFittedFontSize(a.zone, 16, 88)}" font-weight="900" fill="#000000">${escapeXml(a.zone.toUpperCase())}</text>
+
+    <!-- Row 5: Footer Strip (y=344..372) -->
+    <text x="288" y="356" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="800" fill="#000000">DISPATCH INSTRUCTIONS: ${escapeXml(a.instructions.toUpperCase())}</text>
+    <text x="288" y="367.5" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="8.4" font-weight="500" fill="#111111">${escapeXml(a.footerNote.toUpperCase())}</text>
+</svg>`;
+        }
+
+        // Build the Master 6in x 4in Vector SVG (routes between Classic & Advance)
+        function buildLabelSvgString() {
+            return state.labelTemplate === 'advance'
+                ? buildAdvanceLabelSvg()
+                : buildClassicLabelSvg();
+        }
+
         // Render Live Preview
         function renderPreview() {
             printableArea.innerHTML = buildLabelSvgString();
@@ -681,8 +1047,10 @@
 
         // Generate short filename: MGS_<OrderNo>_<LotNo>_<DDMMMYY> (e.g., MGS_888_1_13DEC26)
         function getBaseFilename() {
-            const safeOrder = (state.orderNo.trim() || '0').replace(/[^a-zA-Z0-9-_]/g, '_');
-            const safeLot = (state.lotNumber.trim() || '1').replace(/[^a-zA-Z0-9-_]/g, '_');
+            const rawOrder = state.labelTemplate === 'advance' ? state.adv.orderId : state.orderNo;
+            const rawLot = state.labelTemplate === 'advance' ? state.adv.pkg : state.lotNumber;
+            const safeOrder = (rawOrder.trim() || '0').replace(/[^a-zA-Z0-9-]+/g, '_').replace(/^_+|_+$/g, '') || '0';
+            const safeLot = (rawLot.trim() || '1').replace(/[^a-zA-Z0-9-]+/g, '_').replace(/^_+|_+$/g, '') || '1';
             const now = new Date();
             const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
             const day = String(now.getDate()).padStart(2, '0');
@@ -842,6 +1210,68 @@
             logoFileName.textContent = 'Default: ETERNITY® (Click to Upload Custom Logo)';
             resetLogoBtn.classList.add('hidden');
             renderPreview();
+        });
+
+        // Template Switcher (Classic Label default vs Advance Dispatch)
+        const templateClassicBtn = document.getElementById('templateClassicBtn');
+        const templateAdvanceBtn = document.getElementById('templateAdvanceBtn');
+        const classicFormFields = document.getElementById('classicFormFields');
+        const advanceFormFields = document.getElementById('advanceFormFields');
+
+        function setLabelTemplate(template) {
+            state.labelTemplate = template;
+            const isClassic = template === 'classic';
+            templateClassicBtn.className = isClassic
+                ? 'py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition cursor-pointer'
+                : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
+            templateAdvanceBtn.className = !isClassic
+                ? 'py-2 px-3 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition cursor-pointer'
+                : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer';
+            classicFormFields.classList.toggle('hidden', !isClassic);
+            advanceFormFields.classList.toggle('hidden', isClassic);
+            renderPreview();
+        }
+
+        templateClassicBtn.addEventListener('click', () => setLabelTemplate('classic'));
+        templateAdvanceBtn.addEventListener('click', () => setLabelTemplate('advance'));
+
+        // Advance Dispatch Form Bindings
+        const advFieldMap = {
+            advBrandName: 'brandName',
+            advTagline: 'tagline',
+            advBadgeTitle: 'badgeTitle',
+            advDispatchedDate: 'dispatchedDate',
+            advPkg: 'pkg',
+            advQrData: 'qrData',
+            advFromName: 'fromName',
+            advFromAddress: 'fromAddress',
+            advFromTel: 'fromTel',
+            advToName: 'toName',
+            advToAddress: 'toAddress',
+            advToPhone: 'toPhone',
+            advDeliveryNote: 'deliveryNote',
+            advOrderId: 'orderId',
+            advDispatchId: 'dispatchId',
+            advCarrier: 'carrier',
+            advWeight: 'weight',
+            advServiceType: 'serviceType',
+            advPayment: 'payment',
+            advBarcode: 'barcode',
+            advTracking: 'tracking',
+            advHub: 'hub',
+            advZone: 'zone',
+            advInstructions: 'instructions',
+            advFooterNote: 'footerNote'
+        };
+
+        Object.entries(advFieldMap).forEach(([elId, key]) => {
+            const el = document.getElementById(elId);
+            if (el) {
+                el.addEventListener('input', (e) => {
+                    state.adv[key] = e.target.value;
+                    renderPreview();
+                });
+            }
         });
 
         // Initial Check & Render on Load
