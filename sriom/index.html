@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Om Prints — 13×19", 13×48", 20×15" &amp; 20×30" Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+  <!-- Daily Access Key Gate -->
+  <div id="access-gate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <div class="access-card">
+      <div class="minimal-logo" aria-hidden="true" style="width:56px;height:56px;margin-bottom:12px;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="9" height="9" rx="2.5" fill="#00aeef"/>
+          <rect x="13" y="2" width="9" height="9" rx="2.5" fill="#ec008c"/>
+          <rect x="2" y="13" width="9" height="9" rx="2.5" fill="#eab308"/>
+          <rect x="13" y="13" width="9" height="9" rx="2.5" fill="#0f172a"/>
+        </svg>
+      </div>
+      <h2 id="access-title">Access Key Required</h2>
+      <p>Sri Om Prints · 13×19 Digital Studio</p>
+      <form id="access-form" class="access-form" autocomplete="off">
+        <input id="access-key-input" class="input access-input" type="password" inputmode="numeric" maxlength="8" placeholder="Enter Access Key" autofocus />
+        <button type="submit" class="btn btn-primary btn-block">Unlock Studio</button>
+      </form>
+      <div id="access-error" class="access-error" role="alert"></div>
+      <div class="access-note">Daily key resets automatically at midnight</div>
+    </div>
+  </div>
+
+  <!-- Price Sheet Download Access Key Modal -->
+  <div id="price-key-modal" class="access-gate hidden" role="dialog" aria-modal="true" aria-labelledby="price-key-title">
+    <div class="access-card">
+      <h2 id="price-key-title">Price Sheet Access Key</h2>
+      <p>Enter daily access key to download Excel / Google Sheets price list</p>
+      <form id="price-key-form" class="access-form" autocomplete="off">
+        <input id="price-key-input" class="input access-input" type="password" inputmode="numeric" maxlength="8" placeholder="Enter Access Key" />
+        <button type="submit" class="btn btn-primary btn-block">Download Price Sheet</button>
+        <button type="button" id="price-key-cancel" class="btn btn-outline btn-block" style="margin-top:6px;">Cancel</button>
+      </form>
+      <div id="price-key-error" class="access-error" role="alert"></div>
+    </div>
+  </div>
+
+  <div class="cmyk-bar" aria-hidden="true"><div class="c"></div><div class="m"></div><div class="y"></div><div class="k"></div></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" data-view="landing" href="#landing">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="#00aeef"/>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="#ec008c"/>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="#fff200"/>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Sri Om Prints</h1>
+          <span>Unique print solution</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary">
+        <button type="button" class="nav-tab active" data-view="landing">Home</button>
+        <button type="button" class="nav-tab" data-view="sticker">Sticker Label Studio</button>
+        <button type="button" class="nav-tab" data-view="box">Box Studio</button>
+        <button type="button" class="nav-tab" data-view="card">Visiting Card</button>
+        <button type="button" class="nav-tab" data-view="poster">Poster Studio</button>
+        <button type="button" class="nav-tab" data-view="gang">Multi Design</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="segmented" id="global-sheet-toggle" title="Select Sheet Size">
+          <button type="button" class="active" data-sheet="13x19">13×19"</button>
+          <button type="button" data-sheet="13x48">13×48"</button>
+          <button type="button" data-sheet="20x15">20×15"</button>
+          <button type="button" data-sheet="20x30">20×30"</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-lock-app" title="Lock Studio">Lock</button>
+        <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919881800000?text=Hello%20Sri%20Om%20Prints%2C%20I%20would%20like%20a%2013x19%20digital%20printing%20quote." target="_blank" rel="noopener">
+          <span class="btn-text-hide">Contact us</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LANDING ==================== -->
+  <main id="view-landing" class="view active">
+    <section class="minimal-landing">
+      <div class="minimal-brand">
+        <div class="minimal-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="9" height="9" rx="2.5" fill="#00aeef"/>
+            <rect x="13" y="2" width="9" height="9" rx="2.5" fill="#ec008c"/>
+            <rect x="2" y="13" width="9" height="9" rx="2.5" fill="#eab308"/>
+            <rect x="13" y="13" width="9" height="9" rx="2.5" fill="#0f172a"/>
+          </svg>
+        </div>
+        <h2>Sri Om Prints</h2>
+        <p>Unique print solution</p>
+      </div>
+
+      <div class="minimal-launcher" role="navigation" aria-label="Print Studios">
+        <button type="button" class="launcher-tile tile-blue" data-view="sticker">
+          <span class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+          <span class="tile-name">Sticker Label Studio</span>
+        </button>
+        <button type="button" class="launcher-tile tile-magenta" data-view="box">
+          <span class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+          <span class="tile-name">Box Studio</span>
+        </button>
+        <button type="button" class="launcher-tile tile-amber" data-view="card">
+          <span class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+          <span class="tile-name">Visiting Card Studio</span>
+        </button>
+        <button type="button" class="launcher-tile tile-green" data-view="poster">
+          <span class="tile-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><rect x="8" y="14" width="8" height="4" rx="1"/></svg></span>
+          <span class="tile-name">Poster Studio</span>
+        </button>
+      </div>
+
+      <div style="margin-top:20px;display:flex;justify-content:center;">
+        <button type="button" id="btn-dl-price-sheet" class="btn btn-outline btn-sm" style="border-radius:999px;padding:9px 18px;font-weight:700;background:#fff;box-shadow:var(--shadow-sm);">
+          ⬇ Download Price Sheet (Excel / Google Sheets)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== STICKER LABEL STUDIO (13x19) ==================== -->
+  <section id="view-sticker" class="view">
+    <div class="studio-shell">
+      <div class="studio-header">
+        <div class="studio-title-group">
+          <button type="button" class="btn btn-outline btn-sm" data-view="landing">← Back</button>
+          <div>
+            <h2>Sticker Label Studio</h2>
+            <p>Sheet <span class="js-sheet-dim">13" × 19"</span> (<span class="js-press-type">Digital Print</span>) · Print Area <span class="js-print-dim">12.25×18.50"</span> · <span class="js-stk-rate">₹20.00</span>/sheet + 18% GST</p>
+          </div>
+        </div>
+        <div class="job-code-pill">
+          <span class="lbl">Match Code</span>
+          <span id="stk-job-code">D13S-XXXX</span>
+          <button type="button" class="icon-btn" id="stk-copy-code">⧉</button>
+          <button type="button" class="icon-btn" id="stk-regen-code">↻</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" data-open-gang="sticker">+ Multi-Design Sheet</button>
+      </div>
+
+      <div class="studio-grid">
+        <div style="display:grid;gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <h3>1. Upload Label Artwork (PDF / SVG — CMYK)</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="stk-load-sample">Load Sample</button>
+            </div>
+            <div class="card-body">
+              <label class="dropzone" for="stk-file-input">
+                <input id="stk-file-input" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg,application/pdf,image/svg+xml" />
+                <h4>Drop your PDF or SVG file here, or click to browse</h4>
+                <p>Auto-reads dimensions and imposes inside <span class="js-print-dim">12.25×18.50"</span> printable area</p>
+              </label>
+              <div class="file-meta-bar" id="stk-file-meta" style="display:none;">
+                <div class="file-meta-chips">
+                  <span class="chip blue" id="stk-file-type">PDF</span>
+                  <strong id="stk-file-name">file.pdf</strong>
+                  <span class="chip mono" id="stk-file-dim">70 × 50 mm</span>
+                </div>
+                <span class="chip green"><span class="js-sheet-badge">13×19"</span> Print Area Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>2. Live <span class="js-sheet-badge">13×19"</span> Imposition &amp; Dieline</h3>
+              <div class="segmented" id="stk-canvas-tabs">
+                <button type="button" class="active" data-mode="preview">Sheet + Dieline</button>
+                <button type="button" data-mode="print">Print Ready</button>
+                <button type="button" data-mode="dieline">Dieline Only</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="canvas-stage" id="stk-canvas-stage"></div>
+              <div class="metrics-strip">
+                <div class="metric-box"><div class="m-lbl">Auto-Set Ups</div><div class="m-val" id="stk-m-ups">0 UPS</div><div class="m-sub" id="stk-m-mode">—</div></div>
+                <div class="metric-box"><div class="m-lbl">Print Area Used</div><div class="m-val" id="stk-m-util">0%</div><div class="m-sub" id="stk-m-waste">Waste: 0%</div></div>
+                <div class="metric-box"><div class="m-lbl">Sheet Size</div><div class="m-val js-sheet-dim">13" × 19"</div><div class="m-sub"><span class="js-press-type">Digital Print</span> · <span class="js-print-dim">12.25×18.50"</span></div></div>
+                <div class="metric-box"><div class="m-lbl">Rate / Sheet</div><div class="m-val js-stk-rate">₹20.00</div><div class="m-sub js-stk-rate-sub">Glossy + Half/Full Cut (+18% GST)</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card"><div class="card-body">
+            <div class="control-group">
+              <div class="control-label">Order Quantity (<span class="js-sheet-badge">13×19"</span> Sheets)</div>
+              <div class="qty-grid" id="stk-qty-pills">
+                <button type="button" class="pill-btn" data-qty="10">10</button>
+                <button type="button" class="pill-btn active" data-qty="100">100</button>
+                <button type="button" class="pill-btn" data-qty="250">250</button>
+                <button type="button" class="pill-btn" data-qty="500">500</button>
+                <button type="button" class="pill-btn" data-qty="1000">1,000</button>
+                <button type="button" class="pill-btn" data-qty="2000">2,000</button>
+              </div>
+              <div class="input-unit"><input id="stk-qty-input" class="input" type="number" min="1" value="100" /><span>sheets</span></div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Cut Option</div>
+              <div class="option-grid-2" id="stk-cut-pills">
+                <button type="button" class="pill-btn active" data-val="Half Cut">Half Cut</button>
+                <button type="button" class="pill-btn" data-val="Full Cut">Full Cut</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Lamination</div>
+              <div class="option-grid-3" id="stk-lam-pills">
+                <button type="button" class="pill-btn active" data-val="Glossy">Glossy</button>
+                <button type="button" class="pill-btn" data-val="Matte">Matte</button>
+                <button type="button" class="pill-btn" data-val="Velvet">Velvet</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Dieline Shape</div>
+              <div class="option-grid-3" id="stk-shape-pills">
+                <button type="button" class="pill-btn active" data-val="rect">Rectangle</button>
+                <button type="button" class="pill-btn" data-val="rounded">Rounded</button>
+                <button type="button" class="pill-btn" data-val="circle">Circle/Oval</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Label Size &amp; Gap (mm)</div>
+              <div class="field-row-3">
+                <div class="input-unit"><input id="stk-w" class="input" type="number" min="5" max="311" value="70" /><span>W</span></div>
+                <div class="input-unit"><input id="stk-h" class="input" type="number" min="5" max="469" value="50" /><span>H</span></div>
+                <div class="input-unit"><input id="stk-gap" class="input" type="number" min="0" max="15" value="0" /><span>G</span></div>
+              </div>
+            </div>
+            <div style="display:grid;gap:7px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="stk-edge-touch" type="checkbox" checked /> Edge-to-edge touch (0 mm gap)</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="stk-rotate" type="checkbox" checked /> Auto-rotate (0° / 90° + mixed rows)</label>
+            </div>
+          </div></div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>2nd Design (Dx2 Blank Space)</h3>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:700;color:var(--success);cursor:pointer;"><input id="stk-d2-enable" type="checkbox" /> Enable</label>
+            </div>
+            <div class="card-body" id="stk-d2-body" style="display:none;">
+              <div class="field-row" style="margin-bottom:8px;">
+                <div class="input-unit"><input id="stk-d2-w" class="input" type="number" min="5" value="50" /><span>W mm</span></div>
+                <div class="input-unit"><input id="stk-d2-h" class="input" type="number" min="5" value="35" /><span>H mm</span></div>
+              </div>
+              <label class="btn btn-outline btn-sm btn-block" style="cursor:pointer;margin-bottom:8px;">+ Upload Dx2 File<input id="stk-d2-file" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" hidden /></label>
+              <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;" id="stk-d2-file-name">No file uploaded</div>
+              <div id="stk-d2-summary" class="chip green" style="justify-content:center;font-family:var(--font-mono);">0 ups added</div>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-card-head"><h3>Quotation (<span class="js-sheet-badge">13×19"</span>)</h3><span class="chip" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">+18% GST</span></div>
+            <div class="quote-highlight-grid" style="margin-top:0;margin-bottom:12px;">
+              <div class="quote-mini"><span>Total Pcs (TPQ)</span><strong id="stk-q-pcs">0</strong></div>
+              <div class="quote-mini"><span>Per Label</span><strong id="stk-q-per">₹0.00</strong></div>
+            </div>
+            <div class="quote-rows">
+              <div class="quote-row"><span>Without GST Total</span><strong id="stk-q-base">₹0.00</strong></div>
+              <div class="quote-row"><span>GST (18%)</span><strong id="stk-q-gst">₹0.00</strong></div>
+            </div>
+            <div class="quote-divider"></div>
+            <div class="quote-total"><span class="lbl">With GST Total</span><span class="val" id="stk-q-total">₹0.00</span></div>
+            <div class="download-stack">
+              <div class="download-pair"><button type="button" class="btn btn-primary btn-sm" id="stk-dl-print-pdf">⬇ Print PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="stk-dl-print-svg">Print SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-magenta btn-sm" id="stk-dl-die-pdf">⬇ Dieline PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="stk-dl-die-svg">Dieline SVG</button></div>
+              <a class="btn btn-whatsapp btn-sm btn-block" id="stk-wa-quote" href="#" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
+            </div>
+          </div>
+          <div class="filename-preview"><div><strong>Print:</strong> <span id="stk-fn-print">—</span></div><div><strong>Dieline:</strong> <span id="stk-fn-die">—</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOX STUDIO (13x19) ==================== -->
+  <section id="view-box" class="view">
+    <div class="studio-shell">
+      <div class="studio-header">
+        <div class="studio-title-group">
+          <button type="button" class="btn btn-outline btn-sm" data-view="landing">← Back</button>
+          <div><h2>Box Studio</h2><p>Sheet <span class="js-sheet-dim">13" × 19"</span> · Print Area <span class="js-print-dim">12.25×18.50"</span> · 19 Carton &amp; Gift Templates</p></div>
+        </div>
+        <div class="job-code-pill"><span class="lbl">Box Code</span><span id="box-job-code">D13B-XXXX</span><button type="button" class="icon-btn" id="box-copy-code">⧉</button><button type="button" class="icon-btn" id="box-regen-code">↻</button></div>
+        <button type="button" class="btn btn-outline btn-sm" data-open-gang="box">+ Multi-Design Sheet</button>
+      </div>
+
+      <div class="studio-grid">
+        <div style="display:grid;gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <h3>1. Select Box Template (19 Presets)</h3>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <select id="box-art-mode" class="select" style="width:auto;padding:6px 10px;font-size:0.8rem;"><option value="full" selected>Art: Full Box Layout</option><option value="tile">Art: Repeat 4 Side Panels</option></select>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">+ Upload Artwork<input id="box-art-input" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" hidden /></label>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="template-tabs" id="box-cat-tabs">
+                <button type="button" class="cat-tab active" data-cat="All">All (19)</button>
+                <button type="button" class="cat-tab" data-cat="Folding Cartons">Folding Cartons</button>
+                <button type="button" class="cat-tab" data-cat="Tray & Sleeve">Tray &amp; Sleeve</button>
+                <button type="button" class="cat-tab" data-cat="Handle Boxes">Handle Boxes</button>
+                <button type="button" class="cat-tab" data-cat="Gift & Specialty">Gift &amp; Specialty</button>
+              </div>
+              <div class="template-grid" id="box-tpl-grid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>2. Box Studio Canvas (<span class="js-sheet-badge">13×19"</span>)</h3>
+              <div class="segmented" id="box-canvas-tabs">
+                <button type="button" class="active" data-mode="dieline">2D Dieline</button>
+                <button type="button" data-mode="crease">Crease Only</button>
+                <button type="button" data-mode="3d">3D View</button>
+                <button type="button" data-mode="sheet">Sheet Ups</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="canvas-stage" id="box-canvas-stage"></div>
+              <div class="metrics-strip">
+                <div class="metric-box"><div class="m-lbl">Flat Blank</div><div class="m-val" id="box-m-flat">—</div><div class="m-sub">L×W×H unfolded</div></div>
+                <div class="metric-box"><div class="m-lbl">Sheet Ups</div><div class="m-val" id="box-m-ups">0 UPS</div><div class="m-sub">Print: <span class="js-print-dim">12.25×18.50"</span></div></div>
+                <div class="metric-box"><div class="m-lbl">Area Used</div><div class="m-val" id="box-m-util">0%</div><div class="m-sub">Edge-to-edge</div></div>
+                <div class="metric-box"><div class="m-lbl">Board Weight</div><div class="m-val" id="box-m-weight">0 kg</div><div class="m-sub"><span class="js-sheet-badge">13×19"</span> Digital</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card"><div class="card-body">
+            <div class="control-group">
+              <div class="control-label">Sheets (<span class="js-sheet-badge">13×19"</span>)</div>
+              <div class="qty-grid" id="box-qty-pills"><button type="button" class="pill-btn magenta active" data-qty="100">100</button><button type="button" class="pill-btn magenta" data-qty="500">500</button><button type="button" class="pill-btn magenta" data-qty="1000">1,000</button></div>
+              <div class="input-unit"><input id="box-qty-input" class="input" type="number" min="10" value="100" /><span>sheets</span></div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Box Dimensions (mm)</div>
+              <div class="field-row-3"><div class="input-unit"><input id="box-l" class="input" type="number" min="20" value="85" /><span>L</span></div><div class="input-unit"><input id="box-w" class="input" type="number" min="15" value="45" /><span>W</span></div><div class="input-unit"><input id="box-h" class="input" type="number" min="15" value="130" /><span>H</span></div></div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Lamination &amp; GSM</div>
+              <div class="option-grid-3" id="box-lam-pills" style="margin-bottom:8px;"><button type="button" class="pill-btn" data-val="Glossy">Glossy</button><button type="button" class="pill-btn active" data-val="Matte">Matte</button><button type="button" class="pill-btn" data-val="Velvet">Velvet</button></div>
+              <select id="box-gsm" class="select"><option value="250">250 GSM</option><option value="300" selected>300 GSM</option><option value="350">350 GSM</option><option value="400">400 GSM</option></select>
+            </div>
+          </div></div>
+
+          <div class="card">
+            <div class="card-header"><h3>2nd Design (Dx2 Blank Space)</h3><label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:700;color:var(--success);cursor:pointer;"><input id="box-d2-enable" type="checkbox" /> Enable</label></div>
+            <div class="card-body" id="box-d2-body" style="display:none;">
+              <div class="field-row" style="margin-bottom:8px;"><div class="input-unit"><input id="box-d2-w" class="input" type="number" min="10" value="120" /><span>W mm</span></div><div class="input-unit"><input id="box-d2-h" class="input" type="number" min="10" value="90" /><span>H mm</span></div></div>
+              <label class="btn btn-outline btn-sm btn-block" style="cursor:pointer;margin-bottom:8px;">+ Upload Dx2 File<input id="box-d2-file" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" hidden /></label>
+              <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;" id="box-d2-file-name">No file uploaded</div>
+              <div id="box-d2-summary" class="chip green" style="justify-content:center;font-family:var(--font-mono);">0 ups added</div>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-card-head"><h3>Box Quote (<span class="js-sheet-badge">13×19"</span>)</h3><span class="chip" style="background:rgba(236,72,153,0.18);color:#f9a8d4;">+18% GST</span></div>
+            <div class="quote-highlight-grid" style="margin-top:0;margin-bottom:12px;">
+              <div class="quote-mini"><span>Total Boxes</span><strong id="box-q-pcs">0</strong></div>
+              <div class="quote-mini"><span>Per Box</span><strong id="box-q-per">₹0.00</strong></div>
+            </div>
+            <div class="quote-rows"><div class="quote-row"><span>Without GST Total</span><strong id="box-q-sub">₹0</strong></div><div class="quote-row"><span>GST (18%)</span><strong id="box-q-gst">₹0</strong></div></div>
+            <div class="quote-divider"></div>
+            <div class="quote-total"><span class="lbl">With GST Total</span><span class="val" id="box-q-total">₹0</span></div>
+            <div class="download-stack">
+              <div class="download-pair"><button type="button" class="btn btn-primary btn-sm" id="box-dl-sheet-pdf">⬇ Sheet PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="box-dl-sheet-svg">Sheet SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-magenta btn-sm" id="box-dl-die-pdf">⬇ Dieline PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="box-dl-die-svg">Dieline SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-sm" style="background:#0284c7;color:#fff;" id="box-dl-crease-pdf">⬇ Crease PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(56,189,248,0.14);color:#7dd3fc;border-color:rgba(56,189,248,0.4);" id="box-dl-crease-svg">Crease SVG</button></div>
+              <a class="btn btn-whatsapp btn-sm btn-block" id="box-wa-quote" href="#" target="_blank" rel="noopener">Send Box Quote on WhatsApp</a>
+            </div>
+          </div>
+          <div class="filename-preview"><div><strong>Sheet:</strong> <span id="box-fn-sheet">—</span></div><div><strong>Dieline:</strong> <span id="box-fn-die">—</span></div><div><strong>Crease:</strong> <span id="box-fn-crease">—</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISITING CARD STUDIO (13x19) ==================== -->
+  <section id="view-card" class="view">
+    <div class="studio-shell">
+      <div class="studio-header">
+        <div class="studio-title-group">
+          <button type="button" class="btn btn-outline btn-sm" data-view="landing">← Back</button>
+          <div><h2>Visiting Card Studio</h2><p>Sheet <span class="js-sheet-dim">13" × 19"</span> · Print Area <span class="js-print-dim">12.25×18.50"</span> · Foil / Spot UV / Corner Cuts</p></div>
+        </div>
+        <div class="job-code-pill"><span class="lbl">Card Code</span><span id="vc-job-code">D13V-XXXX</span><button type="button" class="icon-btn" id="vc-copy-code">⧉</button><button type="button" class="icon-btn" id="vc-regen-code">↻</button></div>
+        <button type="button" class="btn btn-outline btn-sm" data-open-gang="card">+ Multi-Design (Front/Back Mirror)</button>
+      </div>
+
+      <div class="studio-grid">
+        <div style="display:grid;gap:16px;">
+          <div class="card">
+            <div class="card-header"><h3>1. Upload Front Side Artwork (PDF / SVG)</h3></div>
+            <div class="card-body"><label class="dropzone" for="vc-file-input"><input id="vc-file-input" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" /><h4>Drop FRONT side visiting card PDF or SVG here</h4><p>Imposed inside <span class="js-print-dim">12.25×18.50"</span> print area on <span class="js-sheet-dim">13" × 19"</span> sheet</p></label></div>
+          </div>
+          <div class="card" id="vc-back-card">
+            <div class="card-header"><h3>1b. Upload Back Side Artwork (Both Sides)</h3></div>
+            <div class="card-body"><label class="dropzone" for="vc-back-input" style="padding:18px;"><input id="vc-back-input" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" /><h4>Drop BACK side PDF or SVG here</h4></label></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>1c. Upload Foil / Spot UV Mask (Optional)</h3><button type="button" class="btn btn-outline btn-sm" id="vc-clear-fx">Clear</button></div>
+            <div class="card-body"><label class="dropzone" for="vc-fx-input" style="padding:18px;"><input id="vc-fx-input" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" /><h4>Drop Foil / Spot UV mask PDF or SVG here</h4></label></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>2. <span class="js-sheet-badge">13×19"</span> Card Sheet Preview</h3>
+              <div class="segmented" id="vc-canvas-tabs">
+                <button type="button" class="active" data-mode="preview">Front + Dieline</button>
+                <button type="button" data-mode="back_preview" id="vc-tab-back">Back Sheet</button>
+                <button type="button" data-mode="print">Front Print</button>
+                <button type="button" data-mode="dieline">Dieline Only</button>
+                <button type="button" data-mode="foil_uv">Foil / UV Mask</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="canvas-stage" id="vc-canvas-stage"></div>
+              <div class="metrics-strip">
+                <div class="metric-box"><div class="m-lbl">Sheet Ups</div><div class="m-val" id="vc-m-ups">0 UPS</div><div class="m-sub">Print: <span class="js-print-dim">12.25×18.50"</span></div></div>
+                <div class="metric-box"><div class="m-lbl">Area Used</div><div class="m-val" id="vc-m-util">0%</div><div class="m-sub">Top-left anchor</div></div>
+                <div class="metric-box"><div class="m-lbl">Sheet Size</div><div class="m-val js-sheet-dim">13" × 19"</div><div class="m-sub">Digital Press</div></div>
+                <div class="metric-box"><div class="m-lbl">Per Card</div><div class="m-val" id="vc-m-per">₹0.00</div><div class="m-sub">incl. 18% GST</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card"><div class="card-body">
+            <div class="control-group">
+              <div class="control-label">Card Size</div>
+              <select id="vc-size-preset" class="select"><option value="in_std" selected>India Standard (90×54 mm)</option><option value="us_std">US Standard (89×51 mm)</option><option value="iso">ISO (85×55 mm)</option><option value="square">Square (65×65 mm)</option><option value="slim">Slim (85×40 mm)</option></select>
+              <div class="field-row" style="margin-top:8px;"><div class="input-unit"><input id="vc-w" class="input" type="number" min="25" value="90" /><span>W</span></div><div class="input-unit"><input id="vc-h" class="input" type="number" min="25" value="54" /><span>H</span></div></div>
+            </div>
+            <div class="control-group">
+              <div class="control-label">Sheets (<span class="js-sheet-badge">13×19"</span>)</div>
+              <div class="qty-grid" id="vc-qty-pills"><button type="button" class="pill-btn" data-qty="10">10</button><button type="button" class="pill-btn" data-qty="50">50</button><button type="button" class="pill-btn active" data-qty="100">100</button><button type="button" class="pill-btn" data-qty="250">250</button><button type="button" class="pill-btn" data-qty="500">500</button><button type="button" class="pill-btn" data-qty="1000">1,000</button></div>
+              <div class="input-unit"><input id="vc-qty-input" class="input" type="number" min="1" value="100" /><span>sheets</span></div>
+            </div>
+            <div class="control-group"><div class="control-label">Sides &amp; Stock</div><div class="field-row"><select id="vc-sides" class="select"><option value="1">Single Side</option><option value="2" selected>Both Sides</option></select><select id="vc-stock" class="select"><option value="art300">300 GSM Art</option><option value="art350" selected>350 GSM Matte</option><option value="art400">400 GSM Heavy</option><option value="textured">Textured</option><option value="pearl">Pearl</option><option value="kraft">Kraft</option></select></div></div>
+            <div class="control-group"><div class="control-label">Lamination &amp; Corner</div><div class="field-row"><select id="vc-lam" class="select"><option value="None">None</option><option value="Glossy">Glossy</option><option value="Matte" selected>Matte</option><option value="Velvet">Velvet</option></select><select id="vc-corner" class="select"><option value="square" selected>Square</option><option value="round4">Round 4mm</option><option value="round6">Round 6mm</option><option value="leaf">Leaf</option><option value="chamfer">Chamfer</option></select></div></div>
+            <div class="control-group"><div class="control-label">Spot UV &amp; Foil</div><div class="field-row"><select id="vc-uv" class="select"><option value="None" selected>UV: None</option><option value="Single">UV Single</option><option value="Both">UV Both</option></select><select id="vc-foil" class="select"><option value="None" selected>Foil: None</option><option value="Gold">Gold Foil</option><option value="Silver">Silver Foil</option><option value="Rose Gold">Rose Gold</option></select></div></div>
+            <div style="display:grid;gap:7px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="vc-emboss" type="checkbox" /> Embossing (+₹18/sh + ₹550 die)</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="vc-edge-touch" type="checkbox" checked /> Edge-to-edge touch (0 mm gap)</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="vc-rotate" type="checkbox" checked /> Auto-rotate (0° / 90°)</label>
+            </div>
+          </div></div>
+
+          <div class="quote-card">
+            <div class="quote-card-head"><h3>Card Quote (<span class="js-sheet-badge">13×19"</span>)</h3><span class="chip" style="background:rgba(251,191,36,0.18);color:#fde68a;">+18% GST</span></div>
+            <div class="quote-highlight-grid" style="margin-top:0;margin-bottom:12px;"><div class="quote-mini"><span>Total Cards</span><strong id="vc-q-pcs">0</strong></div><div class="quote-mini"><span>Per Card</span><strong id="vc-q-per">₹0.00</strong></div></div>
+            <div class="quote-rows"><div class="quote-row"><span>Without GST Total</span><strong id="vc-q-base">₹0.00</strong></div><div class="quote-row"><span>GST (18%)</span><strong id="vc-q-gst">₹0.00</strong></div></div>
+            <div class="quote-divider"></div>
+            <div class="quote-total"><span class="lbl">With GST Total</span><span class="val" id="vc-q-total">₹0.00</span></div>
+            <div class="download-stack">
+              <div class="download-pair"><button type="button" class="btn btn-primary btn-sm" id="vc-dl-print-pdf">⬇ Front PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="vc-dl-print-svg">Front SVG</button></div>
+              <div class="download-pair" id="vc-back-dl-row"><button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;" id="vc-dl-back-pdf">⬇ Back PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(45,212,191,0.14);color:#99f6e4;border-color:rgba(45,212,191,0.4);" id="vc-dl-back-svg">Back SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-magenta btn-sm" id="vc-dl-die-pdf">⬇ Dieline PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="vc-dl-die-svg">Dieline SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-sm" style="background:#b45309;color:#fff;" id="vc-dl-fx-pdf">⬇ Foil/UV PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(251,191,36,0.14);color:#fde68a;border-color:rgba(251,191,36,0.4);" id="vc-dl-fx-svg">Foil/UV SVG</button></div>
+              <a class="btn btn-whatsapp btn-sm btn-block" id="vc-wa-quote" href="#" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
+            </div>
+          </div>
+          <div class="filename-preview"><div><strong>Front:</strong> <span id="vc-fn-front">—</span></div><div id="vc-fn-back-row"><strong>Back:</strong> <span id="vc-fn-back">—</span></div><div><strong>Dieline:</strong> <span id="vc-fn-die">—</span></div><div><strong>Foil/UV:</strong> <span id="vc-fn-fx">—</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POSTER STUDIO (13x19) ==================== -->
+  <section id="view-poster" class="view">
+    <div class="studio-shell">
+      <div class="studio-header">
+        <div class="studio-title-group">
+          <button type="button" class="btn btn-outline btn-sm" data-view="landing">← Back</button>
+          <div><h2>Poster Studio</h2><p>Sheet <span class="js-sheet-dim">13" × 19"</span> · Print Area <span class="js-print-dim">12.25×18.50"</span> · Normal Print &amp; Sticker Print</p></div>
+        </div>
+        <div class="job-code-pill"><span class="lbl">Poster Code</span><span id="ps-job-code">D13P-XXXX</span><button type="button" class="icon-btn" id="ps-copy-code">⧉</button><button type="button" class="icon-btn" id="ps-regen-code">↻</button></div>
+        <button type="button" class="btn btn-outline btn-sm" data-open-gang="poster">+ Multi-Design Sheet</button>
+      </div>
+
+      <div class="studio-grid">
+        <div style="display:grid;gap:16px;">
+          <div class="card">
+            <div class="card-header"><h3>1. Upload Poster Artwork (PDF / SVG)</h3></div>
+            <div class="card-body"><label class="dropzone" for="ps-file-input"><input id="ps-file-input" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" /><h4>Drop poster PDF or SVG here</h4><p>Max printable size: <span class="js-print-dim">12.25×18.50"</span> (<span class="js-print-mm">311.15 × 469.90 mm</span>)</p></label></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>2. <span class="js-sheet-badge">13×19"</span> Poster Sheet Preview</h3><div class="segmented" id="ps-canvas-tabs"><button type="button" class="active" data-mode="preview">Sheet + Dieline</button><button type="button" data-mode="print">Print Ready</button><button type="button" data-mode="dieline">Dieline Only</button></div></div>
+            <div class="card-body">
+              <div class="canvas-stage" id="ps-canvas-stage"></div>
+              <div class="metrics-strip">
+                <div class="metric-box"><div class="m-lbl">Sheet Ups</div><div class="m-val" id="ps-m-ups">0 UPS</div><div class="m-sub">Edge-to-edge</div></div>
+                <div class="metric-box"><div class="m-lbl">Area Used</div><div class="m-val" id="ps-m-util">0%</div><div class="m-sub js-print-dim">12.25×18.50"</div></div>
+                <div class="metric-box"><div class="m-lbl">Sheet Size</div><div class="m-val js-sheet-dim">13" × 19"</div><div class="m-sub">Digital Press</div></div>
+                <div class="metric-box"><div class="m-lbl">Per Poster</div><div class="m-val" id="ps-m-per">₹0.00</div><div class="m-sub">incl. 18% GST</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card"><div class="card-body">
+            <div class="control-group"><div class="control-label">Print Type</div><div class="option-grid-2" id="ps-type-pills"><button type="button" class="pill-btn active" data-val="normal">Normal Print</button><button type="button" class="pill-btn magenta" data-val="sticker">Sticker Print</button></div></div>
+            <div class="control-group"><div class="control-label">Poster Size (fits 12.25×18.50")</div><select id="ps-size-preset" class="select"><option value="a4" selected>A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="a6">A6 (105×148 mm)</option><option value="12x18">12" × 18" (305×457 mm)</option><option value="max">Max Print Area (311×469 mm)</option></select><div class="field-row" style="margin-top:8px;"><div class="input-unit"><input id="ps-w" class="input" type="number" min="20" max="311" value="210" /><span>W</span></div><div class="input-unit"><input id="ps-h" class="input" type="number" min="20" max="469" value="297" /><span>H</span></div></div></div>
+            <div class="control-group"><div class="control-label">Sheets (13×19")</div><div class="qty-grid" id="ps-qty-pills"><button type="button" class="pill-btn" data-qty="10">10</button><button type="button" class="pill-btn" data-qty="50">50</button><button type="button" class="pill-btn active" data-qty="100">100</button><button type="button" class="pill-btn" data-qty="250">250</button><button type="button" class="pill-btn" data-qty="500">500</button><button type="button" class="pill-btn" data-qty="1000">1,000</button></div><div class="input-unit"><input id="ps-qty-input" class="input" type="number" min="1" value="100" /><span>sheets</span></div></div>
+            <div class="control-group"><div class="control-label">Stock</div><select id="ps-stock" class="select"></select></div>
+            <div class="control-group" id="ps-cut-group" style="display:none;"><div class="control-label">Sticker Cut</div><div class="option-grid-2" id="ps-cut-pills"><button type="button" class="pill-btn active" data-val="Half Cut">Half Cut</button><button type="button" class="pill-btn" data-val="Full Cut">Full Cut</button></div></div>
+            <div class="control-group"><div class="control-label">Lamination &amp; Shape</div><div class="field-row"><select id="ps-lam" class="select"><option value="None">None</option><option value="Glossy" selected>Glossy</option><option value="Matte">Matte</option><option value="Velvet">Velvet</option></select><select id="ps-shape" class="select"><option value="rect" selected>Rectangle</option><option value="rounded">Rounded</option><option value="circle">Circle</option></select></div></div>
+            <div style="display:grid;gap:7px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="ps-uv" type="checkbox" /> Spot / Gloss UV</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="ps-eyelets" type="checkbox" /> Hanging Eyelets</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="ps-edge-touch" type="checkbox" checked /> Edge-to-edge (0 mm gap)</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="ps-rotate" type="checkbox" checked /> Auto-rotate (0° / 90°)</label>
+            </div>
+          </div></div>
+
+          <div class="card">
+            <div class="card-header"><h3>2nd Design (Dx2 Blank Space)</h3><label style="display:flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:700;color:var(--success);cursor:pointer;"><input id="ps-d2-enable" type="checkbox" /> Enable</label></div>
+            <div class="card-body" id="ps-d2-body" style="display:none;">
+              <div class="field-row" style="margin-bottom:8px;"><div class="input-unit"><input id="ps-d2-w" class="input" type="number" min="15" value="100" /><span>W</span></div><div class="input-unit"><input id="ps-d2-h" class="input" type="number" min="15" value="140" /><span>H</span></div></div>
+              <label class="btn btn-outline btn-sm btn-block" style="cursor:pointer;margin-bottom:8px;">+ Upload Dx2 File<input id="ps-d2-file" type="file" accept=".pdf,.svg,.png,.jpg,.jpeg" hidden /></label>
+              <div id="ps-d2-summary" class="chip green" style="justify-content:center;font-family:var(--font-mono);">0 ups added</div>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-card-head"><h3>Poster Quote (<span class="js-sheet-badge">13×19"</span>)</h3><span class="chip" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">+18% GST</span></div>
+            <div class="quote-highlight-grid" style="margin-top:0;margin-bottom:12px;"><div class="quote-mini"><span>Total Posters</span><strong id="ps-q-pcs">0</strong></div><div class="quote-mini"><span>Per Poster</span><strong id="ps-q-per">₹0.00</strong></div></div>
+            <div class="quote-rows"><div class="quote-row"><span>Without GST Total</span><strong id="ps-q-base">₹0.00</strong></div><div class="quote-row"><span>GST (18%)</span><strong id="ps-q-gst">₹0.00</strong></div></div>
+            <div class="quote-divider"></div>
+            <div class="quote-total"><span class="lbl">With GST Total</span><span class="val" id="ps-q-total">₹0.00</span></div>
+            <div class="download-stack">
+              <div class="download-pair"><button type="button" class="btn btn-primary btn-sm" id="ps-dl-print-pdf">⬇ Print PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="ps-dl-print-svg">Print SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-magenta btn-sm" id="ps-dl-die-pdf">⬇ Dieline PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="ps-dl-die-svg">Dieline SVG</button></div>
+              <a class="btn btn-whatsapp btn-sm btn-block" id="ps-wa-quote" href="#" target="_blank" rel="noopener">Send Quote on WhatsApp</a>
+            </div>
+          </div>
+          <div class="filename-preview"><div><strong>Print:</strong> <span id="ps-fn-print">—</span></div><div><strong>Dieline:</strong> <span id="ps-fn-die">—</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MULTI DESIGN STUDIO (13x19) ==================== -->
+  <section id="view-gang" class="view">
+    <div class="studio-shell">
+      <div class="studio-header">
+        <div class="studio-title-group">
+          <button type="button" class="btn btn-outline btn-sm" data-view="landing">← Back</button>
+          <div><h2>Multi Design Studio</h2><p>Sheet <span class="js-sheet-dim">13" × 19"</span> · Print Area <span class="js-print-dim">12.25×18.50"</span> · Per-Design UPS &amp; Front/Back Mirror</p></div>
+        </div>
+        <div class="job-code-pill"><span class="lbl">Gang Code</span><span id="gang-job-code">D13M-XXXX</span><button type="button" class="icon-btn" id="gang-copy-code">⧉</button><button type="button" class="icon-btn" id="gang-regen-code">↻</button></div>
+      </div>
+
+      <div class="studio-grid">
+        <div style="display:grid;gap:16px;">
+          <div id="gang-duplex-note" class="auto-mode-banner" style="display:none;background:#f0fdfa;border-color:#99f6e4;"><div><strong>Duplex Front / Back Mirror Active</strong><span>Every Back item is automatically mirrored horizontally (<code><span class="js-sheet-width-mm">330.2</span> − (x + w)</code>) for exact Front-to-Back registration.</span></div></div>
+          <div id="gang-warn" class="gang-warn" style="display:none;"></div>
+          <div class="card">
+            <div class="card-header">
+              <h3><span class="js-sheet-badge">13×19"</span> Multi-Design Sheet</h3>
+              <div class="segmented" id="gang-canvas-tabs"><button type="button" class="active" data-mode="preview">Front + Dieline</button><button type="button" data-mode="back_preview" id="gang-tab-back" style="display:none;">Back (Mirrored)</button><button type="button" data-mode="print">Print Ready</button><button type="button" data-mode="dieline">Dieline Only</button></div>
+            </div>
+            <div class="card-body">
+              <div class="canvas-stage" id="gang-canvas-stage"></div>
+              <div class="metrics-strip">
+                <div class="metric-box"><div class="m-lbl">Designs</div><div class="m-val" id="gang-m-designs">2 Designs</div><div class="m-sub js-sheet-dim">13" × 19"</div></div>
+                <div class="metric-box"><div class="m-lbl">Placed UPS</div><div class="m-val" id="gang-m-ups">0/0 UPS</div><div class="m-sub">Zero overlap</div></div>
+                <div class="metric-box"><div class="m-lbl">Area Used</div><div class="m-val" id="gang-m-util">0%</div><div class="m-sub" id="gang-m-waste">Waste: 0%</div></div>
+                <div class="metric-box"><div class="m-lbl">Print Area</div><div class="m-val js-print-dim">12.25×18.50"</div><div class="m-sub">Top-left anchor</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="card"><div class="card-body">
+            <div class="control-group">
+              <div class="control-label">Sheet Size &amp; Print Area</div>
+              <select id="gang-sheet" class="select">
+                <option value="13x19" selected>13" × 19" Digital (Print 12.25×18.50")</option>
+                <option value="13x48">13" × 48" Digital (Print 12.25×47.25")</option>
+                <option value="20x15">20" × 15" Offset (Print 19.25×14.25")</option>
+                <option value="20x30">20" × 30" Offset (Print 19.25×29.25")</option>
+              </select>
+            </div>
+            <div class="control-group"><div class="control-label">Sheets (TSQ) &amp; Gap</div><div class="field-row"><div class="input-unit"><input id="gang-qty" class="input" type="number" min="1" value="100" /><span>sheets</span></div><div class="input-unit"><input id="gang-gap" class="input" type="number" min="0" value="0" /><span>G mm</span></div></div></div>
+            <div style="display:grid;gap:7px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="gang-duplex" type="checkbox" /> Visiting Card Front + Back Mirror</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="gang-edge-touch" type="checkbox" checked /> Edge-to-edge (0 mm gap)</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;cursor:pointer;"><input id="gang-rotate" type="checkbox" checked /> Auto-rotate (0° / 90°)</label>
+            </div>
+          </div></div>
+
+          <div class="card">
+            <div class="card-header"><h3>Designs &amp; UPS</h3><button type="button" class="btn btn-primary btn-sm" id="gang-add-design">+ Add Design</button></div>
+            <div class="card-body"><div class="gang-list" id="gang-design-list"></div></div>
+          </div>
+
+          <div class="quote-card">
+            <div class="quote-card-head"><h3>Export <span class="js-sheet-badge">13×19"</span> Gang</h3><span class="chip" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">Lossless QC</span></div>
+            <div class="download-stack" style="margin-top:0;">
+              <div class="download-pair"><button type="button" class="btn btn-primary btn-sm" id="gang-dl-front-pdf">⬇ Front PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="gang-dl-front-svg">Front SVG</button></div>
+              <div class="download-pair" id="gang-back-dl-row" style="display:none;"><button type="button" class="btn btn-sm" style="background:#0f766e;color:#fff;" id="gang-dl-back-pdf">⬇ Back PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(45,212,191,0.14);color:#99f6e4;border-color:rgba(45,212,191,0.4);" id="gang-dl-back-svg">Back SVG</button></div>
+              <div class="download-pair"><button type="button" class="btn btn-magenta btn-sm" id="gang-dl-die-pdf">⬇ Dieline PDF</button><button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" id="gang-dl-die-svg">Dieline SVG</button></div>
+            </div>
+          </div>
+          <div class="filename-preview"><div><strong>Front:</strong> <span id="gang-fn-front">—</span></div><div id="gang-fn-back-row" style="display:none;"><strong>Back:</strong> <span id="gang-fn-back">—</span></div><div><strong>Dieline:</strong> <span id="gang-fn-die">—</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><strong>Sri Om Prints</strong><span>Sri Om Prints by Myloggo Graphics Studio | All rights reserved 2026 ©</span></div>
+      <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919881800000" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </footer>
+  <div class="corner-credit">Sri Om Prints by Myloggo Graphics Studio | All rights reserved 2026 ©</div>
+  <a class="wa-fab" href="https://wa.me/919881800000" target="_blank" rel="noopener">WhatsApp</a>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/box-templates.js"></script>
+  <script src="js/box-engine.js"></script>
+  <script src="js/digi1319.js"></script>
+</body>
+</html>
