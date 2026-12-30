@@ -77,7 +77,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-3 gap-3 items-end">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Length (L)</label>
             <input id="len" type="number" min="50" step="1" value="300" oninput="calculate()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
@@ -92,13 +92,21 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-3 gap-3 items-end">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Order Quantity (pcs)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity (pcs)</label>
             <input id="qty" type="number" min="1" step="10" value="500" oninput="calculate()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Joint / Flap Allowance (mm)</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Joint Type</label>
+            <select id="jointType" onchange="calculate()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="Glued" selected>Glued</option>
+              <option value="Wired / Pinned">Wired / Pinned</option>
+              <option value="Glued + Pinned">Glued + Pinned</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Joint Flap (mm)</label>
             <input id="flapJoint" type="number" min="25" max="60" value="35" oninput="calculate()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
@@ -474,6 +482,7 @@
       const W = Math.max(50, Math.round(toMm(document.getElementById('wid').value, unit)));
       const H = Math.max(40, Math.round(toMm(document.getElementById('hei').value, unit)));
       const qty = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      const jointType = document.getElementById('jointType').value || 'Glued';
       const flapJoint = Math.max(25, Number(document.getElementById('flapJoint').value) || 35);
 
       const ply = Number(document.getElementById('ply').value) || 3;
@@ -522,7 +531,7 @@
       currentData = {
         customerName: document.getElementById('customerName').value.trim() || 'Customer',
         name: document.getElementById('boxName').value.trim() || 'Unnamed Box',
-        L, W, H, qty, flapJoint, ply, flute: fluteKey, topGsm, fluteGsm, innerGsm, bf, safetyFactor,
+        L, W, H, qty, jointType, flapJoint, ply, flute: fluteKey, topGsm, fluteGsm, innerGsm, bf, safetyFactor,
         paperRate, convRate, wastage, printCost, margin, gstRate,
         sheetL, deckle, combinedGsm, thickness, takeup: fluteInfo.takeup,
         boxWeight: Math.round(boxWeightG), priceExcl, priceIncl, totalOrder, ratePerKg, bs, bctKgf, safeLoad,
@@ -544,7 +553,7 @@
       document.getElementById('specTakeup').textContent = `${fluteInfo.takeup}×`;
 
       draw3DBox(L, W, H, ply, fluteKey, safeLoad);
-      drawFlatDieLine(L, W, H, flapJoint);
+      drawFlatDieLine(L, W, H, flapJoint, jointType);
       drawFluteCrossSection(ply, fluteKey, thickness);
       renderFluteGallery(fluteKey);
     }
@@ -605,19 +614,20 @@
       document.getElementById('badge3dSpec').textContent = `${L} × ${W} × ${H} mm  |  ${ply}-Ply (${fluteKey}-Flute)  |  Safe Load: ${safeLoad.toFixed(1)} kg`;
     }
 
-    function drawFlatDieLine(L, W, H, flapJoint) {
+    function drawFlatDieLine(L, W, H, flapJoint, jointType = 'Glued') {
       const svg = document.getElementById('svgFlat');
       const totalL = 2 * (L + W) + flapJoint;
       const flapH = W / 2;
       const totalH = H + W;
 
-      const pad = 40;
+      const pad = 42;
       const scale = Math.min((640 - pad * 2) / totalL, (300 - pad * 2) / totalH);
       const startX = (640 - totalL * scale) / 2;
       const startY = (300 - totalH * scale) / 2;
+      const jointLabel = jointType.includes('Wired') ? 'Pin' : (jointType.includes('+') ? 'G+P' : 'Glue');
 
       const panels = [
-        { label: `Glue ${flapJoint}`, w: flapJoint, fill: '#f1f5f9' },
+        { label: `${jointLabel} ${flapJoint}`, w: flapJoint, fill: '#f1f5f9' },
         { label: `L ${L}`, w: L, fill: '#e8cfa6' },
         { label: `W ${W}`, w: W, fill: '#dcc094' },
         { label: `L ${L}`, w: L, fill: '#e8cfa6' },
@@ -633,14 +643,21 @@
           html += `<rect x="${x}" y="${startY}" width="${pw}" height="${fh}" fill="#f3dfc1" stroke="#78532e" stroke-dasharray="3,2" stroke-width="1" />`;
           html += `<rect x="${x}" y="${startY + fh + bh}" width="${pw}" height="${fh}" fill="#f3dfc1" stroke="#78532e" stroke-dasharray="3,2" stroke-width="1" />`;
         }
-        if (pw > 38) {
+        if (pw > 30) {
           html += `<text x="${x + pw / 2}" y="${startY + fh + bh / 2 + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#451a03">${p.label}</text>`;
         }
         x += pw;
       });
 
+      const endX = startX + totalL * scale;
+      const endY = startY + totalH * scale;
+      html += `<line x1="${startX}" y1="${endY + 14}" x2="${endX}" y2="${endY + 14}" stroke="#1e293b" stroke-width="1.2" />`;
+      html += `<text x="${(startX + endX) / 2}" y="${endY + 26}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Cutting Length: ${totalL} mm (${jointType})</text>`;
+      html += `<line x1="${startX - 12}" y1="${startY}" x2="${startX - 12}" y2="${endY}" stroke="#1e293b" stroke-width="1.2" />`;
+      html += `<text x="${startX - 18}" y="${(startY + endY) / 2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" transform="rotate(-90 ${startX - 18} ${(startY + endY) / 2})">Deckle: ${totalH} mm</text>`;
+
       svg.innerHTML = html;
-      document.getElementById('badgeFlatSpec').textContent = `Total Unfolded Sheet: ${totalL} mm (Length) × ${totalH} mm (Deckle)`;
+      document.getElementById('badgeFlatSpec').textContent = `Total Unfolded Sheet: ${totalL} mm (Length) × ${totalH} mm (Deckle)  |  Joint: ${jointType} (${flapJoint} mm)`;
     }
 
     function buildFluteWavePath(x0, x1, yTop, yBot, count) {
@@ -743,6 +760,7 @@
       document.getElementById('wid').value = box.W;
       document.getElementById('hei').value = box.H;
       document.getElementById('qty').value = box.qty;
+      document.getElementById('jointType').value = box.jointType || 'Glued';
       document.getElementById('flapJoint').value = box.flapJoint;
       setInputs(box.ply, box.flute, box.topGsm, box.fluteGsm, box.innerGsm, box.bf, box.paperRate, box.convRate, box.wastage, box.printCost, box.margin);
       document.getElementById('gstRate').value = box.gstRate;
@@ -867,6 +885,7 @@
           ['Box Name / SKU', r.name],
           ['Inner Dimensions (L × W × H)', `${r.L} × ${r.W} × ${r.H} mm`],
           ['Sheet Size (L × Deckle)', `${r.sheetL} × ${r.deckle} mm`],
+          ['Joint Type & Flap', `${r.jointType || 'Glued'} (${r.flapJoint} mm)`],
           ['Material & Flute', `${r.ply}-Ply (${r.flute}-Flute, ${r.thickness.toFixed(1)} mm) | ${r.bf} BF`],
           ['Paper GSM (Top / Flute / Inner)', `${r.topGsm} / ${r.fluteGsm} / ${r.innerGsm} GSM (Combined: ${Math.round(r.combinedGsm)} GSM)`],
           ['Approx. Box Weight', `${r.boxWeight} grams`],
