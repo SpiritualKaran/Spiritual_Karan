@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sriom Print & Packaging — Design - Print - Deliver</title>
+  <!-- Tailwind CSS (vendored locally — works offline) -->
+  <script src="lib/tailwind.js"></script>
+  <!-- jsPDF & AutoTable (vendored locally) -->
+  <script src="lib/jspdf.umd.min.js"></script>
+  <script src="lib/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root{
+      --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+      --blue:#2563eb; --amber:#f59e0b; --emerald:#059669;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 480px at 12% -10%, rgba(37,99,235,.10), transparent 60%),
+        radial-gradient(900px 420px at 102% 2%, rgba(245,158,11,.14), transparent 55%),
+        #eef1f6;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Header ===== */
+    .app-header { background: linear-gradient(135deg,#0b1220 0%,#131f36 55%,#0f172a 100%); box-shadow: 0 12px 34px -22px rgba(2,6,23,.95); }
+    .app-header::after { content:""; display:block; height:3px; background: linear-gradient(90deg,#f59e0b 0%,#fbbf24 22%,#2563eb 62%,#059669 100%); }
+    .logo-mark {
+      width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+      font-weight:900; font-size:17px; letter-spacing:-.5px; color:#1c1917;
+      background: linear-gradient(140deg,#fcd34d,#f59e0b 55%,#d97706);
+      box-shadow: 0 8px 20px -8px rgba(245,158,11,.75), inset 0 1px 0 rgba(255,255,255,.65);
+    }
+    .brand-name { font-size:17px; font-weight:800; color:#fff; letter-spacing:-.2px; line-height:1.15; }
+    .brand-tag { font-size:10px; font-weight:700; color:#94a3b8; letter-spacing:.18em; text-transform:uppercase; margin-top:2px; }
+    .preset-btn {
+      font-size:12px; font-weight:700; padding:8px 14px; border-radius:999px; color:#cbd5e1;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); transition:.18s ease;
+    }
+    .preset-btn:hover { transform:translateY(-1px); color:#fff; }
+    .preset-btn.pe:hover { background:rgba(148,163,184,.28); border-color:#94a3b8; }
+    .preset-btn.pc:hover { background:rgba(37,99,235,.35); border-color:#60a5fa; }
+    .preset-btn.ph:hover { background:rgba(245,158,11,.32); border-color:#fbbf24; }
+    .preset-btn.px:hover { background:rgba(5,150,105,.32); border-color:#34d399; }
+
+    /* ===== Cards ===== */
+    .card { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 2px rgba(15,23,42,.05), 0 20px 44px -30px rgba(15,23,42,.55); }
+    .card-title { font-size:15px; font-weight:800; letter-spacing:-.2px; color:#0f172a; }
+    .eyebrow { font-size:9.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#94a3b8; }
+    .step {
+      width:26px; height:26px; border-radius:9px; flex:none; display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:900; color:#fff; background:linear-gradient(140deg,#0f172a,#334155);
+      box-shadow:0 6px 14px -8px rgba(15,23,42,.9);
+    }
+    .step.s2 { background:linear-gradient(140deg,#2563eb,#1d4ed8); }
+    .step.s3 { background:linear-gradient(140deg,#f59e0b,#d97706); }
+
+    /* ===== Form controls ===== */
+    .label { display:flex; align-items:center; gap:5px; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#475569; margin-bottom:6px; }
+    .input {
+      width:100%; background:#f8fafc; border:1px solid #e2e8f0; border-radius:11px; padding:10px 12px;
+      font-size:13.5px; font-weight:600; color:#0f172a; transition:border-color .15s, box-shadow .15s, background .15s;
+    }
+    .input:hover { border-color:#cbd5e1; background:#fff; }
+    .input:focus { outline:none; border-color:#2563eb; background:#fff; box-shadow:0 0 0 3.5px rgba(37,99,235,.15); }
+    select.input {
+      appearance:none; -webkit-appearance:none; padding-right:32px;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat:no-repeat; background-position:right 11px center;
+    }
+    .input[type=number]::-webkit-outer-spin-button, .input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+    .input[type=number] { appearance:textfield; -moz-appearance:textfield; }
+
+    /* ===== Tooltip ===== */
+    .tooltip { position: relative; display: inline-flex; align-items: center; cursor: help; }
+    .tooltip .tip-text {
+      visibility: hidden; opacity: 0; width: 220px; background: #0f172a; color: #f8fafc;
+      text-align: left; border-radius: 8px; padding: 8px 10px; font-size: 11px; line-height: 1.4;
+      position: absolute; z-index: 50; bottom: 130%; left: 50%; transform: translateX(-50%);
+      transition: opacity 0.15s ease; pointer-events: none; font-weight: 400;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .tooltip:hover .tip-text { visibility: visible; opacity: 1; }
+
+    /* ===== View tabs (segmented control) ===== */
+    .view-tabs { display:flex; gap:4px; background:#f1f5f9; padding:5px; border-radius:13px; border:1px solid #e2e8f0; }
+    .tab-active { background:#0f172a; color:#fff !important; box-shadow:0 8px 16px -10px rgba(15,23,42,.95); }
+    .tab-inactive { background:transparent; color:#475569 !important; }
+    .tab-inactive:hover { background:#fff; color:#0f172a !important; }
+
+    /* ===== KPI cards ===== */
+    .kpi {
+      position:relative; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:16px;
+      padding:15px 16px 15px 18px; box-shadow:0 1px 2px rgba(15,23,42,.05), 0 18px 36px -28px rgba(15,23,42,.6);
+    }
+    .kpi::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent,#cbd5e1); }
+    .kpi-label { font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#94a3b8; }
+    .kpi-value { font-size:24px; font-weight:900; letter-spacing:-.6px; color:#0f172a; margin-top:5px; line-height:1.1; }
+    .kpi-sub { font-size:11.5px; font-weight:600; color:#64748b; margin-top:3px; }
+    .kpi-hero { background:linear-gradient(155deg,#111c31 0%,#0f172a 55%,#0b1220 100%); border-color:#1e293b; }
+    .kpi-hero .kpi-value { color:#fbbf24; font-size:29px; text-shadow:0 2px 18px rgba(251,191,36,.4); }
+    .kpi-hero .kpi-sub { color:#cbd5e1; }
+    .acc-blue { --accent:#2563eb; } .acc-emerald { --accent:#059669; } .acc-amber { --accent:#f59e0b; }
+    .v-blue { color:#2563eb; } .v-emerald { color:#059669; } .v-amber { color:#d97706; }
+
+    /* ===== Panels, buttons, spec tiles ===== */
+    .panel { background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%); border:1px solid #e2e8f0; border-radius:15px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:13.5px; font-weight:800;
+      border-radius:13px; padding:13px 18px; transition:transform .18s ease, box-shadow .18s ease; letter-spacing:.01em;
+    }
+    .btn:hover { transform:translateY(-1px); }
+    .btn:active { transform:translateY(0); }
+    .btn-primary { background:linear-gradient(135deg,#3b82f6,#1d4ed8); color:#fff; box-shadow:0 12px 24px -14px rgba(37,99,235,1); }
+    .btn-primary:hover { box-shadow:0 16px 28px -14px rgba(37,99,235,1); }
+    .btn-dark { background:linear-gradient(135deg,#1e293b,#0f172a); color:#fff; box-shadow:0 12px 24px -14px rgba(15,23,42,1); }
+    .btn-dark:hover { box-shadow:0 16px 28px -14px rgba(15,23,42,1); }
+    .btn-emerald { background:linear-gradient(135deg,#10b981,#047857); color:#fff; box-shadow:0 10px 22px -14px rgba(5,150,105,1); }
+    .spec { background:#f8fafc; border:1px solid #eef2f7; border-radius:13px; padding:12px 14px; transition:.18s ease; }
+    .spec:hover { background:#fff; border-color:#cbd5e1; transform:translateY(-2px); box-shadow:0 12px 24px -20px rgba(15,23,42,.8); }
+    .spec-label { font-size:9.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#94a3b8; }
+    .spec-value { font-size:14.5px; font-weight:800; color:#0f172a; margin-top:4px; letter-spacing:-.2px; }
+
+    /* ===== Saved boxes table ===== */
+    .tbl { width:100%; border-collapse:separate; border-spacing:0; font-size:12.5px; }
+    .tbl thead th { background:linear-gradient(135deg,#0f172a,#1e293b); color:#cbd5e1; font-size:9.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:11px 12px; text-align:left; white-space:nowrap; }
+    .tbl thead th:first-child { border-radius:11px 0 0 11px; }
+    .tbl thead th:last-child { border-radius:0 11px 11px 0; text-align:right; }
+    .tbl tbody td { padding:11px 12px; border-bottom:1px solid #f1f5f9; }
+    .tbl tbody tr:hover td { background:#f8fafc; }
+    .tbl tbody tr:last-child td { border-bottom:none; }
+
+    .flute-btn-active { border-color:#2563eb !important; background:#eff6ff !important; box-shadow:0 0 0 3px rgba(37,99,235,.18); }
+
+    /* ===== Footer ===== */
+    .app-footer { background:linear-gradient(135deg,#0b1220,#0f172a); border-top:1px solid #1e293b; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700"></div>
+
+  <!-- Header -->
+  <header class="app-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="logo-mark">SP</div>
+        <div>
+          <h1 class="brand-name">Sriom Print &amp; Packaging</h1>
+          <p class="brand-tag">Design · Print · Deliver</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="hidden lg:inline text-[10px] font-extrabold tracking-[0.16em] uppercase text-slate-400 mr-1">Quick Presets</span>
+        <button onclick="applyPreset('economy')" class="preset-btn pe">Economy 3-Ply</button>
+        <button onclick="applyPreset('ecomm')" class="preset-btn pc">Standard E-Comm</button>
+        <button onclick="applyPreset('heavy')" class="preset-btn ph">Heavy Duty 5-Ply</button>
+        <button onclick="applyPreset('export')" class="preset-btn px">Export Grade</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT COLUMN: Inputs -->
+    <section class="lg:col-span-5 space-y-5">
+
+      <!-- Box Identity & Dimensions -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="step">1</span>
+            <div>
+              <div class="eyebrow">Specification</div>
+              <h2 class="card-title">Box Details &amp; Dimensions</h2>
+            </div>
+          </div>
+          <select id="unit" onchange="calculate()" class="input" style="width:auto; font-size:12px; padding:8px 30px 8px 11px;">
+            <option value="mm">Millimeters (mm)</option>
+            <option value="in">Inches (in)</option>
+            <option value="cm">Centimeters (cm)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="label">Customer Name <span class="text-slate-400 font-semibold normal-case tracking-normal">(PDF filename)</span></label>
+            <input id="customerName" type="text" placeholder="e.g. ABC Retail Pvt Ltd" value="ABC Retail Pvt Ltd" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Box Name / SKU</label>
+            <input id="boxName" type="text" value="Custom 5-Ply Shipper" oninput="calculate()" class="input" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="label">Length (L)</label>
+            <input id="len" type="number" min="50" step="1" value="660" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Width (W)</label>
+            <input id="wid" type="number" min="50" step="1" value="455" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Height (H)</label>
+            <input id="hei" type="number" min="40" step="1" value="315" oninput="calculate()" class="input" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 items-end">
+          <div>
+            <label class="label">Quantity (pcs)</label>
+            <input id="qty" type="number" min="1" step="10" value="1000" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Joint Type</label>
+            <select id="jointType" onchange="calculate()" class="input">
+              <option value="Glued">Glued</option>
+              <option value="Wired / Pinned" selected>Wired / Pinned</option>
+              <option value="Glued + Pinned">Glued + Pinned</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Joint Flap (mm)</label>
+            <input id="flapJoint" type="number" min="25" max="60" value="35" oninput="calculate()" class="input" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Material & Flute -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="step s2">2</span>
+          <div>
+            <div class="eyebrow">Construction</div>
+            <h2 class="card-title">Material, Ply &amp; Flute Selection</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="label">
+              Ply Count
+              <span class="tooltip text-blue-600 font-bold">(?)<span class="tip-text">3-Ply = 1 wavy layer (single wall). 5-Ply = 2 wavy layers (double wall) for heavy/export loads. 7-Ply = 3 wavy layers (triple wall) for machinery.</span></span>
+            </label>
+            <select id="ply" onchange="onPlyChange()" class="input">
+              <option value="3">3-Ply (Single Wall)</option>
+              <option value="5" selected>5-Ply (Double Wall)</option>
+              <option value="7">7-Ply (Triple Wall)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">
+              Flute Type
+              <span class="tooltip text-blue-600 font-bold">(?)<span class="tip-text">The wavy middle layer. Taller flutes (A, C) stack and cushion better. Shorter flutes (B, E, F) print sharper and fold crisply.</span></span>
+            </label>
+            <select id="flute" onchange="calculate()" class="input">
+              <option value="A">A-Flute (~5.0 mm — Best Cushioning)</option>
+              <option value="C">C-Flute (~4.0 mm — Standard Shipper)</option>
+              <option value="B">B-Flute (~3.0 mm — Flat Crush &amp; Print)</option>
+              <option value="E">E-Flute (~1.6 mm — Retail/Mailer)</option>
+              <option value="F">F-Flute (~1.0 mm — Micro-Flute)</option>
+              <option value="BC" selected>BC-Flute (~6.8 mm — 5-Ply Std)</option>
+              <option value="EB">EB-Flute (~4.2 mm — 5-Ply Print)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="label">
+              Top GSM
+              <span class="tooltip text-blue-600 font-bold">(?)<span class="tip-text">Grams per Square Meter of the outer visible paper layer. Higher GSM = thicker, stronger paper.</span></span>
+            </label>
+            <input id="topGsm" type="number" min="80" max="400" value="150" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">
+              Fluting GSM
+              <span class="tooltip text-blue-600 font-bold">(?)<span class="tip-text">Paper weight of the wavy middle layer(s). Common Indian standards: 120, 140, 150, 180 GSM.</span></span>
+            </label>
+            <input id="fluteGsm" type="number" min="80" max="300" value="120" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Inner GSM</label>
+            <input id="innerGsm" type="number" min="80" max="400" value="120" oninput="calculate()" class="input" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="label">
+              Burst Factor (BF)
+              <span class="tooltip text-blue-600 font-bold">(?)<span class="tip-text">Paper strength rating. 14–16 BF = Economy, 18–20 BF = Standard E-Comm, 22–28 BF = Heavy/Export Virgin Kraft.</span></span>
+            </label>
+            <select id="bf" onchange="calculate()" class="input">
+              <option value="14">14 BF (Economy Recycled)</option>
+              <option value="16">16 BF (Light Duty)</option>
+              <option value="18" selected>18 BF (Standard Kraft)</option>
+              <option value="20">20 BF (Good Strength)</option>
+              <option value="22">22 BF (Heavy Duty)</option>
+              <option value="25">25 BF (Virgin Kraft)</option>
+              <option value="28">28 BF (Export Grade)</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Safety Factor (Stacking)</label>
+            <select id="safetyFactor" onchange="calculate()" class="input">
+              <option value="3">3× (Dry Short-Term Storage)</option>
+              <option value="4" selected>4× (Standard Shipping)</option>
+              <option value="5">5× (Humid / Long Storage)</option>
+              <option value="6">6× (Sea Export / High Stack)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Costing Inputs -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="step s3">3</span>
+          <div>
+            <div class="eyebrow">Commercials</div>
+            <h2 class="card-title">Costing, Conversion &amp; Taxes (INR)</h2>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="label">Paper Rate (₹ / kg)</label>
+            <input id="paperRate" type="number" min="1" step="0.5" value="44" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Conversion Cost (₹ / kg)</label>
+            <input id="convRate" type="number" min="0" step="0.5" value="14" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Wastage (%)</label>
+            <input id="wastage" type="number" min="0" max="30" step="0.5" value="3" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Printing (₹ / box)</label>
+            <input id="printCost" type="number" min="0" step="0.05" value="1.25" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">Profit Margin (%)</label>
+            <input id="margin" type="number" min="0" max="100" step="1" value="10" oninput="calculate()" class="input" />
+          </div>
+          <div>
+            <label class="label">GST % (HSN 4819 10)</label>
+            <select id="gstRate" onchange="calculate()" class="input">
+              <option value="5">5% (Standard Corrugated)</option>
+              <option value="12">12% (Legacy / Other)</option>
+              <option value="18">18% (Printed / Misc)</option>
+              <option value="0" selected>0% (Exempt / Export)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Visual Preview + KPIs + Actions -->
+    <section class="lg:col-span-7 space-y-5">
+
+      <!-- Live KPI Banner -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="kpi kpi-hero">
+          <div class="kpi-label">Price / Box (Incl. GST)</div>
+          <div id="kpiPriceIncl" class="kpi-value">₹0.00</div>
+          <div id="kpiPriceExcl" class="kpi-sub">Excl. GST: ₹0.00</div>
+        </div>
+        <div class="kpi acc-blue">
+          <div class="kpi-label">Total Order Value</div>
+          <div id="kpiTotal" class="kpi-value v-blue">₹0</div>
+          <div id="kpiPerKg" class="kpi-sub">₹0 / kg</div>
+        </div>
+        <div class="kpi acc-emerald">
+          <div class="kpi-label">Safe Load Capacity</div>
+          <div id="kpiSafeLoad" class="kpi-value v-emerald">0 kg</div>
+          <div id="kpiBct" class="kpi-sub">BCT: 0 kgf</div>
+        </div>
+        <div class="kpi acc-amber">
+          <div class="kpi-label">Bursting Strength</div>
+          <div id="kpiBs" class="kpi-value v-amber">0 kg/cm²</div>
+          <div id="kpiBoxWeight" class="kpi-sub">Wt: 0 g / box</div>
+        </div>
+      </div>
+
+      <!-- Interactive Preview Card (3D + Die-Line + Flute Types) -->
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <div class="eyebrow mb-1">Live Preview</div>
+            <h2 class="card-title">Visual Verification Studio</h2>
+            <p class="text-xs text-slate-500 mt-1">All 3 views are automatically embedded inside your 1-page PDF quotation.</p>
+          </div>
+          <div class="view-tabs">
+            <button id="tab3d" onclick="switchView('3d')" class="px-3.5 py-2 text-xs font-semibold rounded-lg transition tab-active">3D Box View</button>
+            <button id="tabFlat" onclick="switchView('flat')" class="px-3.5 py-2 text-xs font-semibold rounded-lg transition tab-inactive">Flat Die-Line</button>
+            <button id="tabFlute" onclick="switchView('flute')" class="px-3.5 py-2 text-xs font-semibold rounded-lg transition tab-inactive">Flute Preview</button>
+          </div>
+        </div>
+
+        <!-- 3D View -->
+        <div id="view3d" class="panel p-3 flex flex-col items-center justify-center min-h-[300px]">
+          <svg id="svg3d" class="w-full h-[290px]" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="w-full flex flex-wrap justify-between items-center text-xs text-slate-600 mt-2 px-2">
+            <span id="badge3dSpec" class="font-semibold text-slate-800"></span>
+            <span class="text-slate-500">Auto-fitted isometric projection — full box always visible</span>
+          </div>
+        </div>
+
+        <!-- Flat Die-Line View -->
+        <div id="viewFlat" class="hidden panel p-3 flex flex-col items-center justify-center min-h-[300px]">
+          <svg id="svgFlat" class="w-full h-[290px]" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="badgeFlatSpec" class="text-xs font-semibold text-slate-700 mt-2"></div>
+        </div>
+
+        <!-- Visual Flute Preview View -->
+        <div id="viewFlute" class="hidden panel p-4 space-y-4 min-h-[300px]">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-slate-800 uppercase tracking-wide">Active Board Cross-Section (To Scale Visual)</span>
+              <span id="fluteCrossBadge" class="text-xs font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full"></span>
+            </div>
+            <svg id="svgFluteCross" class="w-full h-[140px] bg-white border border-slate-200 rounded-lg" viewBox="0 0 600 140"></svg>
+            <p id="fluteDescText" class="text-xs text-slate-600 mt-2"></p>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-2">Click any flute below to visually compare &amp; apply:</div>
+            <div id="fluteGallery" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Breakdown & Actions -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="eyebrow mb-1">Output</div>
+            <h2 class="card-title">Engineering &amp; Sheet Specifications</h2>
+          </div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">Auto</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="spec">
+            <div class="spec-label">Sheet Size (L × Deckle)</div>
+            <div id="specSheet" class="spec-value">-</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">Combined GSM</div>
+            <div id="specGsm" class="spec-value">-</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">Board Thickness</div>
+            <div id="specThick" class="spec-value">-</div>
+          </div>
+          <div class="spec">
+            <div class="spec-label">Flute Take-Up</div>
+            <div id="specTakeup" class="spec-value">-</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button onclick="saveCurrentBox()" class="btn btn-primary flex-1 min-w-[170px]">
+            Save Box to Library
+          </button>
+          <button onclick="downloadQuotationPDF()" class="btn btn-dark flex-1 min-w-[190px]">
+            Download 1-Page PDF Quote
+          </button>
+        </div>
+      </div>
+
+      <!-- Saved Boxes & Side-by-Side Comparison -->
+      <div class="card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="eyebrow mb-1">Library</div>
+            <h2 class="card-title">Saved Boxes &amp; Side-by-Side Compare</h2>
+            <p class="text-xs text-slate-500 mt-1">Save multiple options and download a clean landscape comparison PDF.</p>
+          </div>
+          <button onclick="downloadComparePDF()" class="btn btn-emerald" style="font-size:12.5px; padding:10px 16px;">
+            Download Compare PDF
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="tbl min-w-[560px]">
+            <thead>
+              <tr>
+                <th>Box Name</th>
+                <th>Size (mm)</th>
+                <th>Material</th>
+                <th>Safe Load</th>
+                <th>₹/Box (GST)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="savedTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="app-footer mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs gap-2">
+      <span class="text-slate-400"><strong class="text-white">Sriom Print &amp; Packaging</strong> — Design · Print · Deliver (₹ INR • HSN 4819 10)</span>
+      <span class="text-slate-500">Engineering estimates (McKee BCT, BS &amp; Sheet size) are indicative; verify with physical lab testing before bulk runs.</span>
+    </div>
+  </footer>
+
+  <script>
+    const FLUTES = {
+      A:  { name: 'A-Flute',  plyRec: 3, thickness: 5.0, fpm: '105–115/m', takeup: 1.54, waves: 5,  desc: 'Tallest single-wall flute (~5.0 mm). Highest cushioning and top-to-bottom stacking strength, softer print surface.' },
+      C:  { name: 'C-Flute',  plyRec: 3, thickness: 4.0, fpm: '125–140/m', takeup: 1.43, waves: 7,  desc: 'Standard all-purpose shipping flute (~4.0 mm). Balances good stacking strength with acceptable flexo printing.' },
+      B:  { name: 'B-Flute',  plyRec: 3, thickness: 3.0, fpm: '150–160/m', takeup: 1.32, waves: 10, desc: 'Firm, crush-resistant flute (~3.0 mm) with flatter surface for crisp folding and sharper printing.' },
+      E:  { name: 'E-Flute',  plyRec: 3, thickness: 1.6, fpm: '290–310/m', takeup: 1.27, waves: 18, desc: 'Fine retail flute (~1.6 mm). Smooth surface for high-quality printing and crisp folds (mailers, cosmetics).' },
+      F:  { name: 'F-Flute',  plyRec: 3, thickness: 1.0, fpm: '400–420/m', takeup: 1.25, waves: 26, desc: 'Micro-flute (~1.0 mm) with near-paperboard feel and extra rigidity for small retail cartons.' },
+      BC: { name: 'BC-Flute', plyRec: 5, thickness: 6.8, fpm: 'B + C',     takeup: 1.38, waves: 9,  desc: 'Standard Indian 5-ply double wall (~6.5–7 mm). Pairs B-flute crush resistance with C-flute stacking strength.' },
+      EB: { name: 'EB-Flute', plyRec: 5, thickness: 4.2, fpm: 'E + B',     takeup: 1.30, waves: 14, desc: 'Print-grade 5-ply double wall (~4 mm). E-flute outer face for print clarity + B-flute inner strength.' }
+    };
+
+    let currentData = null;
+    const STORAGE_KEY = 'sriom_pp_saved_v1';
+
+    const DEFAULT_SAMPLES = [
+      {
+        id: 'sample-1', customerName: 'ABC Retail Pvt Ltd', name: 'Sample E-Comm 3-Ply', L: 300, W: 200, H: 150, qty: 500, flapJoint: 35,
+        ply: 3, flute: 'C', topGsm: 150, fluteGsm: 120, innerGsm: 120, bf: 18, safetyFactor: 4,
+        paperRate: 44, convRate: 14, wastage: 6, printCost: 1.5, margin: 15, gstRate: 5,
+        safeLoad: 18.4, priceIncl: 29.85, boxWeight: 260, sheetL: 1035, deckle: 350, bs: 7.0
+      },
+      {
+        id: 'sample-2', customerName: 'Global Exports India', name: 'Sample Export 5-Ply BC', L: 450, W: 350, H: 300, qty: 250, flapJoint: 40,
+        ply: 5, flute: 'BC', topGsm: 180, fluteGsm: 150, innerGsm: 150, bf: 24, safetyFactor: 5,
+        paperRate: 48, convRate: 16, wastage: 7, printCost: 2.0, margin: 18, gstRate: 5,
+        safeLoad: 42.1, priceIncl: 98.40, boxWeight: 910, sheetL: 1640, deckle: 650, bs: 16.5
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function getSavedBoxes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLES));
+          return [...DEFAULT_SAMPLES];
+        }
+        return JSON.parse(raw);
+      } catch {
+        return [...DEFAULT_SAMPLES];
+      }
+    }
+
+    function setSavedBoxes(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function toMm(val, unit) {
+      const n = Math.max(0, Number(val) || 0);
+      if (unit === 'in') return n * 25.4;
+      if (unit === 'cm') return n * 10;
+      return n;
+    }
+
+    function applyPreset(type) {
+      document.getElementById('unit').value = 'mm';
+      if (type === 'economy') {
+        document.getElementById('boxName').value = 'Economy 3-Ply Carton';
+        setInputs(3, 'B', 120, 100, 100, 14, 42, 12, 5, 0.5, 12);
+      } else if (type === 'ecomm') {
+        document.getElementById('boxName').value = 'Standard E-Comm Box';
+        setInputs(3, 'C', 150, 120, 120, 18, 44, 14, 6, 1.5, 15);
+      } else if (type === 'heavy') {
+        document.getElementById('boxName').value = 'Heavy Duty 5-Ply BC';
+        setInputs(5, 'BC', 180, 140, 150, 22, 46, 15, 7, 1.5, 16);
+      } else if (type === 'export') {
+        document.getElementById('boxName').value = 'Export Grade 5-Ply';
+        setInputs(5, 'BC', 200, 150, 180, 28, 52, 17, 7, 2.5, 18);
+      }
+      calculate();
+    }
+
+    function setInputs(ply, flute, top, flt, inn, bf, pRate, cRate, wst, prt, mgn) {
+      document.getElementById('ply').value = ply;
+      document.getElementById('flute').value = flute;
+      document.getElementById('topGsm').value = top;
+      document.getElementById('fluteGsm').value = flt;
+      document.getElementById('innerGsm').value = inn;
+      document.getElementById('bf').value = bf;
+      document.getElementById('paperRate').value = pRate;
+      document.getElementById('convRate').value = cRate;
+      document.getElementById('wastage').value = wst;
+      document.getElementById('printCost').value = prt;
+      document.getElementById('margin').value = mgn;
+    }
+
+    function onPlyChange() {
+      const ply = Number(document.getElementById('ply').value);
+      const fluteEl = document.getElementById('flute');
+      if (ply === 5 && !['BC', 'EB'].includes(fluteEl.value)) fluteEl.value = 'BC';
+      if (ply === 3 && ['BC', 'EB'].includes(fluteEl.value)) fluteEl.value = 'C';
+      calculate();
+    }
+
+    function calculate() {
+      const unit = document.getElementById('unit').value;
+      const L = Math.max(50, Math.round(toMm(document.getElementById('len').value, unit)));
+      const W = Math.max(50, Math.round(toMm(document.getElementById('wid').value, unit)));
+      const H = Math.max(40, Math.round(toMm(document.getElementById('hei').value, unit)));
+      const qty = Math.max(1, Number(document.getElementById('qty').value) || 1);
+      const jointType = document.getElementById('jointType').value || 'Glued';
+      const flapJoint = Math.max(25, Number(document.getElementById('flapJoint').value) || 35);
+
+      const ply = Number(document.getElementById('ply').value) || 3;
+      const fluteKey = document.getElementById('flute').value || 'C';
+      const fluteInfo = FLUTES[fluteKey] || FLUTES.C;
+
+      const topGsm = Math.max(80, Number(document.getElementById('topGsm').value) || 150);
+      const fluteGsm = Math.max(80, Number(document.getElementById('fluteGsm').value) || 120);
+      const innerGsm = Math.max(80, Number(document.getElementById('innerGsm').value) || 120);
+      const bf = Number(document.getElementById('bf').value) || 18;
+      const safetyFactor = Number(document.getElementById('safetyFactor').value) || 4;
+
+      const paperRate = Math.max(0, Number(document.getElementById('paperRate').value) || 0);
+      const convRate = Math.max(0, Number(document.getElementById('convRate').value) || 0);
+      const wastage = Math.max(0, Number(document.getElementById('wastage').value) || 0);
+      const printCost = Math.max(0, Number(document.getElementById('printCost').value) || 0);
+      const margin = Math.max(0, Number(document.getElementById('margin').value) || 0);
+      const gstRate = Number(document.getElementById('gstRate').value) || 0;
+
+      const sheetL = 2 * (L + W) + flapJoint;
+      const deckle = H + W;
+      const areaSqm = (sheetL * deckle) / 1e6;
+
+      const numFlutes = (ply - 1) / 2;
+      const numMidLiners = Math.max(0, numFlutes - 1);
+      const rawGsm = topGsm + innerGsm + (numMidLiners * innerGsm) + (numFlutes * fluteGsm * fluteInfo.takeup);
+      const combinedGsm = rawGsm * 1.04;
+
+      const boxWeightKg = areaSqm * (combinedGsm / 1000);
+      const boxWeightG = boxWeightKg * 1000;
+
+      const grossWeightKg = boxWeightKg * (1 + wastage / 100);
+      const baseCost = grossWeightKg * (paperRate + convRate) + printCost;
+      const priceExcl = baseCost * (1 + margin / 100);
+      const priceIncl = priceExcl * (1 + gstRate / 100);
+      const totalOrder = priceIncl * qty;
+      const ratePerKg = boxWeightKg > 0 ? priceExcl / boxWeightKg : 0;
+
+      const bs = ((topGsm + innerGsm + numMidLiners * innerGsm) * bf) / 1000;
+      const thickness = ply === 7 ? fluteInfo.thickness + 6.5 : fluteInfo.thickness;
+      const perimeterM = (2 * (L + W)) / 1000;
+      const ectEst = (rawGsm * 0.0082) * (1 + (bf - 14) * 0.015);
+      const bctKgf = 5.87 * ectEst * Math.sqrt(thickness * perimeterM * 1000) * 0.098;
+      const safeLoad = Math.max(0.5, bctKgf / safetyFactor);
+
+      currentData = {
+        customerName: document.getElementById('customerName').value.trim() || 'Customer',
+        name: document.getElementById('boxName').value.trim() || 'Unnamed Box',
+        L, W, H, qty, jointType, flapJoint, ply, flute: fluteKey, topGsm, fluteGsm, innerGsm, bf, safetyFactor,
+        paperRate, convRate, wastage, printCost, margin, gstRate,
+        sheetL, deckle, combinedGsm, thickness, takeup: fluteInfo.takeup,
+        boxWeight: Math.round(boxWeightG), priceExcl, priceIncl, totalOrder, ratePerKg, bs, bctKgf, safeLoad,
+        maxProductWeightKg: Math.max(0.5, safeLoad * 0.85)
+      };
+
+      document.getElementById('kpiPriceIncl').textContent = `₹${priceIncl.toFixed(2)}`;
+      document.getElementById('kpiPriceExcl').textContent = `Excl. GST: ₹${priceExcl.toFixed(2)}`;
+      document.getElementById('kpiTotal').textContent = `₹${Math.round(totalOrder).toLocaleString('en-IN')}`;
+      document.getElementById('kpiPerKg').textContent = `₹${ratePerKg.toFixed(1)} / kg`;
+      document.getElementById('kpiSafeLoad').textContent = `${safeLoad.toFixed(1)} kg`;
+      document.getElementById('kpiBct').textContent = `BCT: ${Math.round(bctKgf)} kgf`;
+      document.getElementById('kpiBs').textContent = `${bs.toFixed(1)} kg/cm²`;
+      document.getElementById('kpiBoxWeight').textContent = `Wt: ${Math.round(boxWeightG)} g / box`;
+
+      document.getElementById('specSheet').textContent = `${sheetL} × ${deckle} mm`;
+      document.getElementById('specGsm').textContent = `${Math.round(combinedGsm)} GSM`;
+      document.getElementById('specThick').textContent = `${thickness.toFixed(1)} mm`;
+      document.getElementById('specTakeup').textContent = `${fluteInfo.takeup}×`;
+
+      draw3DBox(L, W, H, ply, fluteKey, safeLoad);
+      drawFlatDieLine(L, W, H, flapJoint, jointType);
+      drawFluteCrossSection(ply, fluteKey, thickness);
+      renderFluteGallery(fluteKey);
+    }
+
+    function switchView(view) {
+      ['3d', 'flat', 'flute'].forEach(v => {
+        document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`).classList.toggle('hidden', v !== view);
+        const btn = document.getElementById(`tab${v.charAt(0).toUpperCase() + v.slice(1)}`);
+        btn.className = `px-3.5 py-2 text-xs font-semibold rounded-lg transition ${v === view ? 'tab-active' : 'tab-inactive'}`;
+      });
+    }
+
+    function draw3DBox(L, W, H, ply, fluteKey, safeLoad) {
+      const svg = document.getElementById('svg3d');
+      const angle = Math.PI / 6;
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const proj = (x, y, z) => [(x - y) * cosA, (x + y) * sinA - z];
+
+      const f = W * 0.28;
+      const pts = {
+        b0: proj(0, 0, 0), b1: proj(L, 0, 0), b2: proj(L, W, 0), b3: proj(0, W, 0),
+        t0: proj(0, 0, H), t1: proj(L, 0, H), t2: proj(L, W, H), t3: proj(0, W, H),
+        fl0: proj(-f * 0.3, 0, H + f * 0.75), fl1: proj(L, -f * 0.3, H + f * 0.75),
+        fl2: proj(0, -f * 0.3, H + f * 0.75), fl3: proj(-f * 0.3, W, H + f * 0.75)
+      };
+
+      const allPts = Object.values(pts);
+      const minX = Math.min(...allPts.map(p => p[0]));
+      const maxX = Math.max(...allPts.map(p => p[0]));
+      const minY = Math.min(...allPts.map(p => p[1]));
+      const maxY = Math.max(...allPts.map(p => p[1]));
+
+      const padX = (maxX - minX) * 0.28 + 20;
+      const padY = (maxY - minY) * 0.22 + 20;
+      const vbX = minX - padX, vbY = minY - padY;
+      const vbW = (maxX - minX) + padX * 2, vbH = (maxY - minY) + padY * 2;
+
+      svg.setAttribute('viewBox', `${vbX} ${vbY} ${vbW} ${vbH}`);
+      const pStr = arr => arr.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const fs = Math.max(10, Math.min(vbW, vbH) * 0.042);
+      const midFront = [(pts.t1[0] + pts.b2[0]) / 2, (pts.t1[1] + pts.b2[1]) / 2];
+
+      svg.innerHTML = `
+        <polygon points="${pStr([pts.b0, pts.b1, pts.b2, pts.b3])}" fill="rgba(15,23,42,0.12)" transform="translate(0, ${vbH * 0.04})" />
+        <polygon points="${pStr([pts.t0, pts.t1, pts.t2, pts.t3])}" fill="#8a623b" stroke="#6b4b2a" stroke-width="${vbW * 0.004}" />
+        <polygon points="${pStr([pts.t0, pts.t3, pts.fl3, pts.fl0])}" fill="#d6ad7c" stroke="#78532e" stroke-width="${vbW * 0.003}" />
+        <polygon points="${pStr([pts.t0, pts.t1, pts.fl1, pts.fl2])}" fill="#e2be91" stroke="#78532e" stroke-width="${vbW * 0.003}" />
+        <polygon points="${pStr([pts.t3, pts.t2, pts.b2, pts.b3])}" fill="#c69663" stroke="#6b4b2a" stroke-width="${vbW * 0.004}" />
+        <polygon points="${pStr([pts.t2, pts.t1, pts.b1, pts.b2])}" fill="#b0804f" stroke="#6b4b2a" stroke-width="${vbW * 0.004}" />
+        <polyline points="${pStr([pts.t3, pts.t2, pts.t1])}" fill="none" stroke="#f0d5b4" stroke-width="${vbW * 0.005}" />
+        <text x="${(pts.b3[0] + pts.b2[0]) / 2}" y="${(pts.b3[1] + pts.b2[1]) / 2 + fs * 1.4}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1e293b">L: ${L} mm</text>
+        <text x="${(pts.b2[0] + pts.b1[0]) / 2 + fs * 0.8}" y="${(pts.b2[1] + pts.b1[1]) / 2 + fs * 1.3}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1e293b">W: ${W} mm</text>
+        <text x="${pts.b3[0] - fs * 1.6}" y="${(pts.b3[1] + pts.t3[1]) / 2}" text-anchor="end" font-size="${fs}" font-weight="700" fill="#1e293b">H: ${H} mm</text>
+        <text x="${midFront[0]}" y="${midFront[1]}" text-anchor="middle" font-size="${fs * 0.8}" font-weight="700" fill="#fef3c7">${ply}-PLY ${fluteKey}</text>
+      `;
+
+      document.getElementById('badge3dSpec').textContent = `${L} × ${W} × ${H} mm  |  ${ply}-Ply (${fluteKey}-Flute)  |  Safe Load: ${safeLoad.toFixed(1)} kg`;
+    }
+
+    function drawFlatDieLine(L, W, H, flapJoint, jointType = 'Glued') {
+      const svg = document.getElementById('svgFlat');
+      const totalL = 2 * (L + W) + flapJoint;
+      const flapH = W / 2;
+      const totalH = H + W;
+
+      const pad = 42;
+      const scale = Math.min((640 - pad * 2) / totalL, (300 - pad * 2) / totalH);
+      const startX = (640 - totalL * scale) / 2;
+      const startY = (300 - totalH * scale) / 2;
+      const jointLabel = jointType.includes('Wired') ? 'Pin' : (jointType.includes('+') ? 'G+P' : 'Glue');
+
+      const panels = [
+        { label: `${jointLabel} ${flapJoint}`, w: flapJoint, fill: '#f1f5f9' },
+        { label: `L ${L}`, w: L, fill: '#e8cfa6' },
+        { label: `W ${W}`, w: W, fill: '#dcc094' },
+        { label: `L ${L}`, w: L, fill: '#e8cfa6' },
+        { label: `W ${W}`, w: W, fill: '#dcc094' }
+      ];
+
+      let x = startX;
+      let html = '';
+      panels.forEach((p, idx) => {
+        const pw = p.w * scale, fh = flapH * scale, bh = H * scale;
+        html += `<rect x="${x}" y="${startY + fh}" width="${pw}" height="${bh}" fill="${p.fill}" stroke="#78532e" stroke-width="1.2" />`;
+        if (idx > 0) {
+          html += `<rect x="${x}" y="${startY}" width="${pw}" height="${fh}" fill="#f3dfc1" stroke="#78532e" stroke-dasharray="3,2" stroke-width="1" />`;
+          html += `<rect x="${x}" y="${startY + fh + bh}" width="${pw}" height="${fh}" fill="#f3dfc1" stroke="#78532e" stroke-dasharray="3,2" stroke-width="1" />`;
+        }
+        if (pw > 30) {
+          html += `<text x="${x + pw / 2}" y="${startY + fh + bh / 2 + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#451a03">${p.label}</text>`;
+        }
+        x += pw;
+      });
+
+      const endX = startX + totalL * scale;
+      const endY = startY + totalH * scale;
+      html += `<line x1="${startX}" y1="${endY + 14}" x2="${endX}" y2="${endY + 14}" stroke="#1e293b" stroke-width="1.2" />`;
+      html += `<text x="${(startX + endX) / 2}" y="${endY + 26}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Cutting Length: ${totalL} mm (${jointType})</text>`;
+      html += `<line x1="${startX - 12}" y1="${startY}" x2="${startX - 12}" y2="${endY}" stroke="#1e293b" stroke-width="1.2" />`;
+      html += `<text x="${startX - 18}" y="${(startY + endY) / 2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a" transform="rotate(-90 ${startX - 18} ${(startY + endY) / 2})">Deckle: ${totalH} mm</text>`;
+
+      svg.innerHTML = html;
+      document.getElementById('badgeFlatSpec').textContent = `Total Unfolded Sheet: ${totalL} mm (Length) × ${totalH} mm (Deckle)  |  Joint: ${jointType} (${flapJoint} mm)`;
+    }
+
+    function buildFluteWavePath(x0, x1, yTop, yBot, count) {
+      const step = (x1 - x0) / count;
+      let d = `M ${x0} ${yBot}`;
+      for (let i = 0; i < count; i++) {
+        const sx = x0 + i * step;
+        d += ` C ${sx + step * 0.25} ${yBot}, ${sx + step * 0.25} ${yTop}, ${sx + step * 0.5} ${yTop}`;
+        d += ` C ${sx + step * 0.75} ${yTop}, ${sx + step * 0.75} ${yBot}, ${sx + step} ${yBot}`;
+      }
+      return d;
+    }
+
+    function drawFluteCrossSection(ply, fluteKey, thickness) {
+      const svg = document.getElementById('svgFluteCross');
+      const info = FLUTES[fluteKey] || FLUTES.C;
+      document.getElementById('fluteCrossBadge').textContent = `${ply}-Ply • ${info.name} (~${thickness.toFixed(1)} mm)`;
+      document.getElementById('fluteDescText').textContent = `${info.desc} Flutes per meter: ${info.fpm} | Take-up factor: ${info.takeup}×`;
+
+      const x0 = 30, x1 = 570;
+      let html = '';
+
+      if (ply === 3) {
+        const hPx = Math.min(72, Math.max(18, info.thickness * 12));
+        const cy = 70, yTop = cy - hPx / 2, yBot = cy + hPx / 2;
+        html += `<line x1="${x0}" y1="${yTop}" x2="${x1}" y2="${yTop}" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>`;
+        html += `<path d="${buildFluteWavePath(x0, x1, yTop + 3, yBot - 3, info.waves * 2)}" fill="none" stroke="#d97706" stroke-width="3.2"/>`;
+        html += `<line x1="${x0}" y1="${yBot}" x2="${x1}" y2="${yBot}" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>`;
+        html += `<text x="300" y="${yBot + 24}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Outer Liner + ${info.name} Medium + Inner Liner (~${thickness.toFixed(1)} mm)</text>`;
+      } else if (ply === 5) {
+        const y1 = 30, y2 = 66, y3 = 104;
+        const w1 = fluteKey === 'EB' ? 28 : 20, w2 = fluteKey === 'EB' ? 16 : 12;
+        html += `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#92400e" stroke-width="4.5"/>`;
+        html += `<path d="${buildFluteWavePath(x0, x1, y1 + 3, y2 - 3, w1)}" fill="none" stroke="#d97706" stroke-width="2.8"/>`;
+        html += `<line x1="${x0}" y1="${y2}" x2="${x1}" y2="${y2}" stroke="#92400e" stroke-width="4"/>`;
+        html += `<path d="${buildFluteWavePath(x0, x1, y2 + 3, y3 - 3, w2)}" fill="none" stroke="#b45309" stroke-width="2.8"/>`;
+        html += `<line x1="${x0}" y1="${y3}" x2="${x1}" y2="${y3}" stroke="#92400e" stroke-width="4.5"/>`;
+        html += `<text x="300" y="128" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Double Wall (${info.name}): 3 Liners + 2 Fluted Mediums (~${thickness.toFixed(1)} mm)</text>`;
+      } else {
+        [20, 50, 80, 110].forEach(y => html += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#92400e" stroke-width="3.5"/>`);
+        html += `<path d="${buildFluteWavePath(x0, x1, 22, 48, 16)}" fill="none" stroke="#d97706" stroke-width="2.4"/>`;
+        html += `<path d="${buildFluteWavePath(x0, x1, 52, 78, 12)}" fill="none" stroke="#b45309" stroke-width="2.4"/>`;
+        html += `<path d="${buildFluteWavePath(x0, x1, 82, 108, 16)}" fill="none" stroke="#d97706" stroke-width="2.4"/>`;
+        html += `<text x="300" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Triple Wall (7-Ply): 4 Liners + 3 Fluted Mediums (~${thickness.toFixed(1)} mm)</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function renderFluteGallery(activeKey) {
+      document.getElementById('fluteGallery').innerHTML = Object.entries(FLUTES).map(([key, f]) => {
+        const hPx = Math.min(26, Math.max(8, f.thickness * 3.8));
+        const yT = 20 - hPx / 2, yB = 20 + hPx / 2;
+        const isActive = key === activeKey;
+        const wave = key === 'BC' || key === 'EB'
+          ? `<line x1="6" y1="8" x2="114" y2="8" stroke="#92400e" stroke-width="2"/>
+             <path d="${buildFluteWavePath(6, 114, 9, 19, f.waves + 4)}" fill="none" stroke="#d97706" stroke-width="1.5"/>
+             <line x1="6" y1="20" x2="114" y2="20" stroke="#92400e" stroke-width="1.8"/>
+             <path d="${buildFluteWavePath(6, 114, 21, 31, f.waves)}" fill="none" stroke="#b45309" stroke-width="1.5"/>
+             <line x1="6" y1="32" x2="114" y2="32" stroke="#92400e" stroke-width="2"/>`
+          : `<line x1="6" y1="${yT}" x2="114" y2="${yT}" stroke="#92400e" stroke-width="2"/>
+             <path d="${buildFluteWavePath(6, 114, yT + 1.5, yB - 1.5, Math.min(18, f.waves))}" fill="none" stroke="#d97706" stroke-width="1.6"/>
+             <line x1="6" y1="${yB}" x2="114" y2="${yB}" stroke="#92400e" stroke-width="2"/>`;
+
+        return `
+          <button onclick="selectFluteFromGallery('${key}')" class="p-2 rounded-lg border text-left bg-white hover:border-blue-400 transition ${isActive ? 'flute-btn-active' : 'border-slate-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900">${f.name}</span>
+              <span class="text-[10px] font-semibold text-slate-500">${f.thickness} mm</span>
+            </div>
+            <svg viewBox="0 0 120 40" class="w-full h-9 mt-1">${wave}</svg>
+            <div class="text-[10px] text-slate-500 mt-0.5">${f.fpm}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectFluteFromGallery(key) {
+      document.getElementById('ply').value = FLUTES[key].plyRec;
+      document.getElementById('flute').value = key;
+      calculate();
+    }
+
+    function saveCurrentBox() {
+      if (!currentData) return;
+      const list = getSavedBoxes();
+      list.unshift({ ...currentData, id: 'box-' + Date.now() });
+      setSavedBoxes(list);
+      renderSavedTable();
+      showToast(`Saved "${currentData.name}" to library!`);
+    }
+
+    function loadSavedBox(id) {
+      const box = getSavedBoxes().find(b => b.id === id);
+      if (!box) return;
+      document.getElementById('unit').value = 'mm';
+      document.getElementById('customerName').value = box.customerName || 'Customer';
+      document.getElementById('boxName').value = box.name;
+      document.getElementById('len').value = box.L;
+      document.getElementById('wid').value = box.W;
+      document.getElementById('hei').value = box.H;
+      document.getElementById('qty').value = box.qty;
+      document.getElementById('jointType').value = box.jointType || 'Glued';
+      document.getElementById('flapJoint').value = box.flapJoint;
+      setInputs(box.ply, box.flute, box.topGsm, box.fluteGsm, box.innerGsm, box.bf, box.paperRate, box.convRate, box.wastage, box.printCost, box.margin);
+      document.getElementById('gstRate').value = box.gstRate;
+      calculate();
+    }
+
+    function deleteSavedBox(id) {
+      setSavedBoxes(getSavedBoxes().filter(b => b.id !== id));
+      renderSavedTable();
+    }
+
+    function renderSavedTable() {
+      const list = getSavedBoxes();
+      const tbody = document.getElementById('savedTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">No saved boxes yet. Click "Save Box to Library" above.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(b => `
+        <tr>
+          <td class="font-semibold text-slate-900">${b.name}</td>
+          <td class="text-slate-600 whitespace-nowrap">${b.L}×${b.W}×${b.H}</td>
+          <td class="text-slate-600 whitespace-nowrap">${b.ply}-Ply ${b.flute} • ${b.bf} BF</td>
+          <td class="font-semibold text-emerald-700">${Number(b.safeLoad).toFixed(1)} kg</td>
+          <td class="font-bold text-slate-900">₹${Number(b.priceIncl).toFixed(2)}</td>
+          <td class="text-right whitespace-nowrap">
+            <button onclick="loadSavedBox('${b.id}')" class="text-blue-600 hover:underline font-semibold">Load</button>
+            <button onclick="deleteSavedBox('${b.id}')" class="text-rose-600 hover:underline font-semibold ml-2">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function svgToPngDataUrl(svgId, widthPx, heightPx) {
+      return new Promise((resolve) => {
+        const svgEl = document.getElementById(svgId);
+        if (!svgEl) return resolve(null);
+        const clone = svgEl.cloneNode(true);
+        clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        const vb = clone.getAttribute('viewBox') || `0 0 ${widthPx} ${heightPx}`;
+        const serializer = new XMLSerializer();
+        const svgStr = serializer.serializeToString(clone);
+        const img = new Image();
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = widthPx;
+          canvas.height = heightPx;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 0, widthPx, heightPx);
+          const parts = vb.split(/[\s,]+/).map(Number);
+          const sw = parts[2] || widthPx;
+          const sh = parts[3] || heightPx;
+          const scale = Math.min((widthPx - 12) / sw, (heightPx - 12) / sh);
+          const dw = sw * scale, dh = sh * scale;
+          ctx.drawImage(img, (widthPx - dw) / 2, (heightPx - dh) / 2, dw, dh);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }
+
+    async function downloadQuotationPDF() {
+      if (!currentData) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const r = currentData;
+
+      // Header Banner
+      doc.setFillColor(15, 23, 42);
+      doc.rect(0, 0, 210, 24, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.text('Sriom Print & Packaging — Quotation', 14, 11);
+      doc.setFontSize(9);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Design - Print - Deliver', 14, 17);
+      doc.text(`Date: ${new Date().toLocaleDateString('en-IN')}`, 196, 11, { align: 'right' });
+
+      // Embed all 3 Visual Previews side by side
+      const [img3d, imgFlat, imgFlute] = await Promise.all([
+        svgToPngDataUrl('svg3d', 520, 320),
+        svgToPngDataUrl('svgFlat', 520, 320),
+        svgToPngDataUrl('svgFluteCross', 520, 220)
+      ]);
+
+      const vy = 30, vw = 58, vh = 38;
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(30, 41, 59);
+
+      if (img3d) {
+        doc.text('1. 3D Box View', 14, vy - 1.5);
+        doc.setDrawColor(203, 213, 225);
+        doc.rect(14, vy, vw, vh);
+        doc.addImage(img3d, 'PNG', 14.5, vy + 0.5, vw - 1, vh - 1);
+      }
+      if (imgFlat) {
+        doc.text('2. Flat Die-Line', 76, vy - 1.5);
+        doc.rect(76, vy, vw, vh);
+        doc.addImage(imgFlat, 'PNG', 76.5, vy + 0.5, vw - 1, vh - 1);
+      }
+      if (imgFlute) {
+        doc.text(`3. Flute Preview (${r.flute})`, 138, vy - 1.5);
+        doc.rect(138, vy, vw, vh);
+        doc.addImage(imgFlute, 'PNG', 138.5, vy + 6, vw - 1, vh - 12);
+      }
+
+      // Technical Specs Table
+      doc.autoTable({
+        startY: vy + vh + 8,
+        margin: { left: 14, right: 14 },
+        styles: { fontSize: 8.5, cellPadding: 2.8 },
+        head: [['Specification', 'Details']],
+        body: [
+          ['Customer Name', r.customerName],
+          ['Box Name / SKU', r.name],
+          ['Inner Dimensions (L × W × H)', `${r.L} × ${r.W} × ${r.H} mm`],
+          ['Sheet Size (L × Deckle)', `${r.sheetL} × ${r.deckle} mm`],
+          ['Joint Type & Flap', `${r.jointType || 'Glued'} (${r.flapJoint} mm)`],
+          ['Material & Flute', `${r.ply}-Ply (${r.flute}-Flute, ${r.thickness.toFixed(1)} mm) | ${r.bf} BF`],
+          ['Paper GSM (Top / Flute / Inner)', `${r.topGsm} / ${r.fluteGsm} / ${r.innerGsm} GSM (Combined: ${Math.round(r.combinedGsm)} GSM)`],
+          ['Approx. Box Weight', `${r.boxWeight} grams`],
+          ['Safe Stacking Load / BCT', `${r.safeLoad.toFixed(1)} kg  (BCT: ${Math.round(r.bctKgf)} kgf, Safety: ${r.safetyFactor}x)`],
+          ['Bursting Strength', `${r.bs.toFixed(1)} kg/cm2`]
+        ],
+        theme: 'grid',
+        headStyles: { fillColor: [30, 41, 59] }
+      });
+
+      // Commercial Summary Table
+      doc.autoTable({
+        startY: doc.lastAutoTable.finalY + 7,
+        margin: { left: 14, right: 14 },
+        styles: { fontSize: 9, cellPadding: 3 },
+        head: [['Commercial Summary (HSN 4819 10)', 'Amount (INR)']],
+        body: [
+          ['Order Quantity', `${r.qty.toLocaleString('en-IN')} pcs`],
+          ['Unit Price (Excl. GST)', `Rs. ${r.priceExcl.toFixed(2)} / box`],
+          [`GST (${r.gstRate}%)`, `Rs. ${(r.priceIncl - r.priceExcl).toFixed(2)} / box`],
+          ['Final Unit Price (Incl. GST)', `Rs. ${r.priceIncl.toFixed(2)} / box`],
+          ['Total Order Value (Incl. GST)', `Rs. ${Math.round(r.totalOrder).toLocaleString('en-IN')}`]
+        ],
+        theme: 'striped',
+        headStyles: { fillColor: [217, 119, 6] }
+      });
+
+      const marginX = 14, pageW = doc.internal.pageSize.getWidth();
+      const contentW = pageW - marginX * 2;
+      doc.setFontSize(7.8);
+      const footerLines = doc.splitTextToSize(
+        `Effective Rate: Rs. ${r.ratePerKg.toFixed(2)}/kg (Ex-GST)  |  Max Recommended Product Weight Inside: ${r.maxProductWeightKg.toFixed(1)} kg`, contentW);
+      const noteLines = doc.splitTextToSize(
+        'Note: Generated via Sriom Print & Packaging. Engineering metrics are theoretical estimates; confirm with physical sample testing before bulk production.', contentW);
+
+      doc.setTextColor(100, 116, 139);
+      const lineH = 4.5;
+      const totalH = (footerLines.length + noteLines.length) * lineH;
+      const pageH = doc.internal.pageSize.getHeight();
+      let fy = doc.lastAutoTable.finalY + 12;
+      if (fy + totalH > pageH - 14) {
+        doc.addPage();
+        fy = 20;
+      }
+
+      footerLines.forEach((line, i) => doc.text(line, marginX, fy + i * lineH));
+      const noteStart = fy + footerLines.length * lineH + 1.5;
+      noteLines.forEach((line, i) => doc.text(line, marginX, noteStart + i * lineH));
+
+      // File name: "<Customer Name> - DDMonthYYYY.pdf" e.g. "XC 90ml - Nitin Shirts - 30Dec2026.pdf"
+      const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const now = new Date();
+      const dateStamp = `${String(now.getDate()).padStart(2, '0')}${MONTHS[now.getMonth()]}${now.getFullYear()}`;
+      const safeCustomer = (r.customerName || 'Customer').trim()
+        .replace(/[\\/:*?"<>|]+/g, '-')   // strip characters not allowed in file names
+        .replace(/\s+/g, ' ')             // collapse whitespace
+        .replace(/^[\s\-]+|[\s\-]+$/g, '') || 'Customer';
+      doc.save(`${safeCustomer} - ${dateStamp}.pdf`);
+      showToast(`Quotation saved as "${safeCustomer} - ${dateStamp}.pdf"`);
+    }
+
+    function downloadComparePDF() {
+      const list = getSavedBoxes();
+      if (!list.length) return showToast('Save at least one box to compare.');
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'landscape' });
+
+      doc.setFontSize(16);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(15, 23, 42);
+      doc.text('Sriom Print & Packaging — Side-by-Side Box Comparison Report', 14, 15);
+      doc.setFontSize(9.5);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Generated: ${new Date().toLocaleDateString('en-IN')}`, 283, 15, { align: 'right' });
+
+      doc.autoTable({
+        startY: 24,
+        head: [['Customer', 'Box Name', 'Dimensions (mm)', 'Ply / Flute', 'BF', 'Wt (g)', 'Sheet Size', 'BS (kg/cm2)', 'Safe Load (kg)', 'Price/Box (Incl. GST)']],
+        body: list.map(b => [
+          b.customerName || '-',
+          b.name,
+          `${b.L}×${b.W}×${b.H}`,
+          `${b.ply}-Ply / ${b.flute}`,
+          b.bf,
+          b.boxWeight,
+          `${b.sheetL}×${b.deckle}`,
+          Number(b.bs).toFixed(1),
+          Number(b.safeLoad).toFixed(1),
+          `Rs. ${Number(b.priceIncl).toFixed(2)}`
+        ]),
+        theme: 'grid',
+        headStyles: { fillColor: [15, 23, 42] }
+      });
+
+      doc.save('Sriom_Print_Packaging_Comparison.pdf');
+      showToast('Comparison PDF downloaded!');
+    }
+
+    // Boot
+    renderSavedTable();
+    calculate();
+  </script>
+</body>
+</html>
